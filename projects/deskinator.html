@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Deskinator | Jaden Murchison</title>
+  <meta name="description" content="A battery-powered autonomous robot that cleans debris from a 4 x 4 ft desk using ultrasonic and IR sensing.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="../index.html">&larr; All projects</a>
+
+    <header class="hero" style="margin-top:16px">
+      <div class="eyebrow">EK210 Engineering Design · Team of three · Spring 2026</div>
+      <h1>The Deskinator</h1>
+      <p>A battery-powered autonomous desk cleaner. It starts with a touchless hand wave, drives a snake pattern across a 4 x 4 ft desk, avoids edges with ultrasonic sensors, and vacuums debris into a 3D-printed collection chamber.</p>
+      <div class="tags"><span class="tag">Arduino Uno</span><span class="tag">C++</span><span class="tag">SolidWorks</span><span class="tag">3D printing</span><span class="tag">Sensor integration</span></div>
+    </header>
+
+    <!-- HERO MEDIA: replace this box with a YouTube embed or photo.
+      <div class="video"><iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Demo" allowfullscreen loading="lazy"></iframe></div>
+      <img class="media" src="../images/deskinator.jpg" alt="The Deskinator">
+    -->
+    <div class="media" style="aspect-ratio:16/9;display:grid;place-items:center;color:var(--muted)">Demo video or photo coming soon</div>
+
+    <section>
+      <h2>Goal</h2>
+      <p>Design a fully autonomous, touchless desk cleaner that clears a 4 x 4 ft desk within two minutes for students and office users, on a budget of $200.</p>
+    </section>
+
+    <section>
+      <h2>Key results</h2>
+      <div class="stats"><div class="stat"><b>2 min</b><span>Full cleaning cycle within the time limit</span></div><div class="stat"><b>~90%</b><span>Touchless IR activation reliability</span></div><div class="stat"><b>7 of 10</b><span>Successful cleaning cycles</span></div><div class="stat"><b>$105.19</b><span>Final cost, under the $200 budget</span></div></div>
+    </section>
+
+    <section>
+      <h2>How it works</h2>
+      <ul><li>An Arduino Uno controls two DC motors through an L298N driver with PWM speed control.</li><li>Two ultrasonic sensors watch the distance to the desk surface to keep the robot from driving off an edge; software thresholds filter out missed-echo outliers.</li><li>An IR sensor provides touchless start; an LED and buzzer notify the user.</li><li>A centrifugal blower, switched by a MOSFET from a separate 12 V lithium-ion pack, pulls debris through a nozzle into a 3D-printed collection chamber.</li><li>Motors and blower run on separate batteries (9 V and 12 V) to keep motor noise off the logic.</li></ul>
+    </section>
+
+    <section>
+      <h2>My contribution</h2>
+      <ul><li>Designed and assembled the full circuit: Arduino Uno, motor driver, IR and ultrasonic sensors, blower, and buzzer.</li><li>Wrote all of the C++ code: motor control, sensor logic, timing, and the snake-pattern cleaning algorithm.</li><li>Integrated and calibrated both the IR proximity sensor and the ultrasonic edge sensors.</li><li>CAD-modeled and 3D-printed the custom battery holders.</li></ul>
+    </section>
+
+    <section>
+      <h2>Documents</h2>
+      <p><a class="btn" href="../docs/EK210_Deskinator_Final_Slides.pdf">Final slides (PDF)</a>
+        <a class="btn" href="../docs/EK210_Deskinator_Final_Design_Report.pdf">Final design report (PDF)</a></p>
+    </section>
+
+    <section>
+      <h2>Links</h2>
+      <p><a class="btn" href="../Jaden_Murchison_Resume.pdf">Resume</a></p>
+    </section>
+
+    <footer>Jaden Murchison · <a href="../index.html">Back to portfolio</a></footer>
+  </div>
+</body>
+</html>

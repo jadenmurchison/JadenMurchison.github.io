@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Room Temperature Monitor | Jaden Murchison</title>
+  <meta name="description" content="An Arduino temperature monitor with LCD, LED and buzzer alerts in a custom ABS enclosure.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="../index.html">&larr; All projects</a>
+
+    <header class="hero" style="margin-top:16px">
+      <div class="eyebrow">EK131 Introduction to Engineering · Spring 2026</div>
+      <h1>Room Temperature Monitor</h1>
+      <p>A portable, battery-powered device that reads room temperature, shows it on an LCD, and alerts the user with a buzzer and red LED when it leaves a set comfort range.</p>
+      <div class="tags"><span class="tag">Arduino Uno</span><span class="tag">C++</span><span class="tag">Onshape</span><span class="tag">3D printing</span><span class="tag">Circuit design</span></div>
+    </header>
+
+    <!-- HERO MEDIA: replace this box with a YouTube embed or photo.
+      <div class="video"><iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Demo" allowfullscreen loading="lazy"></iframe></div>
+      <img class="media" src="../images/temp-monitor.jpg" alt="Room Temperature Monitor">
+    -->
+    <div class="media" style="aspect-ratio:16/9;display:grid;place-items:center;color:var(--muted)">Demo video or photo coming soon</div>
+
+    <section>
+      <h2>Goal</h2>
+      <p>Build a low-cost handheld version of a thermostat's core idea: sense temperature, display it, and warn the user when it falls below or rises above a chosen range. The project covered the full process from orthographic sketching and CAD to circuit design, soldering, and Arduino programming.</p>
+    </section>
+
+    <section>
+      <h2>Key numbers</h2>
+      <div class="stats"><div class="stat"><b>80-90 °F</b><span>Acceptable range; outside it the buzzer and red LED trigger</span></div><div class="stat"><b>65 mA</b><span>Measured total current draw</span></div><div class="stat"><b>9 V</b><span>Battery power, regulated to 5 V on the Arduino</span></div><div class="stat"><b>22 AWG</b><span>Wire gauge for all connections</span></div></div>
+    </section>
+
+    <section>
+      <h2>How it works</h2>
+      <ul><li>A TMP36 analog sensor is read by the Arduino Uno and converted to degrees in C++.</li><li>A 16x2 I2C LCD shows the live temperature; a green LED stays on during normal operation.</li><li>Outside the set range, the Arduino sounds a piezo buzzer and lights a red LED.</li><li>All connections are soldered and covered with heat-shrink, with ground and power wires joined in twist-nut caps inside the enclosure.</li><li>The enclosure is a custom ABS box designed in CAD and 3D printed, with a laser-cut acrylic base plate and a 3D-printed battery holder.</li></ul>
+    </section>
+
+    <section>
+      <h2>Documents</h2>
+      <p><a class="btn" href="../docs/EK131_Room_Temperature_Monitor_Report.pdf">Final report (PDF)</a></p><p>The report covers the sketches, CAD drawings, wiring diagram, wire gauge and resistor selection, power budget, and the Arduino code.</p>
+    </section>
+
+    <section>
+      <h2>Links</h2>
+      <p><a class="btn" href="../Jaden_Murchison_Resume.pdf">Resume</a></p>
+    </section>
+
+    <footer>Jaden Murchison · <a href="../index.html">Back to portfolio</a></footer>
+  </div>
+</body>
+</html>
