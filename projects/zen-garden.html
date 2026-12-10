@@ -35,9 +35,9 @@
       <h2>Key numbers</h2>
       <div class="stats">
         <div class="stat"><b>3,200</b><span>Microsteps per motor revolution (1/16 stepping)</span></div>
+        <div class="stat"><b>6 in</b><span>Max reach from two 3 in links</span></div>
+        <div class="stat"><b>12 in</b><span>Circular housing diameter</span></div>
         <div class="stat"><b>8</b><span>Preset drawing patterns</span></div>
-        <div class="stat"><b>4</b><span>Subsystems running at once: motors, LEDs, LCD, mic</span></div>
-        <div class="stat"><b>1</b><span>12 V supply feeding 5 V and 3.3 V rails</span></div>
       </div>
     </section>
 
@@ -46,11 +46,11 @@
       <div class="two">
         <div>
           <h3>Mechanism</h3>
-          <p>Two NEMA 17 steppers sit on the base plate, which keeps the moving arm light. The left motor belts to the base joint and sets the angle of the first link. The right motor drives the second link, which carries a neodymium magnet at its tip, through a second belt. Each stepper runs on a DRV8825 driver at 1/16 microstepping, and the 1:1 timing-belt transmission keeps joint angle and motor angle directly related.</p>
+          <p>Two NEMA 17 steppers sit on the base plate, which keeps the moving arm light. The arm is two 3 in links, giving a 6 in maximum reach. The left motor belts to the base joint and sets the angle of the first link. The right motor drives the second link, which carries a neodymium magnet at its tip, through a second belt. Each stepper runs on a DRV8825 driver at 1/16 microstepping, and the 1:1 timing-belt transmission keeps joint angle and motor angle directly related.</p>
         </div>
         <div>
           <h3>Housing</h3>
-          <p>A modular 3D-printed enclosure in three segments sized for a standard print bed. The arm is sealed beneath the acrylic drawing surface, an LED strip is recessed into the upper rim, and the electronics sit on a removable base for service. The upper body lifts off in one piece.</p>
+          <p>A circular, modular 3D-printed enclosure 12 in in diameter, split into three segments sized for a standard print bed. The arm is sealed beneath the acrylic drawing surface, an LED strip is recessed into the upper rim, and the electronics sit on a removable base for service. The upper body lifts off in one piece.</p>
         </div>
         <div>
           <h3>Electronics and firmware</h3>
@@ -69,16 +69,14 @@
       <p><a class="btn" href="zen-garden-wiring.html">Full wiring diagram</a></p>
     </section>
 
-    <!-- MY CONTRIBUTION: fill this in with what you personally did, then remove the comment markers.
     <section>
       <h2>My contribution</h2>
       <ul>
-        <li>...</li>
-        <li>...</li>
-        <li>...</li>
+        <li>Built the physical circuit: the 12 V supply and buck converter, both stepper drivers, the ESP32-S3, LCD, LED strip, and microphone.</li>
+        <li>Drew the circuit diagram and wiring sheet for the full build, linked above.</li>
+        <li>Laser cut the clear acrylic plate that the sand sits on.</li>
       </ul>
     </section>
-    -->
 
     <section>
       <h2>Iteration</h2>
