@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RASTICrane Stamp Machine | Jaden Murchison</title>
+  <meta name="description" content="A 3-DOF laser-cut robotic arm that finds rubber letter stamps with AprilTags and a phone photo, then stamps them onto paper using inverse kinematics.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="../index.html">&larr; All projects</a>
+
+    <header class="hero" style="margin-top:16px">
+      <div class="eyebrow">ME416 Introduction to Robotics · Lab partner project · Fall 2026</div>
+      <h1>RASTICrane + Stamp Machine</h1>
+      <p>A 3-DOF robotic arm built from 22 laser-cut wood components. It picks up rubber letter stamps with a magnetic end effector, inks them, and presses them onto paper, finding everything from a single phone photo.</p>
+      <div class="tags">
+        <span class="tag">Python</span><span class="tag">Computer vision</span><span class="tag">Inverse kinematics</span><span class="tag">ESP32-S3</span><span class="tag">Laser cutting</span>
+      </div>
+    </header>
+
+    <!-- HERO MEDIA: replace this box with a YouTube embed or photo.
+      <div class="video"><iframe src="https://www.youtube.com/embed/VIDEO_ID" title="RASTICrane demo" allowfullscreen loading="lazy"></iframe></div>
+      <img class="media" src="../images/rasticrane.jpg" alt="RASTICrane stamping letters">
+    -->
+    <div class="media" style="aspect-ratio:16/9;display:grid;place-items:center;color:var(--muted)">Demo video or photo coming soon</div>
+
+    <section>
+      <h2>Goal</h2>
+      <p>Stamp a sequence of rubber letters onto paper with sub-5 mm accuracy using only a phone camera image and inverse kinematics, with no manual positioning.</p>
+    </section>
+
+    <section>
+      <h2>Key results</h2>
+      <div class="stats">
+        <div class="stat"><b>2.85 mm</b><span>Miss distance, J/D letter pair</span></div>
+        <div class="stat"><b>4.48 mm</b><span>Miss distance, R/C letter pair</span></div>
+        <div class="stat"><b>3.67 mm</b><span>Average systematic offset</span></div>
+        <div class="stat"><b>22</b><span>Laser-cut parts, 3 servos</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>How it works</h2>
+      <ol>
+        <li><b>Camera input.</b> A phone photo of the workspace is taken.</li>
+        <li><b>AprilTag detection.</b> Finds the base tag, shoulder tag, stamp holder tags, paper tag, and ink tag.</li>
+        <li><b>Homography.</b> Converts pixel coordinates to millimeters on the table surface.</li>
+        <li><b>Inverse kinematics.</b> Solves base, shoulder, and elbow angles for each target.</li>
+        <li><b>Servo commands.</b> Pick the stamp, move above the paper, then press.</li>
+      </ol>
+      <p>Hardware: three 180°/300° servos controlled by an ESP32-S3, a custom hand-soldered protoboard PCB for servo power and signal routing, firmware in Arduino C++ using the ESP32 LEDC hardware PWM peripheral, and a Python control stack with a browser GUI for teleoperation.</p>
+    </section>
+
+    <section>
+      <h2>My contribution</h2>
+      <ul>
+        <li>Worked out the inverse kinematics equations by hand to convert table XY coordinates into base, shoulder, and elbow joint angles, then implemented them in Python.</li>
+        <li>Measured all physical offsets: stamp-to-holder AprilTag, shoulder pivot height, and arm-to-end-effector distance.</li>
+        <li>Edited and debugged the Python arm control code, including fixing stored servo calibration offsets.</li>
+        <li>Designed and hand-soldered the custom protoboard PCB and wrote the ESP32 servo control firmware.</li>
+        <li>Ran and filmed the final stamping tests.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Links</h2>
+      <p><a class="btn" href="../Jaden_Murchison_Resume.pdf">Resume</a></p>
+    </section>
+
+    <footer>Jaden Murchison · <a href="../index.html">Back to portfolio</a></footer>
+  </div>
+</body>
+</html>

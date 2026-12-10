@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Robotic Zen Garden | Jaden Murchison</title>
+  <meta name="description" content="A tabletop kinetic sculpture where a steel ball draws patterns in sand, pulled by a hidden two-link magnet arm. ME416 team project.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="../index.html">&larr; All projects</a>
+
+    <header class="hero" style="margin-top:16px">
+      <div class="eyebrow">ME416 Introduction to Robotics · Team Zen Gardners · Fall 2026</div>
+      <h1>Robotic Zen Garden</h1>
+      <p>A tabletop kinetic sculpture that draws patterns in sand with no visible moving parts. A steel ball rests on sand over a clear acrylic plate, and a magnet on a hidden two-link arm pulls it along, so the patterns appear to draw themselves.</p>
+      <div class="tags">
+        <span class="tag">ESP32-S3</span><span class="tag">Stepper control</span><span class="tag">Two-link arm</span><span class="tag">Wi-Fi control app</span><span class="tag">Audio-reactive</span>
+      </div>
+    </header>
+
+    <!-- HERO MEDIA: replace this box with a YouTube embed or photo.
+      <div class="video"><iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Zen garden demo" allowfullscreen loading="lazy"></iframe></div>
+      <img class="media" src="../images/zen-garden.jpg" alt="Robotic zen garden drawing in sand">
+    -->
+    <div class="media" style="aspect-ratio:16/9;display:grid;place-items:center;color:var(--muted)">Demo video or photo coming soon</div>
+
+    <section>
+      <h2>Goal</h2>
+      <p>Build a fully enclosed, good-looking piece of kinetic art: all you see is sand, a steel ball, and light. The mechanism had to be hidden, quiet, and smooth enough that the ball glides rather than ticks, and it had to draw designs chosen wirelessly from a browser.</p>
+    </section>
+
+    <section>
+      <h2>Key numbers</h2>
+      <div class="stats">
+        <div class="stat"><b>3,200</b><span>Microsteps per motor revolution (1/16 stepping)</span></div>
+        <div class="stat"><b>8</b><span>Preset drawing patterns</span></div>
+        <div class="stat"><b>4</b><span>Subsystems running at once: motors, LEDs, LCD, mic</span></div>
+        <div class="stat"><b>1</b><span>12 V supply feeding 5 V and 3.3 V rails</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>How it works</h2>
+      <div class="two">
+        <div>
+          <h3>Mechanism</h3>
+          <p>Two NEMA 17 steppers sit on the base plate, which keeps the moving arm light. The left motor belts to the base joint and sets the angle of the first link. The right motor drives the second link, which carries a neodymium magnet at its tip, through a second belt. Each stepper runs on a DRV8825 driver at 1/16 microstepping, and the 1:1 timing-belt transmission keeps joint angle and motor angle directly related.</p>
+        </div>
+        <div>
+          <h3>Housing</h3>
+          <p>A modular 3D-printed enclosure in three segments sized for a standard print bed. The arm is sealed beneath the acrylic drawing surface, an LED strip is recessed into the upper rim, and the electronics sit on a removable base for service. The upper body lifts off in one piece.</p>
+        </div>
+        <div>
+          <h3>Electronics and firmware</h3>
+          <p>An ESP32-S3 SuperMini controls both drivers, an addressable RGBW LED strip, a 16x2 I2C LCD, and an INMP441 I2S microphone. Motor timing runs on hardware timers, independent of microphone sampling, LCD updates, and LED control, so Wi-Fi traffic does not disturb step timing. The ESP32 handles the kinematics and motion planning; the browser only sends high-level commands.</p>
+        </div>
+        <div>
+          <h3>Control app and auto mode</h3>
+          <p>A browser app talks to the ESP32 over Wi-Fi with eight preset patterns (spirograph, spiral, rings, star and more), live tuning of speed, size, detail and rotation, light modes, and an offline demo mode. In auto mode the microphone measures ambient sound (RMS with smoothing), and the garden generates faster, more energetic patterns and lighting as the room gets louder.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Wiring and power</h2>
+      <p>One 12 V supply feeds both stepper drivers directly, an LM2596 buck converter steps it down to 5 V for the controller, LCD, and LEDs, and the controller provides 3.3 V for the microphone and driver logic pins. The full pin-level schematic, wire list, and pre-power-up checklist are on their own page.</p>
+      <p><a class="btn" href="zen-garden-wiring.html">Full wiring diagram</a></p>
+    </section>
+
+    <!-- MY CONTRIBUTION: fill this in with what you personally did, then remove the comment markers.
+    <section>
+      <h2>My contribution</h2>
+      <ul>
+        <li>...</li>
+        <li>...</li>
+        <li>...</li>
+      </ul>
+    </section>
+    -->
+
+    <section>
+      <h2>Iteration</h2>
+      <p>The electronics went through several hardware revisions before settling on the current setup. Earlier builds used Adafruit A4988 and L298N motor drivers and an ESP32-S3-DevKitC-1; the final build uses two DRV8825 drivers and an ESP32-S3 SuperMini, with the motors, LEDs, LCD, and microphone all confirmed working at the same time.</p>
+    </section>
+
+    <section>
+      <h2>Links</h2>
+      <p>
+        <a class="btn" href="https://saps4808.github.io/still-zen-garden-control">Live control app demo</a>
+        <a class="btn" href="zen-garden-wiring.html">Wiring diagram</a>
+        <a class="btn" href="../Jaden_Murchison_Resume.pdf">Resume</a>
+      </p>
+    </section>
+
+    <footer>Jaden Murchison · <a href="../index.html">Back to portfolio</a></footer>
+  </div>
+</body>
+</html>

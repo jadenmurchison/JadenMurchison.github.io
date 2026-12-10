@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Truss Design and MATLAB Solver | Jaden Murchison</title>
+  <meta name="description" content="A MATLAB structural analysis tool validated by load-testing an acrylic truss: 70.5 oz actual failure load versus an 80 oz buckling prediction.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="../index.html">&larr; All projects</a>
+
+    <header class="hero" style="margin-top:16px">
+      <div class="eyebrow">EK301 Engineering Mechanics · Lab group project · Spring 2026, solver extended after</div>
+      <h1>Truss Design &amp; MATLAB Solver</h1>
+      <p>A structural analysis program used to design a truss under geometry and cost constraints, then checked against reality by building the truss from acrylic and loading it until it failed.</p>
+      <div class="tags">
+        <span class="tag">MATLAB</span><span class="tag">Statics</span><span class="tag">Buckling analysis</span><span class="tag">Direct stiffness method</span>
+      </div>
+    </header>
+
+    <!-- HERO MEDIA: replace this box with a photo of the truss or a solver plot.
+      <img class="media" src="../images/truss.jpg" alt="Acrylic truss under load">
+    -->
+    <div class="media" style="aspect-ratio:16/9;display:grid;place-items:center;color:var(--muted)">Truss photo or solver plot coming soon</div>
+
+    <section>
+      <h2>Goal</h2>
+      <p>Design a truss that carries as much load as possible for its cost, using MATLAB to find member forces and the critical member before fabricating anything, then test how close the prediction gets.</p>
+    </section>
+
+    <section>
+      <h2>Key results</h2>
+      <div class="stats">
+        <div class="stat"><b>70.5 oz</b><span>Actual failure load</span></div>
+        <div class="stat"><b>80 oz</b><span>Predicted buckling load (±25 oz model uncertainty)</span></div>
+        <div class="stat"><b>0.34</b><span>Real load-to-cost ratio, oz/$ (predicted 0.384)</span></div>
+        <div class="stat"><b>$208.30</b><span>Hypothetical truss cost</span></div>
+      </div>
+      <p>The solver flagged members 11 and 13 as critical, and the real truss failed at member 13. The measured failure load fell within the model's uncertainty range.</p>
+    </section>
+
+    <section>
+      <h2>Solver capabilities</h2>
+      <div class="two">
+        <div>
+          <h3>Force analysis</h3>
+          <ul>
+            <li>Method of Joints for 2D trusses: member forces from equilibrium equations</li>
+            <li>Direct Stiffness Method for frames and indeterminate structures</li>
+          </ul>
+          <h3>Visualization</h3>
+          <ul>
+            <li>Shear and moment diagrams (SFD / BMD) and deformed shape</li>
+            <li>Critical member identification with force color-mapping</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Stress and failure checks</h3>
+          <ul>
+            <li>Combined axial and bending stress</li>
+            <li>Euler / Johnson column buckling prediction</li>
+          </ul>
+          <h3>Flexible inputs</h3>
+          <ul>
+            <li>Cross-section geometry and material properties</li>
+            <li>Selectable support types and boundary conditions</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>My contribution</h2>
+      <ul>
+        <li>Developed the MATLAB analysis tool and later generalized it from a truss-only solver into a 2D truss and frame analyzer with the stress, buckling, and diagram features above.</li>
+        <li>Used the solver to compare candidate geometries under the cost and geometry constraints before fabrication.</li>
+        <li>Worked with my lab group to construct the acrylic truss and run the load test.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Links</h2>
+      <p><a class="btn" href="../Jaden_Murchison_Resume.pdf">Resume</a></p>
+    </section>
+
+    <footer>Jaden Murchison · <a href="../index.html">Back to portfolio</a></footer>
+  </div>
+</body>
+</html>
