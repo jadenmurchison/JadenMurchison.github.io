@@ -12,7 +12,7 @@
     <a class="back" href="../index.html">&larr; All projects</a>
 
     <header class="hero" style="margin-top:16px">
-      <div class="eyebrow">EK301 Engineering Mechanics · Spring 2026, solver extended after</div>
+      <div class="eyebrow">EK301 Engineering Mechanics · Spring 2026 group lab, solver rebuilt and extended on my own</div>
       <h1>Truss Design &amp; MATLAB Solver</h1>
       <p>A structural analysis program used to design a truss under geometry and cost constraints, then checked against reality by building the truss from acrylic and loading it until it failed.</p>
       <div class="tags">
@@ -73,10 +73,11 @@
 
     <section>
       <h2>My contribution</h2>
+      <p>The original truss design, construction, and load test were a group lab. Afterward I rebuilt the MATLAB program from scratch on my own and kept extending it by myself.</p>
       <ul>
-        <li>Wrote the MATLAB solver myself, then generalized it from a truss-only tool into a 2D truss and frame analyzer with the stress, buckling, and diagram features above.</li>
-        <li>Used the solver to compare candidate geometries under the cost and geometry constraints before fabrication.</li>
-        <li>Built and load-tested the acrylic truss and compared the result against the solver's prediction.</li>
+        <li>Rewrote the solver entirely myself, then generalized it from a truss-only tool into a 2D truss and frame analyzer with the stress, buckling, and diagram features above.</li>
+        <li>Added Direct Stiffness Method support for indeterminate structures, combined axial and bending stress, Euler / Johnson buckling checks, and automatic shear, moment, and deformed shape diagrams.</li>
+        <li>With my lab group, built the acrylic truss and load-tested it against the solver's prediction.</li>
       </ul>
     </section>
 
