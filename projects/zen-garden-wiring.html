@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zen garden wiring</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clear bench reference, engineer to engineer
+   IDEA: a printed wiring sheet pinned above the workbench
+   PICTURE: the full pin-level schematic, white sheet on steel
+   COLOUR and TYPE: steel panel, black ink, wire colours carry meaning; Inter Tight + Inter
+   LAYOUT: title, sheet full width, legend strip, wire list, build notes */
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--ink:light-dark(#14161a,#eceff1);--mute:light-dark(#4a5560,#a7b0b8);--card:light-dark(#ffffff,#1f2428);--rule:light-dark(#b9c1c8,#2f363c);--red:#e8251a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(4vw,16px);max-width:1320px;margin:0 auto}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.4vw,46px)}h2{font-size:24px;margin-bottom:14px}
+p{margin:0}.lede{color:var(--mute);max-width:68ch;margin-top:12px}
+pre,.scroll{overflow-x:auto}code{font:14px/1.5 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<header class="band" style="padding-bottom:18px">
+<h1>Robotic zen garden: full wiring</h1>
+<p class="lede">Every connection as built: the ESP32-S3 SuperMini, two DRV8825 drivers, two NEMA 17 steppers, the LM2596 buck converter, the I2C LCD, the RGBW LED strip and the INMP441 microphone. The SuperMini is drawn with USB-C on the left: 5V, GND, 3V3 and 13–8 along the top edge, TX, RX and 1–7 along the bottom.</p>
+</header>
+<style>.sheet{background:#fff;border-radius:10px;box-shadow:0 1px 0 var(--rule),0 10px 30px -18px #0006;padding:10px}.sheet svg{display:block;width:100%;height:auto;min-width:880px}.hint{font-size:13px;color:var(--mute);margin-top:8px}@media(min-width:920px){.hint{display:none}}</style>
+<section class="band" style="padding-top:0">
+<figure style="margin:0"><div class="scroll sheet">
+<svg viewBox="0 0 1400 1090" role="img" aria-label="Full wiring diagram: a 12 V adapter feeds an LM2596 buck and two DRV8825 drivers; an ESP32-S3 SuperMini drives both drivers, an I2C LCD, an LED strip and an INMP441 I2S microphone; each driver runs one NEMA 17 stepper." xmlns="http://www.w3.org/2000/svg" font-family="Inter, Arial, sans-serif">
+<defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="#d9dde2"/></pattern></defs>
+<rect width="1400" height="1090" fill="#ffffff"/><rect width="1400" height="1090" fill="url(#grid)"/>
+<path d="M190 75 L290 75" fill="none" stroke="#d62828" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M190 120 L290 120" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M215 75 L215 1010 L1002 1010" fill="none" stroke="#d62828" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="215" cy="75" r="4.2" fill="#d62828"/>
+<path d="M245 120 L245 1040 L1002 1040" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="245" cy="120" r="4.2" fill="#1b1b1b"/>
+<line x1="215" y1="1010" x2="1002" y2="1010" stroke="#d62828" stroke-width="6" stroke-linecap="round"/>
+<line x1="245" y1="1040" x2="1002" y2="1040" stroke="#1b1b1b" stroke-width="6" stroke-linecap="round"/>
+<path d="M652 810 L652 1010" fill="none" stroke="#d62828" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="652" cy="1010" r="4.2" fill="#d62828"/>
+<path d="M626 810 L626 1040" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="626" cy="1040" r="4.2" fill="#1b1b1b"/>
+<path d="M1002 810 L1002 1010" fill="none" stroke="#d62828" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1002" cy="1010" r="4.2" fill="#d62828"/>
+<path d="M976 810 L976 1040" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="976" cy="1040" r="4.2" fill="#1b1b1b"/>
+<path d="M470 75 L500 75 L500 210 L1030 210" fill="none" stroke="#f08c00" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1030 120 L1030 240" fill="none" stroke="#f08c00" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1030" cy="210" r="4.2" fill="#f08c00"/>
+<path d="M1030 120 L1080 120" fill="none" stroke="#f08c00" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1030 240 L1110 240" fill="none" stroke="#f08c00" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1030" cy="240" r="4.2" fill="#f08c00"/>
+<path d="M500 210 L500 355 L560 355 L560 400" fill="none" stroke="#f08c00" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="500" cy="210" r="4.2" fill="#f08c00"/>
+<path d="M800 400 L800 70 L1080 70" fill="none" stroke="#0c8599" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M840 400 L840 95 L1080 95" fill="none" stroke="#2b9348" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M880 400 L880 250 L1095 250 L1095 262 L1110 262" fill="none" stroke="#d6336c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M640 400 L640 370 L478 370" fill="none" stroke="#b08900" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="640" cy="370" r="4.2" fill="#b08900"/>
+<path d="M478 640 L924 640" fill="none" stroke="#b08900" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M522 640 L522 700" fill="none" stroke="#b08900" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="522" cy="640" r="4.2" fill="#b08900"/>
+<path d="M548 640 L548 700" fill="none" stroke="#b08900" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="548" cy="640" r="4.2" fill="#b08900"/>
+<path d="M574 640 L574 700" fill="none" stroke="#b08900" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="574" cy="640" r="4.2" fill="#b08900"/>
+<path d="M872 640 L872 700" fill="none" stroke="#b08900" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="872" cy="640" r="4.2" fill="#b08900"/>
+<path d="M898 640 L898 700" fill="none" stroke="#b08900" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="898" cy="640" r="4.2" fill="#b08900"/>
+<path d="M924 640 L924 700" fill="none" stroke="#b08900" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="924" cy="640" r="4.2" fill="#b08900"/>
+<path d="M600 700 L600 686" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M626 700 L626 686" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M652 700 L652 686" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M600 686 L652 686" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="626" cy="686" r="4.2" fill="#1b1b1b"/>
+<path d="M626 686 L626 678" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M617 678H635M620.5 673H631.5M624 668H628" stroke="#1b1b1b" stroke-width="2" fill="none"/>
+<path d="M950 700 L950 686" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M976 700 L976 686" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1002 700 L1002 686" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M950 686 L1002 686" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="976" cy="686" r="4.2" fill="#1b1b1b"/>
+<path d="M976 686 L976 678" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M967 678H985M970.5 673H981.5M974 668H978" stroke="#1b1b1b" stroke-width="2" fill="none"/>
+<path d="M760 520 L760 560 L496 560 L496 700" fill="none" stroke="#1c7ed6" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M800 520 L800 575 L470 575 L470 700" fill="none" stroke="#7048e8" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M840 520 L840 600 L846 600 L846 700" fill="none" stroke="#1c7ed6" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M880 520 L880 615 L820 615 L820 700" fill="none" stroke="#7048e8" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M522 810 L522 895" fill="none" stroke="#2f9e44" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M548 810 L548 895" fill="none" stroke="#212529" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M574 810 L574 895" fill="none" stroke="#e03131" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M600 810 L600 895" fill="none" stroke="#1971c2" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M872 810 L872 895" fill="none" stroke="#2f9e44" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M898 810 L898 895" fill="none" stroke="#212529" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M924 810 L924 895" fill="none" stroke="#e03131" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M950 810 L950 895" fill="none" stroke="#1971c2" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M600 400 L600 394" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M591 394H609M594.5 389H605.5M598 384H602" stroke="#1b1b1b" stroke-width="2" fill="none"/>
+<path d="M470 120 L488 120 L488 134" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M479 134H497M482.5 139H493.5M486 144H490" stroke="#1b1b1b" stroke-width="2" fill="none"/>
+<path d="M268 120 L268 150" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="268" cy="120" r="4.2" fill="#1b1b1b"/>
+<path d="M259 150H277M262.5 155H273.5M266 160H270" stroke="#1b1b1b" stroke-width="2" fill="none"/>
+<text x="268" y="175" font-size="9" fill="#1b1b1b" text-anchor="middle" font-weight="600">common</text>
+<text x="268" y="186" font-size="9" fill="#1b1b1b" text-anchor="middle" font-weight="600">GND</text>
+<path d="M1080 145 L1060 145 L1060 160" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1051 160H1069M1054.5 165H1065.5M1058 170H1062" stroke="#1b1b1b" stroke-width="2" fill="none"/>
+<path d="M1110 284 L1092 284 L1092 298" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1083 298H1101M1086.5 303H1097.5M1090 308H1094" stroke="#1b1b1b" stroke-width="2" fill="none"/>
+<rect x="989.0" y="244" width="32" height="12" rx="2" fill="#f3e6c8" stroke="#5a4a2a" stroke-width="1.2"/>
+<line x1="997.0" y1="244" x2="997.0" y2="256" stroke="#8a5a2a" stroke-width="2"/>
+<line x1="1003.0" y1="244" x2="1003.0" y2="256" stroke="#8a5a2a" stroke-width="2"/>
+<line x1="1009.0" y1="244" x2="1009.0" y2="256" stroke="#8a5a2a" stroke-width="2"/>
+<text x="1005.0" y="239" font-size="11" fill="#1b1b1b" text-anchor="middle" font-weight="400">470 Ω</text>
+<rect x="30" y="40" width="160" height="110" rx="6" fill="#e9ecef" stroke="#2b2b2b" stroke-width="1.5"/>
+<text x="110" y="78" font-size="14" fill="#1b1b1b" text-anchor="middle" font-weight="600">12 V DC adapter</text>
+<text x="110" y="97" font-size="12" fill="#495057" text-anchor="middle" font-weight="400">5 A or more</text>
+<text x="110" y="116" font-size="12" fill="#495057" text-anchor="middle" font-weight="400">barrel jack</text>
+<text x="178" y="79" font-size="13" fill="#d62828" text-anchor="end" font-weight="700">+</text>
+<text x="178" y="124" font-size="15" fill="#1b1b1b" text-anchor="end" font-weight="700">−</text>
+<circle cx="190" cy="75" r="4" fill="#ced4da" stroke="#7a5c12" stroke-width="1"/>
+<circle cx="190" cy="120" r="4" fill="#ced4da" stroke="#7a5c12" stroke-width="1"/>
+<rect x="290" y="40" width="180" height="135" rx="6" fill="#1c4f9c" stroke="#0f2f63" stroke-width="1.5"/>
+<circle cx="380" cy="72" r="13" fill="#adb5bd" stroke="#495057"/><circle cx="380" cy="72" r="6" fill="#495057"/>
+<text x="380" y="100" font-size="14" fill="#fff" text-anchor="middle" font-weight="600">LM2596 buck</text>
+<text x="380" y="160" font-size="11" fill="#dbe4ff" text-anchor="middle" font-weight="400">set OUT to 5.0 V first</text>
+<text x="302" y="79" font-size="11" fill="#fff" text-anchor="start" font-weight="400">IN+</text>
+<text x="302" y="124" font-size="11" fill="#fff" text-anchor="start" font-weight="400">IN−</text>
+<text x="458" y="79" font-size="11" fill="#fff" text-anchor="end" font-weight="400">OUT+</text>
+<text x="458" y="124" font-size="11" fill="#fff" text-anchor="end" font-weight="400">OUT−</text>
+<circle cx="290" cy="75" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<circle cx="290" cy="120" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<circle cx="470" cy="75" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<circle cx="470" cy="120" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<rect x="520" y="400" width="400" height="120" rx="8" fill="#1d3557" stroke="#0b1a2e" stroke-width="1.5"/>
+<rect x="488" y="440" width="34" height="40" rx="5" fill="#adb5bd" stroke="#495057"/>
+<text x="500" y="434" font-size="10" fill="#1b1b1b" text-anchor="middle" font-weight="400">USB-C</text>
+<rect x="790" y="440" width="44" height="40" rx="3" fill="#9aa4ae" stroke="#57606a"/>
+<text x="712" y="456" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">ESP32-S3</text>
+<text x="712" y="474" font-size="12" fill="#dbe4ff" text-anchor="middle" font-weight="400">SuperMini</text>
+<text x="878" y="456" font-size="10" fill="#b6c2d9" text-anchor="middle" font-weight="400">RGB LED</text>
+<text x="878" y="470" font-size="10" fill="#b6c2d9" text-anchor="middle" font-weight="400">= GPIO 48</text>
+<text x="594" y="456" font-size="10" fill="#b6c2d9" text-anchor="middle" font-weight="400">BOOT = 0</text>
+<text x="594" y="470" font-size="10" fill="#b6c2d9" text-anchor="middle" font-weight="400">3 = boot pin</text>
+<circle cx="560" cy="400" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="560" y="420" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">5V</text>
+<circle cx="600" cy="400" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="600" y="420" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">GND</text>
+<circle cx="640" cy="400" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="640" y="420" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">3V3</text>
+<circle cx="680" cy="400" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="680" y="420" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">13</text>
+<circle cx="720" cy="400" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="720" y="420" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">12</text>
+<circle cx="760" cy="400" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="760" y="420" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">11</text>
+<circle cx="800" cy="400" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="800" y="420" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">10</text>
+<circle cx="840" cy="400" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="840" y="420" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">9</text>
+<circle cx="880" cy="400" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="880" y="420" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">8</text>
+<circle cx="560" cy="520" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="560" y="507" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">TX</text>
+<circle cx="600" cy="520" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="600" y="507" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">RX</text>
+<circle cx="640" cy="520" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="640" y="507" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">1</text>
+<circle cx="680" cy="520" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="680" y="507" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">2</text>
+<circle cx="720" cy="520" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="720" y="507" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">3</text>
+<circle cx="760" cy="520" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="760" y="507" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">4</text>
+<circle cx="800" cy="520" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="800" y="507" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">5</text>
+<circle cx="840" cy="520" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="840" y="507" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">6</text>
+<circle cx="880" cy="520" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="880" y="507" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">7</text>
+<circle cx="720" cy="310" r="68" fill="#3b2a6b" stroke="#1e1238" stroke-width="1.5"/>
+<circle cx="720" cy="310" r="10" fill="none" stroke="#c5b8f0" stroke-width="1.2" stroke-dasharray="2 2"/>
+<path d="M690 280 L668 280 L668 288" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M659 288H677M662.5 293H673.5M666 298H670" stroke="#1b1b1b" stroke-width="2" fill="none"/>
+<path d="M750 280 L772 280 L772 288" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M763 288H781M766.5 293H777.5M770 298H774" stroke="#1b1b1b" stroke-width="2" fill="none"/>
+<path d="M690 340 L690 368 L720 368 L720 400" fill="none" stroke="#9c36b5" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M690 310 L672 310 L672 385 L680 385 L680 400" fill="none" stroke="#3b5bdb" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M750 340 L750 385 L760 385 L760 400" fill="none" stroke="#e8590c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M750 310 L790 310 L790 232 L640 232 L640 370" fill="none" stroke="#b08900" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M478 370 L478 640" fill="none" stroke="#b08900" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="478" cy="640" r="4.2" fill="#b08900"/>
+<circle cx="690" cy="280" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="690" y="271" font-size="9.5" fill="#f3f0ff" text-anchor="middle" font-weight="400">L/R</text>
+<circle cx="690" cy="310" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="690" y="301" font-size="9.5" fill="#f3f0ff" text-anchor="middle" font-weight="400">WS</text>
+<circle cx="690" cy="340" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="690" y="331" font-size="9.5" fill="#f3f0ff" text-anchor="middle" font-weight="400">SCK</text>
+<circle cx="750" cy="280" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="750" y="271" font-size="9.5" fill="#f3f0ff" text-anchor="middle" font-weight="400">GND</text>
+<circle cx="750" cy="310" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="750" y="301" font-size="9.5" fill="#f3f0ff" text-anchor="middle" font-weight="400">VDD</text>
+<circle cx="750" cy="340" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="750" y="331" font-size="9.5" fill="#f3f0ff" text-anchor="middle" font-weight="400">SD</text>
+<circle cx="720" cy="310" r="4" fill="#adb5bd" stroke="#7a5c12" stroke-width="1"/>
+<text x="720" y="301" font-size="9.5" fill="#c5b8f0" text-anchor="middle" font-weight="400">NC</text>
+<text x="628" y="300" font-size="12" fill="#1b1b1b" text-anchor="end" font-weight="600">INMP441</text>
+<text x="628" y="315" font-size="11" fill="#495057" text-anchor="end" font-weight="400">I2S mic</text>
+<text x="628" y="330" font-size="11" fill="#495057" text-anchor="end" font-weight="400">3.3 V only</text>
+<rect x="456" y="700" width="210" height="110" rx="6" fill="#2e1f5e" stroke="#140b33" stroke-width="1.5"/>
+<text x="561" y="748" font-size="14" fill="#fff" text-anchor="middle" font-weight="600">DRV8825</text>
+<text x="561" y="764" font-size="11" fill="#d0c6ff" text-anchor="middle" font-weight="400">arm A · base</text>
+<text x="561" y="779" font-size="9.5" fill="#a99be0" text-anchor="middle" font-weight="400">M0, M1 to GND · M2 high</text>
+<circle cx="470" cy="700" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="470" y="716" font-size="9" fill="#fff" text-anchor="middle" font-weight="400">DIR</text>
+<circle cx="496" cy="700" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="496" y="716" font-size="9" fill="#fff" text-anchor="middle" font-weight="400">STEP</text>
+<circle cx="522" cy="700" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="522" y="716" font-size="9" fill="#fff" text-anchor="middle" font-weight="400">SLP</text>
+<circle cx="548" cy="700" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="548" y="716" font-size="9" fill="#fff" text-anchor="middle" font-weight="400">RST</text>
+<circle cx="574" cy="700" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="574" y="716" font-size="9" fill="#fff" text-anchor="middle" font-weight="400">M2</text>
+<circle cx="600" cy="700" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="600" y="716" font-size="9" fill="#fff" text-anchor="middle" font-weight="400">M1</text>
+<circle cx="626" cy="700" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="626" y="716" font-size="9" fill="#fff" text-anchor="middle" font-weight="400">M0</text>
+<circle cx="652" cy="700" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="652" y="716" font-size="9" fill="#fff" text-anchor="middle" font-weight="400">EN</text>
+<circle cx="470" cy="810" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="470" y="799" font-size="9" fill="#fff" text-anchor="middle" font-weight="400">GND</text>
+<circle cx="496" cy="810" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="496" y="799" font-size="9" fill="#fff" text-anchor="middle" font-weight="400">FLT</text>
+<circle cx="522" cy="810" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="522" y="799" font-size="9" fill="#fff" text-anchor="middle" font-weight="400">A2</text>
+<circle cx="548" cy="810" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="548" y="799" font-size="9" fill="#fff" text-anchor="middle" font-weight="400">A1</text>
+<circle cx="574" cy="810" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="574" y="799" font-size="9" fill="#fff" text-anchor="middle" font-weight="400">B1</text>
+<circle cx="600" cy="810" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="600" y="799" font-size="9" fill="#fff" text-anchor="middle" font-weight="400">B2</text>
+<circle cx="626" cy="810" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="626" y="799" font-size="9" fill="#fff" text-anchor="middle" font-weight="400">GND</text>
+<circle cx="652" cy="810" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="652" y="799" font-size="9" fill="#fff" text-anchor="middle" font-weight="400">VMOT</text>
+<rect x="806" y="700" width="210" height="110" rx="6" fill="#2e1f5e" stroke="#140b33" stroke-width="1.5"/>
+<text x="911" y="748" font-size="14" fill="#fff" text-anchor="middle" font-weight="600">DRV8825</text>
+<text x="911" y="764" font-size="11" fill="#d0c6ff" text-anchor="middle" font-weight="400">arm B · second link</text>
+<text x="911" y="779" font-size="9.5" fill="#a99be0" text-anchor="middle" font-weight="400">M0, M1 to GND · M2 high</text>
+<circle cx="820" cy="700" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="820" y="716" font-size="9" fill="#fff" text-anchor="middle" font-weight="400">DIR</text>
+<circle cx="846" cy="700" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="846" y="716" font-size="9" fill="#fff" text-anchor="middle" font-weight="400">STEP</text>
+<circle cx="872" cy="700" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="872" y="716" font-size="9" fill="#fff" text-anchor="middle" font-weight="400">SLP</text>
+<circle cx="898" cy="700" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="898" y="716" font-size="9" fill="#fff" text-anchor="middle" font-weight="400">RST</text>
+<circle cx="924" cy="700" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="924" y="716" font-size="9" fill="#fff" text-anchor="middle" font-weight="400">M2</text>
+<circle cx="950" cy="700" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="950" y="716" font-size="9" fill="#fff" text-anchor="middle" font-weight="400">M1</text>
+<circle cx="976" cy="700" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="976" y="716" font-size="9" fill="#fff" text-anchor="middle" font-weight="400">M0</text>
+<circle cx="1002" cy="700" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="1002" y="716" font-size="9" fill="#fff" text-anchor="middle" font-weight="400">EN</text>
+<circle cx="820" cy="810" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="820" y="799" font-size="9" fill="#fff" text-anchor="middle" font-weight="400">GND</text>
+<circle cx="846" cy="810" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="846" y="799" font-size="9" fill="#fff" text-anchor="middle" font-weight="400">FLT</text>
+<circle cx="872" cy="810" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="872" y="799" font-size="9" fill="#fff" text-anchor="middle" font-weight="400">A2</text>
+<circle cx="898" cy="810" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="898" y="799" font-size="9" fill="#fff" text-anchor="middle" font-weight="400">A1</text>
+<circle cx="924" cy="810" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="924" y="799" font-size="9" fill="#fff" text-anchor="middle" font-weight="400">B1</text>
+<circle cx="950" cy="810" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="950" y="799" font-size="9" fill="#fff" text-anchor="middle" font-weight="400">B2</text>
+<circle cx="976" cy="810" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="976" y="799" font-size="9" fill="#fff" text-anchor="middle" font-weight="400">GND</text>
+<circle cx="1002" cy="810" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="1002" y="799" font-size="9" fill="#fff" text-anchor="middle" font-weight="400">VMOT</text>
+<rect x="506" y="895" width="110" height="95" rx="10" fill="#ced4da" stroke="#495057" stroke-width="1.5"/>
+<text x="522" y="908" font-size="9" fill="#2f9e44" text-anchor="middle" font-weight="700">GN</text>
+<text x="548" y="908" font-size="9" fill="#212529" text-anchor="middle" font-weight="700">BK</text>
+<text x="574" y="908" font-size="9" fill="#e03131" text-anchor="middle" font-weight="700">RD</text>
+<text x="600" y="908" font-size="9" fill="#1971c2" text-anchor="middle" font-weight="700">BU</text>
+<text x="561" y="926" font-size="11" fill="#212529" text-anchor="middle" font-weight="600">NEMA 17</text>
+<text x="561" y="940" font-size="10" fill="#343a40" text-anchor="middle" font-weight="400">arm A</text>
+<circle cx="561" cy="961" r="12" fill="#adb5bd" stroke="#495057"/><circle cx="561" cy="961" r="3.5" fill="#343a40"/>
+<text x="531" y="985" font-size="9" fill="#495057" text-anchor="middle" font-weight="600">coil A</text>
+<text x="591" y="985" font-size="9" fill="#495057" text-anchor="middle" font-weight="600">coil B</text>
+<rect x="856" y="895" width="110" height="95" rx="10" fill="#ced4da" stroke="#495057" stroke-width="1.5"/>
+<text x="872" y="908" font-size="9" fill="#2f9e44" text-anchor="middle" font-weight="700">GN</text>
+<text x="898" y="908" font-size="9" fill="#212529" text-anchor="middle" font-weight="700">BK</text>
+<text x="924" y="908" font-size="9" fill="#e03131" text-anchor="middle" font-weight="700">RD</text>
+<text x="950" y="908" font-size="9" fill="#1971c2" text-anchor="middle" font-weight="700">BU</text>
+<text x="911" y="926" font-size="11" fill="#212529" text-anchor="middle" font-weight="600">NEMA 17</text>
+<text x="911" y="940" font-size="10" fill="#343a40" text-anchor="middle" font-weight="400">arm B</text>
+<circle cx="911" cy="961" r="12" fill="#adb5bd" stroke="#495057"/><circle cx="911" cy="961" r="3.5" fill="#343a40"/>
+<text x="881" y="985" font-size="9" fill="#495057" text-anchor="middle" font-weight="600">coil A</text>
+<text x="941" y="985" font-size="9" fill="#495057" text-anchor="middle" font-weight="600">coil B</text>
+<rect x="1080" y="40" width="280" height="135" rx="6" fill="#1f6f3f" stroke="#0b3d20" stroke-width="1.5"/>
+<rect x="1150" y="58" width="192" height="64" rx="3" fill="#7fc45a" stroke="#2b5d1a"/>
+<text x="1246" y="86" font-size="13" fill="#1d3b10" text-anchor="middle" font-weight="600">16×2 I2C LCD</text>
+<text x="1246" y="104" font-size="11" fill="#1d3b10" text-anchor="middle" font-weight="400">PCF8574 backpack</text>
+<text x="1246" y="152" font-size="11" fill="#d3f9d8" text-anchor="middle" font-weight="400">address 0x27</text>
+<circle cx="1080" cy="70" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="1092" y="74" font-size="10" fill="#fff" text-anchor="start" font-weight="400">SCL</text>
+<circle cx="1080" cy="95" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="1092" y="99" font-size="10" fill="#fff" text-anchor="start" font-weight="400">SDA</text>
+<circle cx="1080" cy="120" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="1092" y="124" font-size="10" fill="#fff" text-anchor="start" font-weight="400">VCC</text>
+<circle cx="1080" cy="145" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="1092" y="149" font-size="10" fill="#fff" text-anchor="start" font-weight="400">GND</text>
+<rect x="1110" y="225" width="250" height="75" rx="4" fill="#f1f3f5" stroke="#495057" stroke-width="1.5"/>
+<rect x="1190" y="250" width="18" height="18" rx="2" fill="#fff" stroke="#868e96"/><circle cx="1199" cy="259" r="4" fill="#ffd43b"/>
+<rect x="1218" y="250" width="18" height="18" rx="2" fill="#fff" stroke="#868e96"/><circle cx="1227" cy="259" r="4" fill="#ffd43b"/>
+<rect x="1246" y="250" width="18" height="18" rx="2" fill="#fff" stroke="#868e96"/><circle cx="1255" cy="259" r="4" fill="#ffd43b"/>
+<rect x="1274" y="250" width="18" height="18" rx="2" fill="#fff" stroke="#868e96"/><circle cx="1283" cy="259" r="4" fill="#ffd43b"/>
+<rect x="1302" y="250" width="18" height="18" rx="2" fill="#fff" stroke="#868e96"/><circle cx="1311" cy="259" r="4" fill="#ffd43b"/>
+<rect x="1330" y="250" width="18" height="18" rx="2" fill="#fff" stroke="#868e96"/><circle cx="1339" cy="259" r="4" fill="#ffd43b"/>
+<text x="1250" y="290" font-size="11" fill="#343a40" text-anchor="middle" font-weight="400">addressable RGBW LED strip, 5 V</text>
+<circle cx="1110" cy="240" r="4" fill="#ced4da" stroke="#7a5c12" stroke-width="1"/>
+<text x="1122" y="244" font-size="10" fill="#343a40" text-anchor="start" font-weight="400">5V</text>
+<circle cx="1110" cy="262" r="4" fill="#ced4da" stroke="#7a5c12" stroke-width="1"/>
+<text x="1122" y="266" font-size="10" fill="#343a40" text-anchor="start" font-weight="400">DIN</text>
+<circle cx="1110" cy="284" r="4" fill="#ced4da" stroke="#7a5c12" stroke-width="1"/>
+<text x="1122" y="288" font-size="10" fill="#343a40" text-anchor="start" font-weight="400">GND</text>
+<text x="380" y="1004" font-size="11" fill="#d62828" text-anchor="middle" font-weight="600">12 V bus (terminal block)</text>
+<text x="380" y="1060" font-size="11" fill="#1b1b1b" text-anchor="middle" font-weight="600">GND bus (terminal block)</text>
+<rect x="1060" y="900" width="310" height="160" rx="2" fill="#ffffff" stroke="#343a40" stroke-width="1.5"/>
+<line x1="1060" y1="945" x2="1370" y2="945" stroke="#343a40"/><line x1="1060" y1="985" x2="1370" y2="985" stroke="#343a40"/><line x1="1060" y1="1022" x2="1370" y2="1022" stroke="#343a40"/>
+<text x="1075" y="930" font-size="15" fill="#1b1b1b" text-anchor="start" font-weight="700">Robotic zen garden: wiring</text>
+<text x="1075" y="970" font-size="12" fill="#343a40" text-anchor="start" font-weight="400">ESP32-S3 SuperMini · 2× DRV8825 · LM2596</text>
+<text x="1075" y="1009" font-size="11" fill="#343a40" text-anchor="start" font-weight="400">Dot = joined. Crossing, no dot = not joined.</text>
+<text x="1075" y="1046" font-size="11" fill="#343a40" text-anchor="start" font-weight="400">Every ground symbol joins the GND bus.</text>
+</svg></div><figcaption class="hint">Swipe sideways to see the whole sheet.</figcaption></figure>
+</section>
+<style>.legend{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px}.legend span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}.legend i{width:26px;height:4px;border-radius:2px;display:inline-block}</style>
+<section class="band" style="padding-top:0">
+<div class="legend" aria-label="Wire colour legend">
+<span><i style="background:#d62828"></i>12 V</span><span><i style="background:#1b1b1b;outline:1px solid var(--rule)"></i>Ground</span><span><i style="background:#f08c00"></i>5 V</span><span><i style="background:#b08900"></i>3.3 V</span><span><i style="background:#1c7ed6"></i>STEP</span><span><i style="background:#7048e8"></i>DIR</span><span><i style="background:#2b9348"></i>SDA</span><span><i style="background:#0c8599"></i>SCL</span><span><i style="background:#d6336c"></i>LED data</span><span><i style="background:#212529;outline:1px solid var(--rule)"></i>Motor black</span><span><i style="background:#2f9e44"></i>Motor green</span><span><i style="background:#e03131"></i>Motor red</span><span><i style="background:#1971c2"></i>Motor blue</span><span><i style="background:#9c36b5"></i>Mic SCK</span><span><i style="background:#3b5bdb"></i>Mic WS</span><span><i style="background:#e8590c"></i>Mic SD</span>
+</div>
+</section>
+<style>.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px 28px}.why article{background:var(--card);border-radius:10px;padding:18px 20px}.why h3{font-size:18px;font-weight:600;margin:0 0 8px;display:flex;align-items:center;gap:10px}.why h3 i{width:12px;height:12px;border-radius:50%;flex:none}.why p{font-size:15.5px;margin:0 0 8px}.why p:last-child{margin:0}</style>
+<section class="band" style="padding-top:8px">
+<h2>How the circuit works, and why it's wired this way</h2>
+<div class="why">
+<article><h3><i style="background:#d62828"></i>One adapter, three voltages</h3>
+<p>The steppers use 12 V. Higher supply voltage lets current build up in the coils faster, so the motors keep their torque at speed. The SuperMini, LCD and LEDs need 5 V, and the logic signals and microphone run at 3.3 V.</p>
+<p>The LM2596 is a switching regulator. It steps 12 V down to 5 V at roughly 85–90% efficiency, where a linear regulator would burn the extra 7 V off as heat. The SuperMini's own regulator makes 3.3 V from its 5V pin. That 3.3 V holds the drivers' SLP, RST and M2 pins high, and powers the mic, which draw only a few milliamps.</p></article>
+<article><h3><i style="background:#1b1b1b"></i>Terminal blocks and one shared ground</h3>
+<p>Motor current goes straight from the 12 V supply to each driver's VMOT and GND pins. It never passes through the SuperMini. The DRV8825's header pins carry that current, so seat each driver firmly and keep its VMOT, GND and motor wires short. A loose breadboard contact here shows up as skipped steps and heat.</p>
+<p>Every signal is a voltage measured against ground. A 3.3 V STEP pulse only means something to the driver if both boards share the same 0 V. That's why every ground symbol on the sheet joins one GND bus. Missing grounds are the most common reason a stepper jitters or doesn't move.</p></article>
+<article><h3><i style="background:#1c7ed6"></i>STEP, DIR and the DRV8825 drivers</h3>
+<p>An ESP32-S3 pin can supply only a few tens of milliamps at 3.3 V, far too little for a motor coil. The DRV8825 handles the power. Each of its two H-bridges switches 12 V across one coil and chops it to hold the current set by its pot.</p>
+<p>The S3 sends two signals per motor: GPIO 4 and 5 drive STEP and DIR on driver 1 (base arm), and GPIO 6 and 7 do the same on driver 2 (second link). Each STEP pulse moves one microstep, so pulse rate sets speed, and the DIR level sets direction. The DRV8825 makes its own logic supply and reads 3.3 V signals directly.</p></article>
+<article><h3><i style="background:#b08900"></i>SLP, RST and the microstep pins</h3>
+<p>On the DRV8825, SLP and RST are pulled low inside the chip, so a new driver starts asleep and in reset. Both are tied to 3V3 so the driver runs. If either floats or drops, the outputs switch off and the shaft turns freely.</p>
+<p>M2 goes to 3V3 and M0 and M1 go to ground, which selects 1/16 step. One motor revolution then takes 3200 steps, so the ball glides instead of ticking. Grounding M0 and M1 directly, instead of relying on the chip's internal pull-downs, keeps the setting fixed even with electrical noise from the motors.</p>
+<p>The sheet draws each driver rotated so its logic pins face the SuperMini and its power and motor pins face the motor. Read the pin names, not the left-to-right order on your bench.</p></article>
+
+<article><h3><i style="background:#5c940d"></i>Motor coils</h3>
+<p>A bipolar NEMA 17 has two independent coils, and its four wires are two pairs. The driver turns the rotor by reversing current through each coil in sequence. On the DRV8825, A1/A2 drive coil A and B1/B2 drive coil B. On both drivers, black goes to A1, green to A2, red to B1 and blue to B2, and the sheet draws each wire in its real color.</p>
+<p>If a pair gets split across both outputs, the coils fight each other and the motor buzzes instead of turning. Swapping the two wires of one coil reverses direction, the same effect as flipping DIR in code.</p></article>
+<article><h3><i style="background:#0c8599"></i>LCD on I2C</h3>
+<p>The PCF8574 backpack converts two-wire I2C into the eight or so parallel pins a 16×2 LCD needs. That saves about six GPIOs. SDA carries data on GPIO 9 and SCL carries the clock on GPIO 10, wired straight to the backpack, so start the bus with <code>Wire.begin(9, 10)</code>. The display answers at address 0x27.</p>
+<p>The LCD runs on 5 V. Its backpack has weak pull-up resistors to 5 V on SDA and SCL, which only let a tiny current reach the S3's pins, and the S3 reads its 3.3 V-level signals reliably. It works in this build. If the LCD ever shows garbage or the bus locks up, a bidirectional I2C level shifter between the two is the fix.</p></article>
+<article><h3><i style="background:#d6336c"></i>LED strip and resistor</h3>
+<p>Addressable LEDs take a single, timing-critical data line. GPIO 8 drives DIN directly at 3.3 V, which this RGBW strip accepts, using <code>NEO_GRBW + NEO_KHZ800</code>. GPIO 8 has no boot duties, so the strip gets no stray data at power-on.</p>
+<p>The 470 Ω resistor sits in the data line before DIN. It damps ringing on the fast edges and protects the first LED's input. The strip takes power straight from the buck converter, not through the SuperMini, because each LED can draw up to about 60 mA. The firmware caps brightness at about 10% to keep that current down.</p></article>
+<article><h3><i style="background:#9c36b5"></i>The INMP441 microphone</h3>
+<p>The INMP441 is a digital mic. It converts sound to numbers on its own board and sends them over I2S, so electrical noise picked up on the wires doesn't distort the reading the way it would with an analog mic. That matters here, with switching motors nearby.</p>
+<p>SCK (GPIO 12) is the bit clock, and WS (GPIO 13) marks each left/right sample frame. The S3 generates both. SD (GPIO 11) is the data line, coming from the mic into the S3. Tying L/R to ground puts the mic on the left channel, so the code reads the left channel only. The mic runs on 3.3 V and is damaged by 5 V.</p></article>
+<article><h3><i style="background:#868e96"></i>Spare pins</h3>
+<p>This build leaves TX, RX and GPIO 1–3 free. GPIO 3 is a boot pin, so keep it for inputs only. GPIO 1 and 2 are the best spares, for homing sensors later. GPIO 48 drives the onboard RGB LED.</p>
+<p>The S3 has two processor cores. Run motor stepping on one and Wi-Fi, the LEDs and the mic on the other, so the motors don't stutter when the network is busy.</p></article>
+</div>
+</section>
+<style>table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden}th,td{text-align:left;padding:9px 14px;border-bottom:1px solid var(--rule);vertical-align:top}th{font-size:13px;font-weight:600;color:var(--mute)}tbody tr:last-child td{border-bottom:0}td.g{white-space:nowrap}.sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:0}.grp td{background:light-dark(#eef1f3,#252b30);font-weight:600;font-size:14px}</style>
+<style>
+.ck-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:0 0 14px}
+.ck-bar{flex:1 1 220px;height:10px;border-radius:99px;background:var(--rule);overflow:hidden}
+.ck-bar i{display:block;height:100%;width:0;background:#2f9e44;transition:width .2s}
+.ck-count{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.ck-reset{font:inherit;font-size:13px;padding:6px 12px;border-radius:8px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.ck-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}
+.ck-card{background:var(--card);border-radius:10px;padding:14px 16px}
+.ck-card h3{margin:0 0 4px;font-size:15px;font-weight:600}
+.ck-card .sub{margin:0 0 8px;font-size:13px;color:var(--mute)}
+.ck-pin{font-size:12px;font-weight:700;color:var(--mute);margin:12px 0 2px;text-transform:uppercase;letter-spacing:.04em}
+.ck-item{display:flex;align-items:center;gap:10px;padding:6px 4px;border-radius:6px;cursor:pointer;font-size:15px}
+.ck-item:hover{background:color-mix(in srgb,var(--rule) 35%,transparent)}
+.ck-item input{width:18px;height:18px;margin:0;accent-color:#2f9e44;flex:none}
+.ck-item .sw{width:12px;height:12px;border-radius:3px;flex:none}
+.ck-item .pn{font-weight:600;min-width:62px}
+.ck-item .nt{color:var(--mute);font-size:13px;margin-left:auto;text-align:right}
+.ck-item:has(input:checked) .dst,.ck-item:has(input:checked) .pn{text-decoration:line-through;color:var(--mute)}
+.ck-done{display:none;color:#2f9e44;font-weight:600;font-size:14px}
+</style>
+<section class="band" style="padding-top:8px">
+<h2>ESP32 pin checklist</h2>
+<p class="lede" style="margin:-6px 0 16px">One box per wire that lands on a SuperMini pin. Check each one as you plug it in or verify it. Checks are saved in this browser only, so each teammate keeps their own.</p>
+<div class="ck-head"><span class="ck-count" id="ckc">0 of 0 connected</span><div class="ck-bar" aria-hidden="true"><i id="ckb"></i></div><span class="ck-done" id="ckd">All ESP32 connections checked</span><button class="ck-reset" id="ckr" type="button">Clear all</button></div>
+<div class="ck-grid" id="ckg"></div>
+</section>
+<script>
+(()=>{
+const K={v12:'#d62828',gnd:'#1b1b1b',v5:'#f08c00',v33:'#b08900',step:'#1c7ed6',dir:'#7048e8',sda:'#2b9348',scl:'#0c8599',din:'#d6336c',sck:'#9c36b5',ws:'#3b5bdb',sd:'#e8590c',none:'#adb5bd'};
+const edges=[
+ ['Top edge','5V, GND, 3V3 and GPIO 13–8, USB-C on the left',[
+  ['5V','v5',[['Buck OUT+ (5 V)','Power in']]],
+  ['GND','gnd',[['GND bus','Common ground']]],
+  ['3V3','v33',[['Driver 1 SLP',''],['Driver 1 RST',''],['Driver 1 M2','1/16 step'],['Driver 2 SLP',''],['Driver 2 RST',''],['Driver 2 M2','1/16 step'],['Mic VDD','3.3 V only']]],
+  ['GPIO 13','ws',[['Mic WS','I2S word select']]],
+  ['GPIO 12','sck',[['Mic SCK','I2S bit clock']]],
+  ['GPIO 11','sd',[['Mic SD','Data into the S3']]],
+  ['GPIO 10','scl',[['LCD SCL','I2C clock']]],
+  ['GPIO 9','sda',[['LCD SDA','I2C data']]],
+  ['GPIO 8','din',[['470 Ω resistor → LED strip DIN','LED data']]]
+ ]],
+ ['Bottom edge','TX, RX and GPIO 1–7',[
+  ['GPIO 4','step',[['Driver 1 STEP','Base arm']]],
+  ['GPIO 5','dir',[['Driver 1 DIR','Base arm']]],
+  ['GPIO 6','step',[['Driver 2 STEP','Second link']]],
+  ['GPIO 7','dir',[['Driver 2 DIR','Second link']]],
+  ['Spare','none',[['TX, RX and GPIO 1–3 left empty','Nothing connected']]]
+ ]]
+];
+const KEY='zen-esp-pin-checklist-v1';
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let html='',n=0;
+for(const [title,sub,pins] of edges){
+ html+=`<div class="ck-card"><h3>${esc(title)}</h3><p class="sub">${esc(sub)}</p>`;
+ for(const [pin,col,items] of pins){
+  if(items.length>1) html+=`<div class="ck-pin">${esc(pin)} · ${items.length} wires</div>`;
+  for(const [dst,note] of items){
+   const id=pin+'>'+dst;n++;
+   html+=`<label class="ck-item"><input type="checkbox" data-id="${esc(id)}"${saved[id]?' checked':''}><span class="sw" style="background:${K[col]}"></span><span class="pn">${esc(pin)}</span><span class="dst">→ ${esc(dst)}</span><span class="nt">${esc(note)}</span></label>`;
+  }
+ }
+ html+='</div>';
+}
+const g=document.getElementById('ckg');g.innerHTML=html;
+const boxes=[...g.querySelectorAll('input')];
+function upd(){const d=boxes.filter(b=>b.checked).length;document.getElementById('ckc').textContent=`${d} of ${n} connected`;document.getElementById('ckb').style.width=(100*d/n)+'%';document.getElementById('ckd').style.display=d===n?'inline':'none'}
+function save(){const o={};boxes.forEach(b=>{if(b.checked)o[b.dataset.id]=1});try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+g.addEventListener('change',()=>{save();upd()});
+document.getElementById('ckr').addEventListener('click',()=>{boxes.forEach(b=>b.checked=false);save();upd()});
+upd();
+})();
+</script>
+<section class="band" style="padding-top:8px">
+<h2>Wire list</h2>
+<p class="lede" style="margin:-6px 0 16px">Every connection in the build, grouped by part. Pins are named by the GPIO numbers printed on the SuperMini.</p>
+<table class="stack"><thead><tr><th>From</th><th>To</th><th>Signal</th><th>Note</th></tr></thead><tbody id="wl"></tbody></table>
+</section>
+<style>.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}.note{background:var(--card);border-radius:10px;padding:16px 18px;border-top:3px solid var(--c,var(--rule))}.note h3{margin:0 0 6px;font-size:16px;font-weight:600}.note p{color:var(--mute);font-size:15px}</style>
+<section class="band" style="padding-top:8px">
+<h2>Before you power it up</h2>
+<div class="notes" id="notes"></div>
+</section>
+<section class="band" style="padding-top:8px">
+<h2>Pin constants for your code</h2>
+<div style="position:relative"><button id="cp" style="position:absolute;right:10px;top:10px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--rule);background:var(--card);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer">Copy</button>
+<pre id="code" style="background:var(--card);border-radius:10px;padding:18px 20px;margin:0"><code>// Robotic zen garden: ESP32-S3 SuperMini + 2x DRV8825 (as built)
+#define A_STEP    4   // -> driver 1 STEP (base arm)
+#define A_DIR     5   // -> driver 1 DIR
+#define B_STEP    6   // -> driver 2 STEP (second link)
+#define B_DIR     7   // -> driver 2 DIR
+#define LCD_SDA   9   // Wire.begin(LCD_SDA, LCD_SCL), LCD at 0x27
+#define LCD_SCL  10
+#define LED_PIN   8   // -> 470 ohm -> strip DIN (NEO_GRBW)
+#define MIC_SCK  12   // -> mic SCK (I2S bit clock)
+#define MIC_WS   13   // -> mic WS  (I2S word select)
+#define MIC_SD   11   // &lt;- mic SD  (I2S data in)
+#define RGB_LED  48   // onboard RGB LED (red/green swapped)
+#define MICROSTEPS 16 // M2 high, M0 and M1 to GND</code></pre></div>
+</section>
+<footer class="band" style="padding-top:0;font-size:13px;color:var(--mute)">Zen Gardners · ME416 · pin names follow the ESP32-S3 SuperMini silkscreen.</footer>
+<script>{
+const C={v12:'#d62828',gnd:'#1b1b1b',v5:'#f08c00',v33:'#b08900',step:'#1c7ed6',dir:'#7048e8',en:'#0b8a7a',sda:'#2b9348',scl:'#0c8599',din:'#d6336c',c1:'#5c940d',c2:'#a0522d',sck:'#9c36b5',ws:'#3b5bdb',sd:'#e8590c',mbk:'#212529',mgn:'#2f9e44',mrd:'#e03131',mbu:'#1971c2'};
+const rows=[
+['Power'],
+['12 V supply +','Buck IN+, VMOT on driver 1 and driver 2','v12','12 V DC supply rated 3–5 A'],
+['12 V supply −','Buck IN−, GND beside VMOT on both drivers','gnd',''],
+['Buck OUT+ (5 V)','SuperMini 5V, LCD VCC, LED strip 5V','v5','Adjust to 5.0 V before connecting anything'],
+['Buck OUT−','GND bus','gnd','Same as IN− on LM2596 boards'],
+['ESP32-S3 SuperMini, top edge'],
+['5V','Buck OUT+','v5','Power in. Disconnect while USB is plugged in'],
+['GND','GND bus','gnd',''],
+['3V3','SLP, RST and M2 on both drivers; mic VDD','v33','Logic level only'],
+['GPIO 13','Mic WS','ws',''],
+['GPIO 12','Mic SCK','sck',''],
+['GPIO 11','Mic SD','sd','Data comes from the mic into the S3'],
+['GPIO 10','LCD SCL','scl',''],
+['GPIO 9','LCD SDA','sda',''],
+['GPIO 8','470 Ω → LED DIN','din',''],
+['ESP32-S3 SuperMini, bottom edge'],
+['GPIO 4','Driver 1 STEP','step','Base arm'],
+['GPIO 5','Driver 1 DIR','dir',''],
+['GPIO 6','Driver 2 STEP','step','Second link'],
+['GPIO 7','Driver 2 DIR','dir',''],
+['TX, RX, GPIO 1–3','Nothing','gnd','Spare'],
+['DRV8825 drivers (both)'],
+['SLP, RST, M2','3V3','v33','Driver awake, 1/16 step'],
+['EN, M0, M1','GND','gnd','Always enabled'],
+['FAULT','Nothing','gnd','Fault output, not used'],
+['A1 / A2','Motor black / green','mbk','Coil A'],
+['B1 / B2','Motor red / blue','mrd','Coil B; swap a pair to reverse direction'],
+['LCD and LEDs'],
+['LCD GND, LED strip GND','GND bus','gnd',''],
+['Microphone'],
+['Mic VDD','3V3','v33','3.3 V only. Never 5 V'],
+['Mic GND, Mic L/R','GND','gnd','L/R low makes it the left channel'],
+['Mic middle pin','Nothing','gnd','Leave unconnected']
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const names={v12:'12 V',gnd:'Ground',v5:'5 V',v33:'3.3 V',step:'STEP',dir:'DIR',en:'Enable',sda:'I2C data',scl:'I2C clock',din:'LED data',c1:'Coil A',c2:'Coil B',mbk:'Motor black',mgn:'Motor green',mrd:'Motor red',mbu:'Motor blue',sck:'I2S clock',ws:'I2S word select',sd:'I2S data'};
+document.getElementById('wl').innerHTML=rows.map(r=>r.length===1?`<tr class="grp"><td colspan="4">${esc(r[0])}</td></tr>`:`<tr><td class="g">${esc(r[0])}</td><td>${esc(r[1])}</td><td class="g"><span class="sw" style="background:${C[r[2]]}"></span>${esc(names[r[2]])}</td><td>${esc(r[3])}</td></tr>`).join('');
+const notes=[
+['#f08c00','Set the buck first','Power the LM2596 from 12 V with nothing on its output. Turn the brass screw until a multimeter reads 5.0 V at OUT+, then wire the SuperMini, LCD and LEDs.'],
+['#e8251a','Never unplug a motor while powered','Disconnecting a stepper with 12 V on can destroy a DRV8825 instantly. Switch off the supply before you touch motor wires or pull a driver out of the breadboard.'],
+['#1c7ed6','Set the current limit','On the DRV8825 the current limit is VREF × 2 (R100 sense resistors). For about 1 A, turn the pot until VREF reads 0.50 V, measured between the pot and GND with 12 V connected. Lower is quieter and cooler.'],
+['#e8251a','Recommended: 100 µF at each driver','Not in the current build, but worth adding: one 100 µF capacitor (25 V or more) across VMOT and GND at each driver, stripe to GND. It absorbs voltage spikes from the motor wiring that can exceed the driver\'s rating. A 1000 µF capacitor across the LED strip\'s 5V and GND helps the same way.'],
+['#d6336c','LED strip power','A cheap LM2596 handles about 2 A continuously. Keep the 10% brightness cap in the firmware; at full white a long strip would draw far more than the buck can supply.'],
+['#9c36b5','Microphone voltage','The INMP441 runs on 3.3 V and is damaged by 5 V, so its VDD goes to the SuperMini\'s 3V3 pin, never to the buck output.'],
+['#3b5bdb','Uploading to the S3','In the Arduino IDE pick ESP32S3 Dev Module, set USB CDC On Boot to Enabled, and set PSRAM to QSPI PSRAM. If the upload can\'t connect, hold BOOT while plugging in USB. Unplug the buck\'s 5 V wire whenever USB is connected.'],
+['#0b8a7a','Common ground','Every ground symbol on the sheet is one connection: the supply, buck, SuperMini, drivers, LCD, LED strip and mic all share it.']
+];
+document.getElementById('notes').innerHTML=notes.map(n=>`<div class="note" style="--c:${n[0]}"><h3>${esc(n[1])}</h3><p>${esc(n[2])}</p></div>`).join('');
+const b=document.getElementById('cp');b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('code').innerText);b.textContent='Copied'}catch(e){b.textContent='Select and copy'}setTimeout(()=>b.textContent='Copy',1800)});
+}</script>
+</body></html>
