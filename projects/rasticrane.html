@@ -20,11 +20,7 @@
       </div>
     </header>
 
-    <!-- HERO MEDIA: replace this box with a YouTube embed or photo.
-      <div class="video"><iframe src="https://www.youtube.com/embed/VIDEO_ID" title="RASTICrane demo" allowfullscreen loading="lazy"></iframe></div>
-      <img class="media" src="../images/rasticrane.jpg" alt="RASTICrane stamping letters">
-    -->
-    <div class="media" style="aspect-ratio:16/9;display:grid;place-items:center;color:var(--muted)">Demo video or photo coming soon</div>
+    <figure class="fig" style="margin:0 0 8px"><video controls preload="metadata" playsinline><source src="../videos/rasticrane-stamp-run.mp4" type="video/mp4">Your browser does not support embedded video. <a href="../videos/rasticrane-stamp-run.mp4">Download the video</a>.</video><figcaption>A full stamping run, start to finish.</figcaption></figure>
 
     <section>
       <h2>Goal</h2>
@@ -39,6 +35,11 @@
         <div class="stat"><b>3.67 mm</b><span>Average systematic offset</span></div>
         <div class="stat"><b>22</b><span>Laser-cut parts, 3 servos</span></div>
       </div>
+    </section>
+
+    <section>
+      <h2>Test setup</h2>
+      <figure class="fig"><img src="../images/rasticrane-setup.jpg" alt="Top view of the RASTICrane stamp setup with the marked origin, ink pad, and paper" width="4032" height="3024" loading="lazy"><figcaption>Top view of the setup. The red plus at the center of the arm is the origin, the orange x is the ink pad, and the green diamond is on the paper. Five pink circles and the pink letters spelling &ldquo;ricky&rdquo; are the stamp targets.</figcaption></figure>
     </section>
 
     <section>
@@ -68,6 +69,7 @@
       <h2>Simulator and documents</h2>
       <p><b>RASTICrane simulator.</b> An interactive 3D model of the arm built from the CAD. Drag the base, the arm links, or the end-effector plate, or use the three servo sliders, to see the pose. It can overlay the reachable workspace and is pre-loaded with my servo calibration, so servo numbers map to real arm angles.</p>
       <p><a class="btn" href="../rasticrane-sim.html">Open the RASTICrane simulator</a></p>
+      <figure class="fig"><img src="../images/rasticrane-simulation.png" alt="Screenshot of the RASTICrane simulator" width="1823" height="939" loading="lazy"><figcaption>Screenshot of the simulator with the arm posed over the workspace.</figcaption></figure>
       <p><b>Lab 2 report.</b> Covers the AprilTag offsets, per-letter stamping accuracy, the error budget, and the analysis behind the results above.</p>
       <p><a class="btn" href="../docs/ME416_RASTICrane_Lab_2_Report.pdf">Open Lab 2 report (PDF)</a></p>
     </section>

@@ -18,11 +18,7 @@
       <div class="tags"><span class="tag">Arduino Uno</span><span class="tag">C++</span><span class="tag">SolidWorks</span><span class="tag">3D printing</span><span class="tag">Sensor integration</span></div>
     </header>
 
-    <!-- HERO MEDIA: replace this box with a YouTube embed or photo.
-      <div class="video"><iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Demo" allowfullscreen loading="lazy"></iframe></div>
-      <img class="media" src="../images/deskinator.jpg" alt="The Deskinator">
-    -->
-    <div class="media" style="aspect-ratio:16/9;display:grid;place-items:center;color:var(--muted)">Demo video or photo coming soon</div>
+    <figure class="fig" style="margin:0 0 8px"><video controls preload="metadata" playsinline><source src="../videos/deskinator-final.mp4" type="video/mp4">Your browser does not support embedded video. <a href="../videos/deskinator-final.mp4">Download the video</a>.</video><figcaption>Full showcase and breakdown of the project.</figcaption></figure>
 
     <section>
       <h2>Goal</h2>
@@ -37,6 +33,15 @@
     <section>
       <h2>How it works</h2>
       <ul><li>An Arduino Uno controls two DC motors through an L298N driver with PWM speed control.</li><li>Two ultrasonic sensors watch the distance to the desk surface to keep the robot from driving off an edge; software thresholds filter out missed-echo outliers.</li><li>An IR sensor provides touchless start; an LED and buzzer notify the user.</li><li>A centrifugal blower, switched by a MOSFET from a separate 12 V lithium-ion pack, pulls debris through a nozzle into a 3D-printed collection chamber.</li><li>Motors and blower run on separate batteries (9 V and 12 V) to keep motor noise off the logic.</li></ul>
+    </section>
+
+    <section>
+      <h2>The robot and its vacuum system</h2>
+      <div class="gallery">
+        <figure class="fig"><img src="../images/deskinator.png" alt="Front isometric view of the Deskinator" width="1462" height="997" loading="lazy"><figcaption>The finished Deskinator, front isometric view.</figcaption></figure>
+        <figure class="fig"><img src="../images/deskinator-vacuum-system.jpg" alt="The Deskinator vacuum system" width="4284" height="5712" loading="lazy"><figcaption>The vacuum system: a 75 mm (3 in) 12 V centrifugal blower connected by screws to a 3D-printed funnel, with a tube that sucks up the rice.</figcaption></figure>
+      </div>
+      <figure class="fig"><video controls preload="metadata" playsinline><source src="../videos/deskinator-vacuum-system.mp4" type="video/mp4">Your browser does not support embedded video. <a href="../videos/deskinator-vacuum-system.mp4">Download the video</a>.</video><figcaption>The vacuum system on its own, apart from the full robot.</figcaption></figure>
     </section>
 
     <section>

@@ -18,11 +18,7 @@
       <div class="tags"><span class="tag">Arduino Uno</span><span class="tag">C++</span><span class="tag">Onshape</span><span class="tag">3D printing</span><span class="tag">Circuit design</span></div>
     </header>
 
-    <!-- HERO MEDIA: replace this box with a YouTube embed or photo.
-      <div class="video"><iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Demo" allowfullscreen loading="lazy"></iframe></div>
-      <img class="media" src="../images/temp-monitor.jpg" alt="Room Temperature Monitor">
-    -->
-    <div class="media" style="aspect-ratio:16/9;display:grid;place-items:center;color:var(--muted)">Demo video or photo coming soon</div>
+    <figure class="fig" style="margin:0 0 8px"><video controls preload="metadata" playsinline><source src="../videos/temp-monitor-demo.mp4" type="video/mp4">Your browser does not support embedded video. <a href="../videos/temp-monitor-demo.mp4">Download the video</a>.</video><figcaption>Testing and showcase of the room temperature monitor.</figcaption></figure>
 
     <section>
       <h2>Goal</h2>
@@ -37,6 +33,15 @@
     <section>
       <h2>How it works</h2>
       <ul><li>A TMP36 analog sensor is read by the Arduino Uno and converted to degrees in C++.</li><li>A 16x2 I2C LCD shows the live temperature; a green LED stays on during normal operation.</li><li>Outside the set range, the Arduino sounds a piezo buzzer and lights a red LED.</li><li>All connections are soldered and covered with heat-shrink, with ground and power wires joined in twist-nut caps inside the enclosure.</li><li>The enclosure is a custom ABS box designed in CAD and 3D printed, with a laser-cut acrylic base plate and a 3D-printed battery holder.</li></ul>
+    </section>
+
+    <section>
+      <h2>The build</h2>
+      <div class="gallery">
+        <figure class="fig"><img src="../images/temp-monitor-outside.jpg" alt="Front view of the monitor with the lid on" width="4284" height="5712" loading="lazy"><figcaption>Front view with the lid on and the monitor powered on.</figcaption></figure>
+        <figure class="fig"><img src="../images/temp-monitor-inside.jpg" alt="Top view of the monitor with the lid off" width="4284" height="5712" loading="lazy"><figcaption>Top view with the lid off and the monitor powered on.</figcaption></figure>
+        <figure class="fig"><img src="../images/temp-monitor-cad.jpg" alt="Onshape CAD assembly of the enclosure, lid off" width="1418" height="783" loading="lazy"><figcaption>Isometric view of the Onshape CAD assembly with the lid off.</figcaption></figure>
+      </div>
     </section>
 
     <section>

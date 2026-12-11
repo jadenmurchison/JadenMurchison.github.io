@@ -18,15 +18,16 @@
       <div class="tags"><span class="tag">Thermodynamics</span><span class="tag">Fluid mechanics</span><span class="tag">Arduino</span><span class="tag">SolidWorks</span><span class="tag">Circuit design</span></div>
     </header>
 
-    <!-- HERO MEDIA: replace this box with a YouTube embed or photo.
-      <div class="video"><iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Demo" allowfullscreen loading="lazy"></iframe></div>
-      <img class="media" src="../images/nozzle.jpg" alt="BURPG Horizontal Nozzle Test">
-    -->
-    <div class="media" style="aspect-ratio:16/9;display:grid;place-items:center;color:var(--muted)">Demo video or photo coming soon</div>
+    <figure class="fig" style="margin:0 0 8px"><video controls preload="metadata" playsinline><source src="../videos/burpg-test-fire.mp4" type="video/mp4">Your browser does not support embedded video. <a href="../videos/burpg-test-fire.mp4">Download the video</a>.</video><figcaption>Full test fire of the nozzle.</figcaption></figure>
 
     <section>
       <h2>Goal</h2>
       <p>Design a convergent-divergent nozzle and its test electronics for a hybrid rocket engine targeting 45,000 ft, deriving every geometric and thermodynamic parameter from first principles, then take it through formal design reviews (CoDR, PDR, CDR) to a live test fire.</p>
+    </section>
+
+    <section>
+      <h2>Test fire</h2>
+      <figure class="fig portrait"><img src="../images/burpg-test-fire.jpg" alt="The nozzle during the test fire" width="1179" height="2092" loading="lazy"><figcaption>A frame from the test fire.</figcaption></figure>
     </section>
 
     <section>
@@ -61,7 +62,7 @@
 
     <section>
       <h2>Code</h2>
-      <p><b>Test stand firmware.</b> The Arduino code for the test stand, updated after CDR: debounced button start, timed solenoid valve and e-match sequence, and load cell logging to an SD card.</p>
+      <p><b>Test stand firmware.</b> The Arduino code for the test stand: debounced button start, timed solenoid valve and e-match sequence, and load cell logging to an SD card.</p>
       <p><a class="btn" href="https://github.com/jadenmurchison7-gif/JadenMurchison.github.io/tree/main/code/burpg-nozzle">View code on GitHub</a></p>
     </section>
 
