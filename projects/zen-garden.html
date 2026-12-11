@@ -70,6 +70,34 @@
     </section>
 
     <section>
+      <h2>Control app (website GUI)</h2>
+      <p>The garden is run from a web app that works in any browser on a phone or laptop. It sends high-level commands to the ESP32 over Wi-Fi (an HTTP API) and never individual stepper pulses, so the ESP32 stays in charge of kinematics, motion planning, and step timing. The app has five tabs, and the demo mode lets anyone try it without a garden connected.</p>
+      <div class="two">
+        <div>
+          <h3>1. Connect</h3>
+          <p>Enter the ESP32's address (its IP or <code>zengarden.local</code>) and test the connection. Leaving it blank runs the app in demo mode. With auto-sync on, every change is sent to the garden as you make it.</p>
+        </div>
+        <div>
+          <h3>2. Patterns</h3>
+          <p>Eight starting designs, including spirograph, spiral, rings, star, and Lissajous. Clicking a card loads that pattern straight into the studio.</p>
+        </div>
+        <div>
+          <h3>3. Studio</h3>
+          <p>Sliders for speed, size, detail, and rotation, plus toggles to repeat the pattern and to smooth the sand afterward. A sand preview redraws as each setting changes. Send the result to the garden, and pause, smooth the sand, or send the arm home at any time.</p>
+        </div>
+        <div>
+          <h3>4. Light</h3>
+          <p>Choose solid, breathe, rainbow, or follow-ball lighting, pick one of eight color swatches, and set brightness with a slider. An optional mode makes the light react to the room's sound level. The preview follows the choice.</p>
+        </div>
+        <div>
+          <h3>5. Garden</h3>
+          <p>Shows where the real ball is on a 3D model of our assembly when "Read live position" is on. Drag to orbit the view and scroll to zoom.</p>
+        </div>
+      </div>
+      <p><a class="btn" href="https://saps4808.github.io/still-zen-garden-control">Try the live control app demo</a></p>
+    </section>
+
+    <section>
       <h2>Housing assembly video</h2>
       <p>A full walkthrough of the Config C two-stepper housing assembly, from the base seams through the mechanism, magnet stack, electronics, and shell. The steps match the assembly checklist below.</p>
       <video class="media" controls preload="metadata" playsinline style="aspect-ratio:16/9;background:#000">
