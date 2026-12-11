@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deskinator wiring</title>
+<meta name="claude:search" content="A printed-style wiring sheet for an autonomous desk-cleaning robot built on an Arduino Uno with an L298N motor driver, two HC-SR04 ultrasonic sensors, an IR start sensor and a MOSFET-switched 12 V blower. It shows a pin-level schematic, a colour legend, explanations of each sub-circuit, a pin checklist that can be ticked off, a full wire list and pin constants for the code. Like a bench reference or circuit diagram for a student robotics project.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--ink:light-dark(#14161a,#eceff1);--mute:light-dark(#4a5560,#a7b0b8);--card:light-dark(#ffffff,#1f2428);--rule:light-dark(#b9c1c8,#2f363c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(4vw,16px);max-width:1320px;margin:0 auto}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.4vw,46px)}h2{font-size:24px;margin-bottom:14px}
+p{margin:0}.lede{color:var(--mute);max-width:68ch;margin-top:12px}
+pre,.scroll{overflow-x:auto}code{font:14px/1.5 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<header class="band" style="padding-bottom:18px">
+<p style="margin:0 0 10px"><a href="deskinator.html" style="color:inherit">&larr; Back to The Deskinator</a></p>
+<h1>Deskinator: full wiring</h1>
+<p class="lede">Every connection as built for the EK210 desk-cleaning robot: the Arduino Uno, the L298N driver and its two drive motors, two HC-SR04 ultrasonic edge sensors, the IR start sensor, the MOSFET-switched 12 V blower, the LED and the buzzer. Redrawn from the team's Tinkercad circuit and checked against its schematic, where pin headers stand in for the L298N and the blower. The Uno is drawn with USB on the left: digital pins 13–2 along the top edge, power and analog pins along the bottom.</p>
+</header>
+<style>.sheet{background:#fff;border-radius:10px;box-shadow:0 1px 0 var(--rule),0 10px 30px -18px #0006;padding:10px}.sheet svg{display:block;width:100%;height:auto;min-width:880px}.hint{font-size:13px;color:var(--mute);margin-top:8px}@media(min-width:920px){.hint{display:none}}</style>
+<section class="band" style="padding-top:0">
+<figure style="margin:0"><div class="scroll sheet">
+<svg viewBox="0 0 1400 1100" role="img" aria-label="Full wiring diagram: a 9 V battery powers an Arduino Uno, whose VIN feeds an L298N driving two DC motors; a 12 V pack powers a centrifugal blower switched by an N-MOSFET on pin 9; two HC-SR04 ultrasonic sensors, an IR sensor, an LED and a buzzer connect to the Uno and share a 5 V rail and ground." xmlns="http://www.w3.org/2000/svg" font-family="Inter, Arial, sans-serif">
+<defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="#d9dde2"/></pattern></defs>
+<rect width="1400" height="1100" fill="#ffffff"/><rect width="1400" height="1100" fill="url(#grid)"/>
+<path d="M40 30 L1340 30" fill="none" stroke="#f08c00" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="130" y="22" font-size="11" fill="#f08c00" text-anchor="start" font-weight="600">5 V rail (breadboard + row)</text>
+<path d="M580 720 L580 790 L40 790 L40 30" fill="none" stroke="#f08c00" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M250 290 L250 30" fill="none" stroke="#f08c00" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="250" cy="30" r="4.2" fill="#f08c00"/>
+<path d="M870 170 L870 190 L810 190 L810 30" fill="none" stroke="#f08c00" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="810" cy="30" r="4.2" fill="#f08c00"/>
+<path d="M1090 170 L1090 190 L1025 190 L1025 30" fill="none" stroke="#f08c00" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1025" cy="30" r="4.2" fill="#f08c00"/>
+<path d="M1270 170 L1270 190 L1240 190 L1240 30" fill="none" stroke="#f08c00" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1240" cy="30" r="4.2" fill="#f08c00"/>
+<path d="M660 720 L660 820 L295 820 L295 500" fill="none" stroke="#868e96" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="478" y="836" font-size="11" fill="#495057" text-anchor="middle" font-weight="600">VIN → L298N VS (about 9 V)</text>
+<path d="M425 640 L450 640" fill="none" stroke="#868e96" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M425 690 L450 690" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M960 560 L960 320 L310 320" fill="none" stroke="#7048e8" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M920 560 L920 345 L310 345" fill="none" stroke="#1c7ed6" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M760 560 L760 370 L310 370" fill="none" stroke="#7048e8" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M680 560 L680 395 L310 395" fill="none" stroke="#1c7ed6" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M600 560 L600 420 L310 420" fill="none" stroke="#7048e8" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M560 560 L560 445 L310 445" fill="none" stroke="#7048e8" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M105 500 L105 560" fill="none" stroke="#212529" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M140 500 L140 560" fill="none" stroke="#e03131" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M195 500 L195 560" fill="none" stroke="#212529" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M230 500 L230 560" fill="none" stroke="#e03131" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M265 500 L265 514" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M256 514H274M259.5 519H270.5M263 524H267" stroke="#1b1b1b" stroke-width="2" fill="none"/>
+<path d="M900 170 L900 250 L880 250 L880 560" fill="none" stroke="#0c8599" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M930 170 L930 270 L840 270 L840 560" fill="none" stroke="#d9a400" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M960 170 L960 184" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M951 184H969M954.5 189H965.5M958 194H962" stroke="#1b1b1b" stroke-width="2" fill="none"/>
+<path d="M1120 170 L1120 300 L1040 300 L1040 560" fill="none" stroke="#0c8599" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1150 170 L1150 760 L940 760 L940 720" fill="none" stroke="#d9a400" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1180 170 L1180 184" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1171 184H1189M1174.5 189H1185.5M1178 194H1182" stroke="#1b1b1b" stroke-width="2" fill="none"/>
+<path d="M1350 170 L1350 980 L820 980 L820 720" fill="none" stroke="#2b9348" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1310 170 L1310 184" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1301 184H1319M1304.5 189H1315.5M1308 194H1312" stroke="#1b1b1b" stroke-width="2" fill="none"/>
+<path d="M480 80 L610 80 L610 95" fill="none" stroke="#d62828" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="560" cy="80" r="4.2" fill="#d62828"/>
+<path d="M480 130 L500 130 L500 140" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M491 140H509M494.5 145H505.5M498 150H502" stroke="#1b1b1b" stroke-width="2" fill="none"/>
+<path d="M560 80 L560 112" fill="none" stroke="#d62828" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M560 148 L560 185" fill="none" stroke="#1971c2" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="551" y="112" width="18" height="36" rx="2" fill="#2b2b2b"/><rect x="551" y="114" width="18" height="6" fill="#adb5bd"/>
+<text x="544" y="128" font-size="10" fill="#495057" text-anchor="end" font-weight="400">flyback</text>
+<text x="544" y="141" font-size="10" fill="#495057" text-anchor="end" font-weight="400">diode</text>
+<path d="M610 165 L610 205" fill="none" stroke="#1971c2" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M560 185 L610 185" fill="none" stroke="#1971c2" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="610" cy="185" r="4.2" fill="#1971c2"/>
+<circle cx="560" cy="185" r="4.2" fill="#1971c2"/>
+<path d="M610 270 L610 282" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M601 282H619M604.5 287H615.5M608 292H612" stroke="#1b1b1b" stroke-width="2" fill="none"/>
+<path d="M650 237 L660 237" fill="none" stroke="#d6336c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="660" y="231" width="40" height="12" rx="2" fill="#f3e6c8" stroke="#5a4a2a" stroke-width="1.2"/>
+<line x1="672.0" y1="231" x2="672.0" y2="243" stroke="#8a5a2a" stroke-width="2"/>
+<line x1="680.0" y1="231" x2="680.0" y2="243" stroke="#8a5a2a" stroke-width="2"/>
+<line x1="688.0" y1="231" x2="688.0" y2="243" stroke="#8a5a2a" stroke-width="2"/>
+<text x="680.0" y="224" font-size="11" fill="#1b1b1b" text-anchor="middle" font-weight="400">1 kΩ</text>
+<path d="M700 237 L720 237 L720 560" fill="none" stroke="#d6336c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="720" cy="262" r="4.2" fill="#d6336c"/>
+<path d="M720 262 L735 262" fill="none" stroke="#d6336c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="735" y="256" width="40" height="12" rx="2" fill="#f3e6c8" stroke="#5a4a2a" stroke-width="1.2"/>
+<line x1="747.0" y1="256" x2="747.0" y2="268" stroke="#8a5a2a" stroke-width="2"/>
+<line x1="755.0" y1="256" x2="755.0" y2="268" stroke="#8a5a2a" stroke-width="2"/>
+<line x1="763.0" y1="256" x2="763.0" y2="268" stroke="#8a5a2a" stroke-width="2"/>
+<text x="755.0" y="284" font-size="11" fill="#1b1b1b" text-anchor="middle" font-weight="400">10 kΩ</text>
+<path d="M775 262 L790 262 L790 270" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M781 270H799M784.5 275H795.5M788 280H792" stroke="#1b1b1b" stroke-width="2" fill="none"/>
+<path d="M860 720 L860 830" fill="none" stroke="#5c940d" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M849 830 L871 830 L860 848 Z" fill="#69db7c" stroke="#2b8a3e" stroke-width="1.5"/><line x1="849" y1="849" x2="871" y2="849" stroke="#2b8a3e" stroke-width="2.4"/>
+<path d="M860 849 L860 863" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M851 863H869M854.5 868H865.5M858 873H862" stroke="#1b1b1b" stroke-width="2" fill="none"/>
+<text x="878" y="838" font-size="11" fill="#1b1b1b" text-anchor="start" font-weight="600">green LED</text>
+<text x="878" y="852" font-size="9.5" fill="#868e96" text-anchor="start" font-weight="400">no series resistor</text>
+<path d="M900 720 L900 800 L1000 800 L1000 850" fill="none" stroke="#9c36b5" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1050 850 L1080 850 L1080 858" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1071 858H1089M1074.5 863H1085.5M1078 868H1082" stroke="#1b1b1b" stroke-width="2" fill="none"/>
+<path d="M520 560 L520 548" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M511 548H529M514.5 543H525.5M518 538H522" stroke="#1b1b1b" stroke-width="2" fill="none"/>
+<path d="M620 720 L620 734" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M611 734H629M614.5 739H625.5M618 744H622" stroke="#1b1b1b" stroke-width="2" fill="none"/>
+<rect x="330" y="55" width="150" height="100" rx="6" fill="#343a40" stroke="#212529" stroke-width="1.5"/>
+<rect x="330" y="55" width="40" height="100" rx="6" fill="#e8a33d"/>
+<text x="425" y="100" font-size="18" fill="#fff" text-anchor="middle" font-weight="700">12 V</text>
+<text x="425" y="120" font-size="11" fill="#dee2e6" text-anchor="middle" font-weight="400">Li-ion pack</text>
+<text x="425" y="136" font-size="11" fill="#dee2e6" text-anchor="middle" font-weight="400">blower only</text>
+<text x="470" y="85" font-size="13" fill="#ff8787" text-anchor="end" font-weight="700">+</text>
+<text x="470" y="135" font-size="15" fill="#fff" text-anchor="end" font-weight="700">−</text>
+<circle cx="480" cy="80" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<circle cx="480" cy="130" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<rect x="590" y="95" width="150" height="70" rx="6" fill="#2b2b2b" stroke="#000" stroke-width="1.5"/>
+<circle cx="700" cy="130" r="24" fill="#495057" stroke="#adb5bd"/><circle cx="700" cy="130" r="8" fill="#ced4da"/>
+<text x="622" y="127" font-size="12" fill="#fff" text-anchor="start" font-weight="600">Blower</text>
+<text x="622" y="143" font-size="10" fill="#ced4da" text-anchor="start" font-weight="400">12 V</text>
+<text x="606" y="109" font-size="11" fill="#ff8787" text-anchor="start" font-weight="700">+</text>
+<text x="606" y="160" font-size="12" fill="#fff" text-anchor="start" font-weight="700">−</text>
+<circle cx="610" cy="95" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<circle cx="610" cy="165" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<rect x="585" y="205" width="65" height="65" rx="4" fill="#212529" stroke="#000" stroke-width="1.5"/>
+<text x="617" y="236" font-size="9" fill="#fff" text-anchor="middle" font-weight="600">N-MOSFET</text>
+<text x="617" y="250" font-size="8.5" fill="#adb5bd" text-anchor="middle" font-weight="400">low side</text>
+<text x="603" y="201" font-size="9" fill="#495057" text-anchor="end" font-weight="600">D</text>
+<text x="603" y="286" font-size="9" fill="#495057" text-anchor="end" font-weight="600">S</text>
+<text x="655" y="229" font-size="9" fill="#495057" text-anchor="start" font-weight="600">G</text>
+<circle cx="610" cy="205" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<circle cx="610" cy="270" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<circle cx="650" cy="237" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<rect x="80" y="290" width="230" height="210" rx="6" fill="#c92a2a" stroke="#7a1010" stroke-width="1.5"/>
+<rect x="110" y="320" width="90" height="90" rx="3" fill="#212529" stroke="#000" stroke-width="1.5"/>
+<text x="155" y="438" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">L298N</text>
+<text x="155" y="455" font-size="11" fill="#ffe3e3" text-anchor="middle" font-weight="400">motor driver</text>
+<text x="155" y="346" font-size="9.5" fill="#adb5bd" text-anchor="middle" font-weight="400">H-bridge</text>
+<text x="155" y="360" font-size="9.5" fill="#adb5bd" text-anchor="middle" font-weight="400">heatsink</text>
+<text x="300" y="324" font-size="10" fill="#fff" text-anchor="end" font-weight="400">IN1</text>
+<circle cx="310" cy="320" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="300" y="349" font-size="10" fill="#fff" text-anchor="end" font-weight="400">ENA</text>
+<circle cx="310" cy="345" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="300" y="374" font-size="10" fill="#fff" text-anchor="end" font-weight="400">IN2</text>
+<circle cx="310" cy="370" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="300" y="399" font-size="10" fill="#fff" text-anchor="end" font-weight="400">ENB</text>
+<circle cx="310" cy="395" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="300" y="424" font-size="10" fill="#fff" text-anchor="end" font-weight="400">IN4</text>
+<circle cx="310" cy="420" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="300" y="449" font-size="10" fill="#fff" text-anchor="end" font-weight="400">IN3</text>
+<circle cx="310" cy="445" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="250" y="308" font-size="10" fill="#fff" text-anchor="middle" font-weight="400">+5V</text>
+<circle cx="250" cy="290" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="105" y="489" font-size="8.5" fill="#fff" text-anchor="middle" font-weight="400">OUT1</text>
+<circle cx="105" cy="500" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="140" y="489" font-size="8.5" fill="#fff" text-anchor="middle" font-weight="400">OUT2</text>
+<circle cx="140" cy="500" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="195" y="489" font-size="8.5" fill="#fff" text-anchor="middle" font-weight="400">OUT3</text>
+<circle cx="195" cy="500" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="230" y="489" font-size="8.5" fill="#fff" text-anchor="middle" font-weight="400">OUT4</text>
+<circle cx="230" cy="500" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="265" y="489" font-size="8.5" fill="#fff" text-anchor="middle" font-weight="400">GND</text>
+<circle cx="265" cy="500" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="295" y="489" font-size="8.5" fill="#fff" text-anchor="middle" font-weight="400">VS</text>
+<circle cx="295" cy="500" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<rect x="75" y="560" width="95" height="90" rx="10" fill="#ced4da" stroke="#495057" stroke-width="1.5"/>
+<circle cx="122" cy="612" r="14" fill="#adb5bd" stroke="#495057"/><circle cx="122" cy="612" r="4" fill="#343a40"/>
+<text x="122" y="580" font-size="11" fill="#212529" text-anchor="middle" font-weight="600">motor A</text>
+<text x="122" y="642" font-size="9.5" fill="#495057" text-anchor="middle" font-weight="400">DC, 1.5–6 V</text>
+<circle cx="105" cy="560" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<circle cx="140" cy="560" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<rect x="180" y="560" width="95" height="90" rx="10" fill="#ced4da" stroke="#495057" stroke-width="1.5"/>
+<circle cx="227" cy="612" r="14" fill="#adb5bd" stroke="#495057"/><circle cx="227" cy="612" r="4" fill="#343a40"/>
+<text x="227" y="580" font-size="11" fill="#212529" text-anchor="middle" font-weight="600">motor B</text>
+<text x="227" y="642" font-size="9.5" fill="#495057" text-anchor="middle" font-weight="400">DC, 1.5–6 V</text>
+<circle cx="195" cy="560" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<circle cx="230" cy="560" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<rect x="330" y="595" width="95" height="150" rx="6" fill="#343a40" stroke="#212529" stroke-width="1.5"/>
+<rect x="330" y="595" width="95" height="36" rx="6" fill="#e8a33d"/>
+<text x="377" y="670" font-size="18" fill="#fff" text-anchor="middle" font-weight="700">9 V</text>
+<text x="377" y="690" font-size="11" fill="#dee2e6" text-anchor="middle" font-weight="400">battery</text>
+<text x="377" y="706" font-size="10" fill="#dee2e6" text-anchor="middle" font-weight="400">drive + logic</text>
+<text x="418" y="645" font-size="12" fill="#ff8787" text-anchor="end" font-weight="700">+</text>
+<text x="418" y="695" font-size="14" fill="#fff" text-anchor="end" font-weight="700">−</text>
+<circle cx="425" cy="640" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<circle cx="425" cy="690" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<rect x="480" y="560" width="600" height="160" rx="8" fill="#0f6e8c" stroke="#083d4f" stroke-width="1.5"/>
+<rect x="448" y="575" width="36" height="38" rx="3" fill="#adb5bd" stroke="#495057"/><rect x="448" y="625" width="34" height="80" rx="4" fill="#212529" stroke="#000"/>
+<text x="466" y="598" font-size="9" fill="#212529" text-anchor="middle" font-weight="600">USB</text>
+<text x="500" y="656" font-size="9.5" fill="#bfe3ee" text-anchor="start" font-weight="400">DC jack</text>
+<circle cx="450" cy="640" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<circle cx="450" cy="690" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="780" y="640" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">Arduino Uno</text>
+<text x="780" y="660" font-size="11" fill="#bfe3ee" text-anchor="middle" font-weight="400">ATmega328P · ~ = PWM</text>
+<text x="1060" y="676" font-size="9.5" fill="#bfe3ee" text-anchor="end" font-weight="400">0, 1 = serial</text>
+<text x="1060" y="689" font-size="9.5" fill="#bfe3ee" text-anchor="end" font-weight="400">(left free)</text>
+<circle cx="520" cy="560" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="520" y="580" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">GND</text>
+<circle cx="560" cy="560" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="560" y="580" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">13</text>
+<circle cx="600" cy="560" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="600" y="580" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">12</text>
+<circle cx="640" cy="560" r="4.5" fill="#ced4da" stroke="#7a5c12" stroke-width="1"/>
+<text x="640" y="580" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">11</text>
+<circle cx="680" cy="560" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="680" y="580" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">~10</text>
+<circle cx="720" cy="560" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="720" y="580" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">~9</text>
+<circle cx="760" cy="560" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="760" y="580" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">8</text>
+<circle cx="840" cy="560" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="840" y="580" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">7</text>
+<circle cx="880" cy="560" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="880" y="580" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">~6</text>
+<circle cx="920" cy="560" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="920" y="580" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">~5</text>
+<circle cx="960" cy="560" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="960" y="580" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">4</text>
+<circle cx="1000" cy="560" r="4.5" fill="#ced4da" stroke="#7a5c12" stroke-width="1"/>
+<text x="1000" y="580" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">~3</text>
+<circle cx="1040" cy="560" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="1040" y="580" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">2</text>
+<circle cx="580" cy="720" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="580" y="707" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">5V</text>
+<circle cx="620" cy="720" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="620" y="707" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">GND</text>
+<circle cx="660" cy="720" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="660" y="707" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">VIN</text>
+<circle cx="820" cy="720" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="820" y="707" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">A0</text>
+<circle cx="860" cy="720" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="860" y="707" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">A1</text>
+<circle cx="900" cy="720" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="900" y="707" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">A2</text>
+<circle cx="940" cy="720" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="940" y="707" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">A3</text>
+<circle cx="980" cy="720" r="4.5" fill="#ced4da" stroke="#7a5c12" stroke-width="1"/>
+<text x="980" y="707" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">A4</text>
+<circle cx="1020" cy="720" r="4.5" fill="#ced4da" stroke="#7a5c12" stroke-width="1"/>
+<text x="1020" y="707" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">A5</text>
+<rect x="820" y="60" width="190" height="110" rx="6" fill="#1c4f9c" stroke="#0f2f63" stroke-width="1.5"/>
+<circle cx="860" cy="112" r="24" fill="#ced4da" stroke="#868e96" stroke-width="3"/><circle cx="860" cy="112" r="13" fill="#adb5bd"/>
+<circle cx="970" cy="112" r="24" fill="#ced4da" stroke="#868e96" stroke-width="3"/><circle cx="970" cy="112" r="13" fill="#adb5bd"/>
+<text x="915" y="80" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">HC-SR04</text>
+<text x="915" y="108" font-size="10" fill="#dbe4ff" text-anchor="middle" font-weight="400">sensor 1</text>
+<text x="870" y="160" font-size="8.5" fill="#fff" text-anchor="middle" font-weight="400">VCC</text>
+<circle cx="870" cy="170" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="900" y="160" font-size="8.5" fill="#fff" text-anchor="middle" font-weight="400">TRIG</text>
+<circle cx="900" cy="170" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="930" y="160" font-size="8.5" fill="#fff" text-anchor="middle" font-weight="400">ECHO</text>
+<circle cx="930" cy="170" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="960" y="160" font-size="8.5" fill="#fff" text-anchor="middle" font-weight="400">GND</text>
+<circle cx="960" cy="170" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<rect x="1040" y="60" width="190" height="110" rx="6" fill="#1c4f9c" stroke="#0f2f63" stroke-width="1.5"/>
+<circle cx="1080" cy="112" r="24" fill="#ced4da" stroke="#868e96" stroke-width="3"/><circle cx="1080" cy="112" r="13" fill="#adb5bd"/>
+<circle cx="1190" cy="112" r="24" fill="#ced4da" stroke="#868e96" stroke-width="3"/><circle cx="1190" cy="112" r="13" fill="#adb5bd"/>
+<text x="1135" y="80" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">HC-SR04</text>
+<text x="1135" y="108" font-size="10" fill="#dbe4ff" text-anchor="middle" font-weight="400">sensor 2</text>
+<text x="1090" y="160" font-size="8.5" fill="#fff" text-anchor="middle" font-weight="400">VCC</text>
+<circle cx="1090" cy="170" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="1120" y="160" font-size="8.5" fill="#fff" text-anchor="middle" font-weight="400">TRIG</text>
+<circle cx="1120" cy="170" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="1150" y="160" font-size="8.5" fill="#fff" text-anchor="middle" font-weight="400">ECHO</text>
+<circle cx="1150" cy="170" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="1180" y="160" font-size="8.5" fill="#fff" text-anchor="middle" font-weight="400">GND</text>
+<circle cx="1180" cy="170" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<rect x="1250" y="60" width="120" height="110" rx="6" fill="#212529" stroke="#000" stroke-width="1.5"/>
+<circle cx="1310" cy="100" r="16" fill="#495057" stroke="#868e96"/><circle cx="1310" cy="100" r="7" fill="#7950f2" opacity=".7"/>
+<text x="1310" y="133" font-size="11" fill="#fff" text-anchor="middle" font-weight="600">IR sensor</text>
+<text x="1310" y="146" font-size="9" fill="#adb5bd" text-anchor="middle" font-weight="400">hand-wave start</text>
+<text x="1270" y="160" font-size="8.5" fill="#fff" text-anchor="middle" font-weight="400">VCC</text>
+<circle cx="1270" cy="170" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="1310" y="160" font-size="8.5" fill="#fff" text-anchor="middle" font-weight="400">GND</text>
+<circle cx="1310" cy="170" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="1350" y="160" font-size="8.5" fill="#fff" text-anchor="middle" font-weight="400">OUT</text>
+<circle cx="1350" cy="170" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<circle cx="1025" cy="892" r="34" fill="#212529"/><circle cx="1025" cy="892" r="8" fill="#e9d8a6"/>
+<text x="1025" y="940" font-size="11" fill="#1b1b1b" text-anchor="middle" font-weight="600">piezo buzzer</text>
+<text x="1006" y="872" font-size="11" fill="#fff" text-anchor="middle" font-weight="700">+</text>
+<text x="1044" y="872" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">−</text>
+<circle cx="1000" cy="850" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<circle cx="1050" cy="850" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<rect x="1060" y="990" width="310" height="95" rx="2" fill="#fff" stroke="#343a40" stroke-width="1.5"/><line x1="1060" y1="1028" x2="1370" y2="1028" stroke="#343a40"/>
+<text x="1075" y="1016" font-size="15" fill="#1b1b1b" text-anchor="start" font-weight="700">Deskinator: wiring</text>
+<text x="1075" y="1047" font-size="11" fill="#343a40" text-anchor="start" font-weight="400">Arduino Uno · L298N · N-MOSFET blower switch</text>
+<text x="1075" y="1063" font-size="11" fill="#343a40" text-anchor="start" font-weight="400">Dot = joined. Crossing, no dot = not joined.</text>
+<text x="1075" y="1078" font-size="11" fill="#343a40" text-anchor="start" font-weight="400">Every ground symbol joins the GND rail.</text>
+
+</svg></div><figcaption class="hint">Swipe sideways to see the whole sheet.</figcaption></figure>
+</section>
+<style>.legend{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px}.legend span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}.legend i{width:26px;height:4px;border-radius:2px;display:inline-block}</style>
+<section class="band" style="padding-top:0">
+<div class="legend" aria-label="Wire colour legend">
+<span><i style="background:#f08c00"></i>5 V</span><span><i style="background:#1b1b1b;outline:1px solid var(--rule)"></i>Ground</span><span><i style="background:#868e96"></i>9 V (battery, VIN)</span><span><i style="background:#d62828"></i>12 V</span><span><i style="background:#1c7ed6"></i>ENA / ENB (PWM speed)</span><span><i style="background:#7048e8"></i>IN1–IN4 (direction)</span><span><i style="background:#0c8599"></i>TRIG</span><span><i style="background:#d9a400"></i>ECHO</span><span><i style="background:#2b9348"></i>IR signal</span><span><i style="background:#d6336c"></i>MOSFET gate</span><span><i style="background:#1971c2"></i>Blower −, switched</span><span><i style="background:#5c940d"></i>LED</span><span><i style="background:#9c36b5"></i>Buzzer</span><span><i style="background:#212529;outline:1px solid var(--rule)"></i>Motor black</span><span><i style="background:#e03131"></i>Motor red</span>
+</div>
+</section>
+<style>.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px 28px}.why article{background:var(--card);border-radius:10px;padding:18px 20px}.why h3{font-size:18px;font-weight:600;margin:0 0 8px;display:flex;align-items:center;gap:10px}.why h3 i{width:12px;height:12px;border-radius:50%;flex:none}.why p{font-size:15.5px;margin:0 0 8px}.why p:last-child{margin:0}</style>
+<section class="band" style="padding-top:8px">
+<h2>How the circuit works, and why it's wired this way</h2>
+<div class="why">
+<article><h3><i style="background:#868e96"></i>Two batteries, one ground</h3>
+<p>The 9 V battery plugs into the Uno's DC jack. The Uno's regulator makes 5 V for the board, and its VIN pin passes the battery voltage straight on to the L298N’s VS terminal, which powers the drive motors.</p>
+<p>The blower draws about 1 A at 12 V, roughly ten times the drive motors combined, so it gets its own 12 V pack and never touches the Uno's supply. Both battery negatives join the same ground rail, because the MOSFET's gate signal only means something if the Uno and the blower circuit share 0 V.</p></article>
+<article><h3><i style="background:#f08c00"></i>The 5 V rail</h3>
+<p>The Uno's 5V pin feeds the breadboard's + row. Both ultrasonic sensors, the IR sensor and the L298N’s +5V logic pin all take power from that row, and every GND lands on the − row.</p>
+<p>The sensors and logic draw only tens of milliamps, well within what the Uno's regulator can supply from 9 V.</p></article>
+<article><h3><i style="background:#1c7ed6"></i>L298N and differential drive</h3>
+<p>An Uno pin can't supply the current a motor needs, so the L298N does the switching. Each motor has three control wires: two IN pins set direction (one high, one low turns it, flip them to reverse) and an EN pin sets speed with PWM.</p>
+<p>Motor A uses ENA on pin 5 with IN1 on 4 and IN2 on 8. Motor B uses ENB on pin 10 with IN3 on 13 and IN4 on 12. Pins 5 and 10 are both PWM-capable, which is why they carry the enables. Driving the two wheels at different speeds or directions steers the robot.</p>
+<p>The sheet draws the driver’s inputs in routing order. On the module itself the header reads ENA, IN1, IN2, IN3, IN4, ENB.</p></article>
+<article><h3><i style="background:#d6336c"></i>The blower switch</h3>
+<p>Pin 9 drives an N-channel MOSFET on the low side: the blower's + goes straight to 12 V, and the MOSFET connects its − to ground when the gate goes high. The 1 kΩ resistor limits the current into the gate each time the pin switches.</p>
+<p>The 10 kΩ pull-down holds the gate at 0 V while the Uno boots, so the blower can't spin up on its own. The diode across the blower, stripe toward +12 V, gives the motor's stored energy a path when the MOSFET turns off, so the voltage spike doesn't damage the transistor.</p></article>
+<article><h3><i style="background:#0c8599"></i>Ultrasonic edge detection</h3>
+<p>Each HC-SR04 faces down at the desk. A 10 µs pulse on TRIG fires a burst of ultrasound, and ECHO stays high for as long as the sound takes to return. While the desk is below, the distance stays small. Past an edge the reading jumps, and the code turns the robot away.</p>
+<p>Sensor 1 uses pins 6 (TRIG) and 7 (ECHO). Sensor 2 uses pin 2 (TRIG) and A3 (ECHO), since the analog pins also work as ordinary digital inputs. Stray readings of 60–120 cm showed up in testing, so avoidance only triggers past a set threshold.</p></article>
+<article><h3><i style="background:#2b9348"></i>IR start, LED and buzzer</h3>
+<p>The IR sensor's output goes to A0. A hand wave over it starts the motors, the blower and a 2-minute timer, so the robot runs without being touched.</p>
+<p>When the timer ends, the motors and blower stop, the green LED on A1 lights and the piezo buzzer on A2 plays a tune, giving both a visual and an audible signal that cleaning is done.</p></article>
+<article><h3><i style="background:#adb5bd"></i>Spare pins</h3>
+<p>Pins 11 and 3, A4 and A5, and serial pins 0 and 1 are free. Keep 0 and 1 clear so uploads and the Serial Monitor work. Pin 3 and 11 are PWM-capable if a later version needs another speed-controlled output.</p></article>
+</div>
+</section>
+<style>
+.ck-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:0 0 14px}
+.ck-bar{flex:1 1 220px;height:10px;border-radius:99px;background:var(--rule);overflow:hidden}
+.ck-bar i{display:block;height:100%;width:0;background:#2f9e44;transition:width .2s}
+.ck-count{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.ck-reset{font:inherit;font-size:13px;min-height:44px;padding:6px 14px;border-radius:8px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.ck-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}
+.ck-card{background:var(--card);border-radius:10px;padding:14px 16px}
+.ck-card h3{margin:0 0 4px;font-size:15px;font-weight:600}
+.ck-card .sub{margin:0 0 8px;font-size:13px;color:var(--mute)}
+.ck-pin{font-size:12px;font-weight:700;color:var(--mute);margin:12px 0 2px}
+.ck-item{display:flex;align-items:center;gap:10px;padding:6px 4px;border-radius:6px;cursor:pointer;font-size:15px}
+.ck-item:hover{background:color-mix(in srgb,var(--rule) 35%,transparent)}
+.ck-item input{width:18px;height:18px;margin:0;accent-color:#2f9e44;flex:none}
+.ck-item .sw{width:12px;height:12px;border-radius:3px;flex:none}
+.ck-item .pn{font-weight:600;min-width:62px}
+.ck-item .nt{color:var(--mute);font-size:13px;margin-left:auto;text-align:right}
+.ck-item:has(input:checked) .dst,.ck-item:has(input:checked) .pn{text-decoration:line-through;color:var(--mute)}
+.ck-done{display:none;color:#2f9e44;font-weight:600;font-size:14px}
+</style>
+<section class="band" style="padding-top:8px">
+<h2>Arduino pin checklist</h2>
+<p class="lede" style="margin:-6px 0 16px">One box per wire that lands on an Uno pin. Check each one as you plug it in or verify it. Checks are saved in this browser only.</p>
+<div class="ck-head"><span class="ck-count" id="ckc">0 of 0 connected</span><div class="ck-bar" aria-hidden="true"><i id="ckb"></i></div><span class="ck-done" id="ckd">All Arduino connections checked</span><button class="ck-reset" id="ckr" type="button">Clear all</button></div>
+<div class="ck-grid" id="ckg"></div>
+</section>
+<style>table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden}th,td{text-align:left;padding:9px 14px;border-bottom:1px solid var(--rule);vertical-align:top}th{font-size:13px;font-weight:600;color:var(--mute)}tbody tr:last-child td{border-bottom:0}td.g{white-space:nowrap}.sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:0}.grp td{background:light-dark(#eef1f3,#252b30);font-weight:600;font-size:14px}</style>
+<section class="band" style="padding-top:8px">
+<h2>Wire list</h2>
+<p class="lede" style="margin:-6px 0 16px">Every connection in the build, grouped by part.</p>
+<table class="stack"><thead><tr><th>From</th><th>To</th><th>Signal</th><th>Note</th></tr></thead><tbody id="wl"></tbody></table>
+</section>
+<style>.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}.note{background:var(--card);border-radius:10px;padding:16px 18px;border-top:3px solid var(--c,var(--rule))}.note h3{margin:0 0 6px;font-size:16px;font-weight:600}.note p{color:var(--mute);font-size:15px}</style>
+<section class="band" style="padding-top:8px">
+<h2>Before you power it up</h2>
+<div class="notes" id="notes"></div>
+</section>
+<section class="band" style="padding-top:8px">
+<h2>Pin constants for your code</h2>
+<div style="position:relative"><button id="cp" style="position:absolute;right:10px;top:10px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--rule);background:var(--card);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer">Copy</button>
+<pre id="code" style="background:var(--card);border-radius:10px;padding:18px 20px;margin:0"><code>// Deskinator: Arduino Uno pin map (as wired)
+#define ENA         5   // L298N ENA, motor A speed (PWM)
+#define IN1         4   // L298N IN1, motor A direction
+#define IN2         8   // L298N IN2
+#define ENB        10   // L298N ENB, motor B speed (PWM)
+#define IN3        13   // L298N IN3, motor B direction
+#define IN4        12   // L298N IN4
+#define TRIG1       6   // ultrasonic 1
+#define ECHO1       7
+#define TRIG2       2   // ultrasonic 2
+#define ECHO2      A3   // analog pin used as digital input
+#define IR_PIN     A0   // hand-wave start
+#define LED_PIN    A1   // green LED
+#define BUZZER_PIN A2   // piezo buzzer
+#define BLOWER_PIN  9   // MOSFET gate via 1 kOhm
+#define RUN_MS 120000UL // 2-minute cleaning cycle</code></pre></div>
+</section>
+<footer class="band" style="padding-top:0;font-size:13px;color:var(--mute)">Deskinator · EK210 A3, Spring 2026 · Jaden Murchison, An, Cici · redrawn from the team's Tinkercad circuit and schematic.</footer>
+<script>{
+const C={v12:'#d62828',gnd:'#1b1b1b',v5:'#f08c00',v9:'#868e96',en:'#1c7ed6',in:'#7048e8',trg:'#0c8599',ech:'#d9a400',ir:'#2b9348',gate:'#d6336c',blu:'#1971c2',led:'#5c940d',buz:'#9c36b5',mbk:'#212529',mrd:'#e03131',none:'#adb5bd'};
+const names={v12:'12 V',gnd:'Ground',v5:'5 V',v9:'9 V',en:'PWM enable',in:'Direction',trg:'Trigger',ech:'Echo',ir:'IR signal',gate:'Gate drive',blu:'Switched −',led:'LED',buz:'Buzzer',mbk:'Motor',mrd:'Motor',none:'—'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const edges=[
+ ['Top edge','Digital pins 13–2 and GND',[
+  ['GND','gnd',[['GND rail','Common ground']]],
+  ['Pin 13','in',[['L298N IN3','Motor B']]],
+  ['Pin 12','in',[['L298N IN4','Motor B']]],
+  ['Pin 10','en',[['L298N ENB','Motor B speed']]],
+  ['Pin 9','gate',[['1 kΩ → MOSFET gate','Blower on/off'],['10 kΩ pull-down → GND','Holds blower off']]],
+  ['Pin 8','in',[['L298N IN2','Motor A']]],
+  ['Pin 7','ech',[['Ultrasonic 1 ECHO','']]],
+  ['Pin 6','trg',[['Ultrasonic 1 TRIG','']]],
+  ['Pin 5','en',[['L298N ENA','Motor A speed']]],
+  ['Pin 4','in',[['L298N IN1','Motor A']]],
+  ['Pin 2','trg',[['Ultrasonic 2 TRIG','']]]
+ ]],
+ ['Bottom edge','Power, analog pins and the DC jack',[
+  ['DC jack','v9',[['9 V battery + and −','Power in']]],
+  ['5V','v5',[['Breadboard + rail','Sensors and L298N +5V']]],
+  ['GND','gnd',[['GND rail','Common ground']]],
+  ['VIN','v9',[['L298N VS','Motor supply']]],
+  ['A0','ir',[['IR sensor OUT','Hand-wave start']]],
+  ['A1','led',[['LED anode','Cathode to GND']]],
+  ['A2','buz',[['Buzzer +','− to GND']]],
+  ['A3','ech',[['Ultrasonic 2 ECHO','']]],
+  ['Spare','none',[['11, 3, A4, A5, 0, 1 left empty','Nothing connected']]]
+ ]]
+];
+const KEY='deskinator-pin-checklist-v1';
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+let html='',n=0;
+for(const [title,sub,pins] of edges){
+ html+=`<div class="ck-card"><h3>${esc(title)}</h3><p class="sub">${esc(sub)}</p>`;
+ for(const [pin,col,items] of pins){
+  if(items.length>1) html+=`<div class="ck-pin">${esc(pin)} · ${items.length} wires</div>`;
+  for(const [dst,note] of items){
+   const id=pin+'>'+dst;n++;
+   html+=`<label class="ck-item"><input type="checkbox" data-id="${esc(id)}"${saved[id]?' checked':''}><span class="sw" style="background:${C[col]}"></span><span class="pn">${esc(pin)}</span><span class="dst">→ ${esc(dst)}</span><span class="nt">${esc(note)}</span></label>`;
+  }
+ }
+ html+='</div>';
+}
+const g=document.getElementById('ckg');g.innerHTML=html;
+const boxes=[...g.querySelectorAll('input')];
+function upd(){const d=boxes.filter(b=>b.checked).length;document.getElementById('ckc').textContent=`${d} of ${n} connected`;document.getElementById('ckb').style.width=(100*d/n)+'%';document.getElementById('ckd').style.display=d===n?'inline':'none'}
+function save(){const o={};boxes.forEach(b=>{if(b.checked)o[b.dataset.id]=1});try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+g.addEventListener('change',()=>{save();upd()});
+document.getElementById('ckr').addEventListener('click',()=>{boxes.forEach(b=>b.checked=false);save();upd()});
+upd();
+const rows=[
+['Power'],
+['9 V battery +','Uno DC jack (centre +)','v9','Powers the Uno and, through VIN, the motors'],
+['9 V battery −','Uno DC jack (sleeve)','gnd',''],
+['Uno VIN','L298N VS','v9','Motor supply, about the battery voltage'],
+['Uno 5V','Breadboard + rail','v5','5 V for sensors and driver logic'],
+['Uno GND','Breadboard − rail','gnd','Common ground'],
+['12 V pack +','Blower +, diode cathode','v12','Blower only'],
+['12 V pack −','Breadboard − rail','gnd','Joins the Uno ground'],
+['L298N motor driver'],
+['ENA / IN1 / IN2','Pins 5 / 4 / 8','en','Motor A: speed, direction, direction'],
+['ENB / IN3 / IN4','Pins 10 / 13 / 12','en','Motor B: speed, direction, direction'],
+['+5V','5 V rail','v5','Logic supply'],
+['VS','Uno VIN','v9',''],
+['GND','GND rail','gnd',''],
+['OUT1 / OUT2','Motor A black / red','mbk','Swap the pair to reverse that wheel'],
+['OUT3 / OUT4','Motor B black / red','mbk',''],
+['Blower switch'],
+['Pin 9','1 kΩ → MOSFET gate','gate','Gate resistor'],
+['Pin 9 side of 1 kΩ','10 kΩ → GND','gate','Pull-down, keeps blower off at boot'],
+['MOSFET drain','Blower −, diode anode','blu','Switched low side'],
+['MOSFET source','GND rail','gnd',''],
+['Diode','Across blower, stripe to +12 V','blu','Flyback protection'],
+['Sensors'],
+['Ultrasonic 1 VCC / GND','5 V rail / GND rail','v5',''],
+['Ultrasonic 1 TRIG / ECHO','Pins 6 / 7','trg',''],
+['Ultrasonic 2 VCC / GND','5 V rail / GND rail','v5',''],
+['Ultrasonic 2 TRIG / ECHO','Pin 2 / A3','trg','A3 read as a digital input'],
+['IR sensor VCC / GND','5 V rail / GND rail','v5',''],
+['IR sensor OUT','A0','ir','Hand-wave start'],
+['Feedback'],
+['Green LED anode','A1','led','Cathode to GND rail'],
+['Piezo buzzer +','A2','buz','− to GND rail']
+];
+document.getElementById('wl').innerHTML=rows.map(r=>r.length===1?`<tr class="grp"><td colspan="4">${esc(r[0])}</td></tr>`:`<tr><td class="g">${esc(r[0])}</td><td>${esc(r[1])}</td><td class="g"><span class="sw" style="background:${C[r[2]]}"></span>${esc(names[r[2]])}</td><td>${esc(r[3])}</td></tr>`).join('');
+const notes=[
+['#5c940d','Add a resistor to the LED','The circuit drives the LED straight from A1 with nothing to limit its current. A 220 Ω resistor in series protects both the LED and the pin. The long leg (anode) goes to A1 and the short leg to GND.'],
+['#d6336c','Check the MOSFET pinout','Read the part number and datasheet before seating it: gate, drain and source order varies between parts, and a voltage regulator in the same TO-220 package looks identical. The build first used a regulator by mistake.'],
+['#d62828','Diode direction matters','The diode’s stripe (cathode) goes to +12 V. Reversed, it shorts the 12 V pack the moment the MOSFET turns on.'],
+['#0b8a7a','One common ground','The 9 V and 12 V negatives, the Uno, the L298N and every sensor share the GND rail. A missing link here makes the blower ignore pin 9 and the sensors read garbage.'],
+['#f08c00','Only one 5 V source','The L298N’s +5V pin is joined to the Uno’s 5 V rail. If the driver’s 5V-enable jumper is fitted, its own regulator also drives that rail. Keep a single source: pull the jumper, or check that both read the same voltage.'],
+['#868e96','Watch the 9 V battery','A single 9 V battery runs the Uno, the sensors and both motors, and it sags under motor load. If the robot slows or resets as the motors start, check the battery first.'],
+['#0c8599','Uploading code','Unplug the 12 V pack, or keep pin 9 low, while uploading over USB so the blower can’t run during the reset.']
+];
+document.getElementById('notes').innerHTML=notes.map(n=>`<div class="note" style="--c:${n[0]}"><h3>${esc(n[1])}</h3><p>${esc(n[2])}</p></div>`).join('');
+const b=document.getElementById('cp');b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('code').innerText);b.textContent='Copied'}catch(e){b.textContent='Select and copy'}setTimeout(()=>b.textContent='Copy',1800)});
+}</script>
+</body></html>
