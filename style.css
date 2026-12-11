@@ -98,3 +98,5 @@ figure.fig img, figure.fig video { display: block; width: 100%; height: auto; bo
 figure.fig.portrait { max-width: 360px; margin-left: auto; margin-right: auto; }
 figure.fig.small { max-width: 420px; }
 figcaption { color: var(--muted); font-size: 14px; line-height: 1.5; margin-top: 8px; }
+
+.card img.thumb { display: block; object-fit: cover; object-position: center 40%; }
