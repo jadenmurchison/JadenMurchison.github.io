@@ -29,7 +29,7 @@ export const ORGANIZATIONS: ExperienceShowcaseListItemProps[] = [
   {
     title: "Hybrid Introductory Project",
     organisation: { name: "BU Rocket Propulsion Group" },
-    date: "Jan 2026 - May 2026",
+    date: "Spring 2026",
     location: "Boston, MA",
     description:
       "Designed and test-fired a hybrid rocket nozzle through CoDR, PDR, and CDR reviews, and wrote the test stand's load-cell data acquisition code.",

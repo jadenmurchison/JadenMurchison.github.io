@@ -156,7 +156,7 @@
   {
     "slug": "burpg-nozzle",
     "title": "BURPG Horizontal Nozzle Test",
-    "eyebrow": "BU Rocket Propulsion Group · Hybrid Introductory Project (HIP) · Jan-May 2026",
+    "eyebrow": "BU Rocket Propulsion Group · Hybrid Introductory Project (HIP) · Spring 2026",
     "intro": "A convergent-divergent nozzle for a hybrid rocket engine, designed from first principles for a 45,000 ft target altitude and tested on a horizontal stand with a load-cell data acquisition system.",
     "tags": [
       "Thermodynamics",
@@ -250,7 +250,7 @@
   {
     "slug": "swivel-arm",
     "title": "Swivel Arm Toy",
-    "eyebrow": "ME358 · Machine shop fabrication",
+    "eyebrow": "ME358 · Machine shop fabrication · Fall 2026",
     "intro": "A small desktop mechanism built from scratch out of individually fabricated parts. Turning the brass knob drives two T-nuts along a plus-shaped channel, so the arm swivels and the knob traces a horizontal ellipse.",
     "tags": [
       "CNC lathe",
@@ -280,7 +280,7 @@
   {
     "slug": "temp-monitor",
     "title": "Room Temperature Monitor",
-    "eyebrow": "EK131 Introduction to Engineering · Spring 2026",
+    "eyebrow": "EK131 Introduction to Engineering · Spring 2025",
     "intro": "A portable, battery-powered device that reads room temperature, shows it on an LCD, and alerts the user with a buzzer and red LED when it leaves a set comfort range.",
     "tags": ["Arduino Uno", "C++", "Onshape", "3D printing", "Circuit design"],
     "description": "An Arduino temperature monitor with LCD, LED and buzzer alerts in a custom ABS enclosure.",

@@ -57,7 +57,9 @@ export default function ProjectShowcase(props: ProjectShowcaseProps) {
                 unoptimized
                 width={100}
                 height={100}
-                className="h-auto w-1/2 rounded-lg border border-zinc-300 shadow-lg dark:hidden dark:border-accent/50"
+                className={`h-auto w-1/2 rounded-lg border border-zinc-300 shadow-lg dark:border-accent/50 ${
+                  images[currentImage].DARK !== undefined ? "dark:hidden" : ""
+                }`}
                 alt={`project ${currentImage}`}
               />
               {images[currentImage].DARK !== undefined && (
