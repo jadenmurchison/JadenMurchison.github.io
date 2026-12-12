@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --border: 240 5.9% 90%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --accent: 183 65% 35%;
+    --accent-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+  }
+
+  .dark {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --border: 240 3.7% 15.9%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --accent: 183 63% 40%;
+    --accent-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply min-h-screen bg-background text-foreground;
+  }
+}
+
+/* Rich content on project detail pages (converted from the original pages) */
+@layer components {
+  .project-body {
+    @apply text-base font-medium text-zinc-800 dark:text-zinc-300;
+  }
+  .project-body > * + *,
+  .project-body .two > div > * + * {
+    @apply mt-4;
+  }
+  .project-body p {
+    @apply mt-4 leading-relaxed;
+  }
+  .project-body h3 {
+    @apply mt-6 text-lg font-semibold text-foreground;
+  }
+  .project-body a:not(.btn) {
+    @apply font-semibold text-accent underline underline-offset-2;
+  }
+  .project-body ul,
+  .project-body ol {
+    @apply mt-4 space-y-2 pl-6;
+  }
+  .project-body ul {
+    @apply list-disc marker:text-accent;
+  }
+  .project-body ol {
+    @apply list-decimal marker:font-semibold marker:text-accent;
+  }
+  .project-body b,
+  .project-body strong {
+    @apply font-semibold text-foreground;
+  }
+  .project-body code {
+    @apply rounded bg-muted px-1.5 py-0.5 text-sm;
+  }
+  .project-body .btn {
+    @apply mb-3 mr-3 inline-flex items-center rounded-full border border-accent/40 px-4 py-2 text-sm font-semibold text-accent no-underline transition-all duration-150 hover:scale-[1.04] hover:bg-accent hover:text-background;
+  }
+  .project-body .stats {
+    @apply mt-6 grid grid-cols-2 gap-4 md:grid-cols-4;
+  }
+  .project-body .stat {
+    @apply rounded-xl border border-accent/20 bg-white p-4 shadow-sm dark:bg-zinc-800;
+  }
+  .project-body .stat b {
+    @apply block text-2xl font-bold text-accent md:text-3xl;
+  }
+  .project-body .stat span {
+    @apply mt-1 block text-sm text-muted-foreground;
+  }
+  .project-body .two {
+    @apply mt-4 grid gap-x-10 gap-y-6 md:grid-cols-2;
+  }
+  .project-body .gallery {
+    @apply mt-6 grid items-start gap-6 sm:grid-cols-2;
+  }
+  .project-body figure.fig {
+    @apply mx-0 mb-0 mt-6;
+  }
+  .project-body .gallery > figure.fig,
+  .project-body .two figure.fig:first-child {
+    @apply mt-0;
+  }
+  .project-body figure.fig img,
+  .project-body figure.fig video,
+  .project-body video.media {
+    @apply block h-auto w-full rounded-xl border border-accent/20 bg-muted shadow-md;
+  }
+  .project-body figure.fig.portrait {
+    @apply mx-auto max-w-sm;
+  }
+  .project-body figcaption {
+    @apply mt-2 text-sm text-muted-foreground;
+  }
+  .project-body table {
+    @apply mt-6 w-full overflow-hidden rounded-xl border border-accent/20 text-sm;
+  }
+  .project-body th {
+    @apply bg-accent/10 px-4 py-2 text-left font-semibold text-foreground;
+  }
+  .project-body td {
+    @apply border-t border-accent/10 px-4 py-2;
+  }
+  .project-body .tags {
+    @apply mt-4 flex flex-wrap gap-2;
+  }
+  .project-body .tag {
+    @apply rounded-full bg-accent/10 px-3 py-1 text-xs font-medium text-accent;
+  }
+}

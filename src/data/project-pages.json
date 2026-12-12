@@ -1,0 +1,319 @@
+[
+  {
+    "slug": "zen-garden",
+    "title": "Robotic Zen Garden",
+    "eyebrow": "ME416 Introduction to Robotics · Team Zen Gardners · Fall 2026",
+    "intro": "A tabletop kinetic sculpture that draws patterns in sand with no visible moving parts. A steel ball rests on sand over a clear acrylic plate, and a magnet on a hidden two-link arm pulls it along, so the patterns appear to draw themselves.",
+    "tags": [
+      "ESP32-S3",
+      "Stepper control",
+      "Two-link arm",
+      "Wi-Fi control app",
+      "Audio-reactive"
+    ],
+    "description": "A tabletop kinetic sculpture where a steel ball draws patterns in sand, pulled by a hidden two-link magnet arm. ME416 team project.",
+    "hero": "<figure class=\"fig\" style=\"margin:0 0 8px\"><img alt=\"The robotic zen garden powered on with sand\" height=\"2160\" loading=\"lazy\" src=\"/images/zen-garden.jpg\" width=\"3840\"/><figcaption>The finished garden powered on, with sand.</figcaption></figure>",
+    "sections": [
+      {
+        "title": "Goal",
+        "html": "<p>Build a fully enclosed, good-looking piece of kinetic art: all you see is sand, a steel ball, and light. The mechanism had to be hidden, quiet, and smooth enough that the ball glides rather than ticks, and it had to draw designs chosen wirelessly from a browser.</p>"
+      },
+      {
+        "title": "Key numbers",
+        "html": "<div class=\"stats\">\n<div class=\"stat\"><b>3,200</b><span>Microsteps per motor revolution (1/16 stepping)</span></div>\n<div class=\"stat\"><b>6 in</b><span>Max reach from two 3 in links</span></div>\n<div class=\"stat\"><b>12 in</b><span>Circular housing diameter</span></div>\n<div class=\"stat\"><b>8</b><span>Preset drawing patterns</span></div>\n</div>"
+      },
+      {
+        "title": "Testing videos",
+        "html": "<div class=\"two\" style=\"align-items:start;margin-top:16px\">\n<figure class=\"fig portrait\" style=\"margin-top:0\"><video controls=\"\" playsinline=\"\" preload=\"metadata\"><source src=\"/videos/zen-garden-full.mp4\" type=\"video/mp4\"/>Your browser does not support embedded video. <a href=\"/videos/zen-garden-full.mp4\">Download the video</a>.</video><figcaption>Testing and showcase of the full garden.</figcaption></figure>\n<div>\n<figure class=\"fig\" style=\"margin-top:0\"><video controls=\"\" playsinline=\"\" preload=\"metadata\"><source src=\"/videos/zen-garden-no-sand.mp4\" type=\"video/mp4\"/>Your browser does not support embedded video. <a href=\"/videos/zen-garden-no-sand.mp4\">Download the video</a>.</video><figcaption>Testing without the sand.</figcaption></figure>\n<figure class=\"fig\"><video controls=\"\" playsinline=\"\" preload=\"metadata\"><source src=\"/videos/zen-garden-no-housing.mp4\" type=\"video/mp4\"/>Your browser does not support embedded video. <a href=\"/videos/zen-garden-no-housing.mp4\">Download the video</a>.</video><figcaption>Testing without the housing walls, showing the motion of the arms.</figcaption></figure>\n</div>\n</div>"
+      },
+      {
+        "title": "How it works",
+        "html": "<div class=\"two\">\n<div>\n<h3>Mechanism</h3>\n<p>Two NEMA 17 steppers sit on the base plate, which keeps the moving arm light. The arm is two 3 in links, giving a 6 in maximum reach. The left motor belts to the base joint and sets the angle of the first link. The right motor drives the second link, which carries a neodymium magnet at its tip, through a second belt. Each stepper runs on a DRV8825 driver at 1/16 microstepping, and the 1:1 timing-belt transmission keeps joint angle and motor angle directly related.</p>\n</div>\n<div>\n<h3>Housing</h3>\n<p>A circular, modular 3D-printed enclosure 12 in in diameter, split into three segments sized for a standard print bed. The arm is sealed beneath the acrylic drawing surface, an LED strip is recessed into the upper rim, and the electronics sit on a removable base for service. The upper body lifts off in one piece.</p>\n</div>\n<div>\n<h3>Electronics and firmware</h3>\n<p>An ESP32-S3 SuperMini controls both drivers, an addressable RGBW LED strip, a 16x2 I2C LCD, and an INMP441 I2S microphone. Motor timing runs on hardware timers, independent of microphone sampling, LCD updates, and LED control, so Wi-Fi traffic does not disturb step timing. The ESP32 handles the kinematics and motion planning; the browser only sends high-level commands.</p>\n</div>\n<div>\n<h3>Control app and auto mode</h3>\n<p>A browser app talks to the ESP32 over Wi-Fi with eight preset patterns (spirograph, spiral, rings, star and more), live tuning of speed, size, detail and rotation, light modes, and an offline demo mode. In auto mode the microphone measures ambient sound (RMS with smoothing), and the garden generates faster, more energetic patterns and lighting as the room gets louder.</p>\n</div>\n</div>"
+      },
+      {
+        "title": "Wiring and power",
+        "html": "<p>One 12 V supply feeds both stepper drivers directly, an LM2596 buck converter steps it down to 5 V for the controller, LCD, and LEDs, and the controller provides 3.3 V for the microphone and driver logic pins. The full pin-level schematic, wire list, and pre-power-up checklist are on their own page.</p>\n<p><a class=\"btn\" href=\"/projects/zen-garden-wiring.html\">Full wiring diagram</a></p>"
+      },
+      {
+        "title": "Control app (website GUI)",
+        "html": "<p>The garden is run from a web app that works in any browser on a phone or laptop. It sends high-level commands to the ESP32 over Wi-Fi (an HTTP API) and never individual stepper pulses, so the ESP32 stays in charge of kinematics, motion planning, and step timing. The app has five tabs, and the demo mode lets anyone try it without a garden connected.</p>\n<div class=\"two\">\n<div>\n<h3>1. Connect</h3>\n<p>Enter the ESP32's address (its IP or <code>zengarden.local</code>) and test the connection. Leaving it blank runs the app in demo mode. With auto-sync on, every change is sent to the garden as you make it.</p>\n</div>\n<div>\n<h3>2. Patterns</h3>\n<p>Eight starting designs, including spirograph, spiral, rings, star, and Lissajous. Clicking a card loads that pattern straight into the studio.</p>\n</div>\n<div>\n<h3>3. Studio</h3>\n<p>Sliders for speed, size, detail, and rotation, plus toggles to repeat the pattern and to smooth the sand afterward. A sand preview redraws as each setting changes. Send the result to the garden, and pause, smooth the sand, or send the arm home at any time.</p>\n</div>\n<div>\n<h3>4. Light</h3>\n<p>Choose solid, breathe, rainbow, or follow-ball lighting, pick one of eight color swatches, and set brightness with a slider. An optional mode makes the light react to the room's sound level. The preview follows the choice.</p>\n</div>\n<div>\n<h3>5. Garden</h3>\n<p>Shows where the real ball is on a 3D model of our assembly when \"Read live position\" is on. Drag to orbit the view and scroll to zoom.</p>\n</div>\n</div>\n<p><a class=\"btn\" href=\"https://saps4808.github.io/still-zen-garden-control\">Try the live control app demo</a></p>"
+      },
+      {
+        "title": "Housing assembly video",
+        "html": "<p>A full walkthrough of the Config C two-stepper housing assembly, from the base seams through the mechanism, magnet stack, electronics, and shell. The steps match the assembly checklist below.</p>\n<video class=\"media\" controls=\"\" playsinline=\"\" preload=\"metadata\" style=\"aspect-ratio:16/9;background:#000\">\n<source src=\"/videos/03_Config_C_Two_Stepper.mp4\" type=\"video/mp4\"/>\n        Your browser does not support embedded video. <a href=\"/videos/03_Config_C_Two_Stepper.mp4\">Download the assembly video</a>.\n      </video>"
+      },
+      {
+        "title": "Documents",
+        "html": "<p><b>Presentation slides.</b> The team's final presentation: housing and product design, exploded CAD view, arm mechanism, wiring diagram and KiCad schematic, and a walkthrough of the control app.</p>\n<p><a class=\"btn\" href=\"/docs/Zen_Garden_Presentation.pdf\">Open presentation slides (PDF)</a></p>\n<p><b>Assembly checklist.</b> A step-by-step checklist for the Config C build: parts and hardware list, base, mechanism, magnet stack, electronics, housing, and final checks, with warnings and the items still to verify physically.</p>\n<p><a class=\"btn\" href=\"/docs/Zen_Garden_Assembly_Checklist.pdf\">Open assembly checklist (PDF)</a></p>\n<p><b>Hardware and software integration.</b> The GPIO map, stepper and speed limits, LED, microphone and LCD configuration, kinematics, safety rules, and power setup that the firmware and control app follow.</p>\n<p><a class=\"btn\" href=\"/docs/Zen_Garden_Hardware_Software_Integration.pdf\">Open integration doc (PDF)</a></p>"
+      },
+      {
+        "title": "My contribution",
+        "html": "<ul>\n<li>Built the physical circuit: the 12 V supply and buck converter, both stepper drivers, the ESP32-S3, LCD, LED strip, and microphone.</li>\n<li>Drew the circuit diagram and wiring sheet for the full build, linked above.</li>\n<li>Laser cut the clear acrylic plate that the sand sits on.</li>\n</ul>"
+      },
+      {
+        "title": "Iteration",
+        "html": "<p>The electronics went through several hardware revisions before settling on the current setup. Earlier builds used Adafruit A4988 and L298N motor drivers and an ESP32-S3-DevKitC-1; the final build uses two DRV8825 drivers and an ESP32-S3 SuperMini, with the motors, LEDs, LCD, and microphone all confirmed working at the same time.</p>"
+      },
+      {
+        "title": "Code",
+        "html": "<p><b>Garden firmware.</b> The ESP32-S3 firmware that runs the whole garden: synchronized two-stepper motion, forward and inverse kinematics, all eight drawing patterns, saved position, microphone-based room response, LED and LCD control, and the web API behind the control app.</p>\n<p><a class=\"btn\" href=\"https://github.com/jadenmurchison7-gif/JadenMurchison.github.io/tree/main/code/zen-garden\">View code on GitHub</a></p>"
+      },
+      {
+        "title": "Links",
+        "html": "<p>\n<a class=\"btn\" href=\"https://saps4808.github.io/still-zen-garden-control\">Live control app demo</a>\n<a class=\"btn\" href=\"/projects/zen-garden-wiring.html\">Wiring diagram</a>\n<a class=\"btn\" href=\"/docs/Zen_Garden_Presentation.pdf\">Presentation slides</a>\n<a class=\"btn\" href=\"/docs/Zen_Garden_Assembly_Checklist.pdf\">Assembly checklist</a>\n<a class=\"btn\" href=\"/docs/Zen_Garden_Hardware_Software_Integration.pdf\">Integration doc</a>\n\n</p>"
+      }
+    ]
+  },
+  {
+    "slug": "rasticrane",
+    "title": "RASTICrane + Stamp Machine",
+    "eyebrow": "ME416 Introduction to Robotics · Lab partner project · Fall 2026",
+    "intro": "A 3-DOF robotic arm built from 22 laser-cut wood components. It picks up rubber letter stamps with a magnetic end effector, inks them, and presses them onto paper, finding everything from a single phone photo.",
+    "tags": [
+      "Python",
+      "Computer vision",
+      "Inverse kinematics",
+      "ESP32-S3",
+      "Laser cutting"
+    ],
+    "description": "A 3-DOF laser-cut robotic arm that finds rubber letter stamps with AprilTags and a phone photo, then stamps them onto paper using inverse kinematics.",
+    "hero": "<figure class=\"fig\" style=\"margin:0 0 8px\"><video controls=\"\" playsinline=\"\" preload=\"metadata\"><source src=\"/videos/rasticrane-stamp-run.mp4\" type=\"video/mp4\"/>Your browser does not support embedded video. <a href=\"/videos/rasticrane-stamp-run.mp4\">Download the video</a>.</video><figcaption>A full stamping run, start to finish.</figcaption></figure>",
+    "sections": [
+      {
+        "title": "Goal",
+        "html": "<p>Stamp a sequence of rubber letters onto paper with sub-5 mm accuracy using only a phone camera image and inverse kinematics, with no manual positioning.</p>"
+      },
+      {
+        "title": "Key results",
+        "html": "<div class=\"stats\">\n<div class=\"stat\"><b>2.85 mm</b><span>Miss distance, J/D letter pair</span></div>\n<div class=\"stat\"><b>4.48 mm</b><span>Miss distance, R/C letter pair</span></div>\n<div class=\"stat\"><b>3.67 mm</b><span>Average systematic offset</span></div>\n<div class=\"stat\"><b>22</b><span>Laser-cut parts, 3 servos</span></div>\n</div>"
+      },
+      {
+        "title": "Test setup",
+        "html": "<figure class=\"fig\"><img alt=\"Top view of the RASTICrane stamp setup with the marked origin, ink pad, and paper\" height=\"3024\" loading=\"lazy\" src=\"/images/rasticrane-setup.jpg\" width=\"4032\"/><figcaption>Top view of the setup. The red plus at the center of the arm is the origin, the orange x is the ink pad, and the green diamond is on the paper. Five pink circles and the pink letters spelling “ricky” are the stamp targets.</figcaption></figure>"
+      },
+      {
+        "title": "How it works",
+        "html": "<ol>\n<li><b>Camera input.</b> A phone photo of the workspace is taken.</li>\n<li><b>AprilTag detection.</b> Finds the base tag, shoulder tag, stamp holder tags, paper tag, and ink tag.</li>\n<li><b>Homography.</b> Converts pixel coordinates to millimeters on the table surface.</li>\n<li><b>Inverse kinematics.</b> Solves base, shoulder, and elbow angles for each target.</li>\n<li><b>Servo commands.</b> Pick the stamp, move above the paper, then press.</li>\n</ol>\n<p>Hardware: three 180°/300° servos controlled by an ESP32-S3, a custom hand-soldered protoboard PCB for servo power and signal routing, firmware in Arduino C++ using the ESP32 LEDC hardware PWM peripheral, and a Python control stack with a browser GUI for teleoperation.</p>"
+      },
+      {
+        "title": "My contribution",
+        "html": "<ul>\n<li>Worked out the inverse kinematics equations by hand to convert table XY coordinates into base, shoulder, and elbow joint angles, then implemented them in Python.</li>\n<li>Measured all physical offsets: stamp-to-holder AprilTag, shoulder pivot height, and arm-to-end-effector distance.</li>\n<li>Edited and debugged the Python arm control code, including fixing stored servo calibration offsets.</li>\n<li>Designed and hand-soldered the custom protoboard PCB and wrote the ESP32 servo control firmware.</li>\n<li>Ran and filmed the final stamping tests.</li>\n</ul>"
+      },
+      {
+        "title": "Simulator and documents",
+        "html": "<p><b>RASTICrane simulator.</b> An interactive 3D model of the arm built from the CAD. Drag the base, the arm links, or the end-effector plate, or use the three servo sliders, to see the pose. It can overlay the reachable workspace and is pre-loaded with my servo calibration, so servo numbers map to real arm angles.</p>\n<p><a class=\"btn\" href=\"/rasticrane-sim.html\">Open the RASTICrane simulator</a></p>\n<figure class=\"fig\"><img alt=\"Screenshot of the RASTICrane simulator\" height=\"939\" loading=\"lazy\" src=\"/images/rasticrane-simulation.png\" width=\"1823\"/><figcaption>Screenshot of the simulator with the arm posed over the workspace.</figcaption></figure>\n<p><b>Lab 2 report.</b> Covers the AprilTag offsets, per-letter stamping accuracy, the error budget, and the analysis behind the results above.</p>\n<p><a class=\"btn\" href=\"/docs/ME416_RASTICrane_Lab_2_Report.pdf\">Open Lab 2 report (PDF)</a></p>"
+      },
+      {
+        "title": "Code",
+        "html": "<p><b>Servo driver firmware.</b> The ESP32-S3 firmware that drives the three servos with hardware PWM, with serial jog commands, travel limits, and slew-rate limiting.</p>\n<p><a class=\"btn\" href=\"https://github.com/jadenmurchison7-gif/JadenMurchison.github.io/tree/main/code/rasticrane\">View code on GitHub</a></p>"
+      }
+    ]
+  },
+  {
+    "slug": "truss-solver",
+    "title": "Truss Design & MATLAB Solver",
+    "eyebrow": "EK301 Engineering Mechanics · Spring 2026 group lab, solver rebuilt and extended on my own",
+    "intro": "A structural analysis program used to design a truss under geometry and cost constraints, then checked against reality by building the truss from acrylic and loading it until it failed.",
+    "tags": [
+      "MATLAB",
+      "Statics",
+      "Buckling analysis",
+      "Direct stiffness method"
+    ],
+    "description": "A MATLAB structural analysis tool validated by load-testing an acrylic truss: 70.5 oz actual failure load versus an 80 oz buckling prediction.",
+    "hero": "<figure class=\"fig\" style=\"margin:0 0 8px\"><img alt=\"The acrylic truss\" height=\"1474\" loading=\"lazy\" src=\"/images/truss-physical.jpg\" width=\"4032\"/><figcaption>The acrylic truss we built and load tested to failure.</figcaption></figure>",
+    "sections": [
+      {
+        "title": "Goal",
+        "html": "<p>Design a truss that carries as much load as possible for its cost, using MATLAB to find member forces and the critical member before fabricating anything, then test how close the prediction gets.</p>"
+      },
+      {
+        "title": "Key results",
+        "html": "<div class=\"stats\">\n<div class=\"stat\"><b>70.5 oz</b><span>Actual failure load</span></div>\n<div class=\"stat\"><b>80 oz</b><span>Predicted buckling load (±25 oz model uncertainty)</span></div>\n<div class=\"stat\"><b>0.34</b><span>Real load-to-cost ratio, oz/$ (predicted 0.384)</span></div>\n<div class=\"stat\"><b>$208.30</b><span>Hypothetical truss cost</span></div>\n</div>\n<p>The solver flagged members 11 and 13 as critical, and the real truss failed at member 13. The measured failure load fell within the model's uncertainty range.</p>"
+      },
+      {
+        "title": "Solver capabilities",
+        "html": "<div class=\"two\">\n<div>\n<h3>Force analysis</h3>\n<ul>\n<li>Method of Joints for 2D trusses: member forces from equilibrium equations</li>\n<li>Direct Stiffness Method for frames and indeterminate structures</li>\n</ul>\n<h3>Visualization</h3>\n<ul>\n<li>Shear and moment diagrams (SFD / BMD) and deformed shape</li>\n<li>Critical member identification with force color-mapping</li>\n</ul>\n</div>\n<div>\n<h3>Stress and failure checks</h3>\n<ul>\n<li>Combined axial and bending stress</li>\n<li>Euler / Johnson column buckling prediction</li>\n</ul>\n<h3>Flexible inputs</h3>\n<ul>\n<li>Cross-section geometry and material properties</li>\n<li>Selectable support types and boundary conditions</li>\n</ul>\n</div>\n</div>"
+      },
+      {
+        "title": "Solver output",
+        "html": "<p>Every plot below is generated by the solver from a single description of the structure.</p>\n<div class=\"gallery\">\n<figure class=\"fig\"><img alt=\"Truss diagram from the solver\" height=\"924\" loading=\"lazy\" src=\"/images/truss-diagram.png\" width=\"1722\"/><figcaption>Solver diagram of the truss: support reactions, the applied load, tension and compression members, and the critical members highlighted.</figcaption></figure>\n<figure class=\"fig\"><img alt=\"Shear and moment diagrams of the critical member\" height=\"924\" loading=\"lazy\" src=\"/images/truss-critical-shear-moment.png\" width=\"1627\"/><figcaption>Shear and moment diagrams for the critical member.</figcaption></figure>\n<figure class=\"fig\"><img alt=\"Deformed shape of the truss\" height=\"901\" loading=\"lazy\" src=\"/images/truss-deformed-shape.png\" width=\"1671\"/><figcaption>The truss after deformation, drawn over the original shape with the displacements magnified.</figcaption></figure>\n<figure class=\"fig\"><img alt=\"Deflection and slope of the critical member\" height=\"934\" loading=\"lazy\" src=\"/images/truss-critical-deflection-slope.png\" width=\"1659\"/><figcaption>Deflection and slope graphs for the critical member.</figcaption></figure>\n</div>"
+      },
+      {
+        "title": "My contribution",
+        "html": "<p>The original truss design, construction, and load test were a group lab. Afterward I rebuilt the MATLAB program from scratch on my own and kept extending it by myself.</p>\n<ul>\n<li>Rewrote the solver entirely myself, then generalized it from a truss-only tool into a 2D truss and frame analyzer with the stress, buckling, and diagram features above.</li>\n<li>Added Direct Stiffness Method support for indeterminate structures, combined axial and bending stress, Euler / Johnson buckling checks, and automatic shear, moment, and deformed shape diagrams.</li>\n<li>With my lab group, built the acrylic truss and load-tested it against the solver's prediction.</li>\n</ul>"
+      },
+      {
+        "title": "Documents",
+        "html": "<p><b>Final design report.</b> The group's EK301 final design report: how the design was iterated to maximize load-to-cost ratio, the buckling uncertainty analysis, and the final truss.</p>\n<p><a class=\"btn\" href=\"/docs/EK301_Truss_Final_Design_Report.pdf\">Open final design report (PDF)</a></p>"
+      },
+      {
+        "title": "Code",
+        "html": "<p><b>Solver source code.</b> The MATLAB truss and beam analyzer: method of joints and direct stiffness solvers, buckling and combined-stress failure prediction, and the force, shear and moment, and deformed-shape plots. The README explains how to describe a structure and run it.</p>\n<p><a class=\"btn\" href=\"https://github.com/jadenmurchison7-gif/JadenMurchison.github.io/tree/main/code/truss-solver\">View code on GitHub</a></p>"
+      }
+    ]
+  },
+  {
+    "slug": "burpg-nozzle",
+    "title": "BURPG Horizontal Nozzle Test",
+    "eyebrow": "BU Rocket Propulsion Group · Hybrid Introductory Project (HIP) · Jan-May 2026",
+    "intro": "A convergent-divergent nozzle for a hybrid rocket engine, designed from first principles for a 45,000 ft target altitude and tested on a horizontal stand with a load-cell data acquisition system.",
+    "tags": [
+      "Thermodynamics",
+      "Fluid mechanics",
+      "Arduino",
+      "SolidWorks",
+      "Circuit design"
+    ],
+    "description": "Hybrid rocket nozzle design and load-cell test stand for the BU Rocket Propulsion Group, test-fired in live propulsion testing.",
+    "hero": "<figure class=\"fig\" style=\"margin:0 0 8px\"><video controls=\"\" playsinline=\"\" preload=\"metadata\"><source src=\"/videos/burpg-test-fire.mp4\" type=\"video/mp4\"/>Your browser does not support embedded video. <a href=\"/videos/burpg-test-fire.mp4\">Download the video</a>.</video><figcaption>Full test fire of the nozzle.</figcaption></figure>",
+    "sections": [
+      {
+        "title": "Goal",
+        "html": "<p>Design a convergent-divergent nozzle and its test electronics for a hybrid rocket engine targeting 45,000 ft, deriving every geometric and thermodynamic parameter from first principles, then take it through formal design reviews (CoDR, PDR, CDR) to a live test fire.</p>"
+      },
+      {
+        "title": "Test fire",
+        "html": "<figure class=\"fig portrait\"><img alt=\"The nozzle during the test fire\" loading=\"lazy\" src=\"/images/burpg-test-fire.jpg\"/><figcaption>A frame of the flame coming out of the nozzle.</figcaption></figure>"
+      },
+      {
+        "title": "Key numbers",
+        "html": "<div class=\"stats\"><div class=\"stat\"><b>7.864 lbf</b><span>Optimal thrust</span></div><div class=\"stat\"><b>274.3 s</b><span>Specific impulse</span></div><div class=\"stat\"><b>80 psi</b><span>Chamber pressure</span></div><div class=\"stat\"><b>6.521</b><span>Area ratio</span></div></div>"
+      },
+      {
+        "title": "Nozzle specifications",
+        "html": "<table>\n<tr><th>Parameter</th><th>Value</th></tr>\n<tr><td>Chamber pressure</td><td>80 psi</td></tr>\n<tr><td>Optimal thrust</td><td>7.864 lbf</td></tr>\n<tr><td>Specific impulse</td><td>274.3 s</td></tr>\n<tr><td>Exit velocity</td><td>8,563 ft/s</td></tr>\n<tr><td>Throat diameter</td><td>0.284 in</td></tr>\n<tr><td>Area ratio</td><td>6.521</td></tr>\n<tr><td>Target altitude</td><td>45,000 ft</td></tr>\n</table>"
+      },
+      {
+        "title": "My contribution",
+        "html": "<ul><li>Calculated all nozzle parameters: thrust, specific impulse, mass flow rate, throat and exit area, and area ratio.</li><li>Wrote the full electronics code for the test stand: an Arduino Nano data acquisition system with a load cell and SD-card logging, validated by senior members before hardware integration.</li><li>Presented the design through the CoDR, PDR, and CDR reviews with my group.</li><li>The nozzle was successfully test-fired during live propulsion testing.</li></ul>"
+      },
+      {
+        "title": "Documents",
+        "html": "<p><b>Critical Design Review slides.</b> The CDR slides cover the nozzle calculations, drawings and assembly, and the electronics: block diagram, load cell, SD card, solenoid driver, and e-match schematics.</p>\n<p><a class=\"btn\" href=\"/docs/BURPG_Hybrid_Intro_Project_CDR_Slides.pdf\">Open CDR slides (PDF)</a></p>"
+      },
+      {
+        "title": "Code",
+        "html": "<p><b>Test stand firmware.</b> The Arduino code for the test stand, updated after CDR: debounced button start, timed solenoid valve and e-match sequence, and load cell logging to an SD card.</p>\n<p><a class=\"btn\" href=\"https://github.com/jadenmurchison7-gif/JadenMurchison.github.io/tree/main/code/burpg-nozzle\">View code on GitHub</a></p>"
+      }
+    ]
+  },
+  {
+    "slug": "deskinator",
+    "title": "The Deskinator",
+    "eyebrow": "EK210 Engineering Design · Team of three · Spring 2026",
+    "intro": "A battery-powered autonomous desk cleaner. It starts with a touchless hand wave, drives a snake pattern across a 4 x 4 ft desk, avoids edges with ultrasonic sensors, and vacuums debris into a 3D-printed collection chamber.",
+    "tags": [
+      "Arduino Uno",
+      "C++",
+      "SolidWorks",
+      "3D printing",
+      "Sensor integration"
+    ],
+    "description": "A battery-powered autonomous robot that cleans debris from a 4 x 4 ft desk using ultrasonic and IR sensing.",
+    "hero": "<figure class=\"fig\" style=\"margin:0 0 8px\"><video controls=\"\" playsinline=\"\" preload=\"metadata\"><source src=\"/videos/deskinator-final.mp4\" type=\"video/mp4\"/>Your browser does not support embedded video. <a href=\"/videos/deskinator-final.mp4\">Download the video</a>.</video><figcaption>Full showcase and breakdown of the project.</figcaption></figure>",
+    "sections": [
+      {
+        "title": "Goal",
+        "html": "<p>Design a fully autonomous, touchless desk cleaner that clears a 4 x 4 ft desk within two minutes for students and office users, on a budget of $200.</p>"
+      },
+      {
+        "title": "Key results",
+        "html": "<div class=\"stats\"><div class=\"stat\"><b>2 min</b><span>Full cleaning cycle within the time limit</span></div><div class=\"stat\"><b>~90%</b><span>Touchless IR activation reliability</span></div><div class=\"stat\"><b>7 of 10</b><span>Successful cleaning cycles</span></div><div class=\"stat\"><b>$105.19</b><span>Final cost, under the $200 budget</span></div></div>"
+      },
+      {
+        "title": "How it works",
+        "html": "<ul><li>An Arduino Uno controls two DC motors through an L298N driver with PWM speed control.</li><li>Two ultrasonic sensors watch the distance to the desk surface to keep the robot from driving off an edge; software thresholds filter out missed-echo outliers.</li><li>An IR sensor provides touchless start; an LED and buzzer notify the user.</li><li>A centrifugal blower, switched by a MOSFET from a separate 12 V lithium-ion pack, pulls debris through a nozzle into a 3D-printed collection chamber.</li><li>Motors and blower run on separate batteries (9 V and 12 V) to keep motor noise off the logic.</li></ul>"
+      },
+      {
+        "title": "The robot and its vacuum system",
+        "html": "<div class=\"gallery\">\n<figure class=\"fig\"><img alt=\"Front isometric view of the Deskinator\" height=\"997\" loading=\"lazy\" src=\"/images/deskinator.png\" width=\"1462\"/><figcaption>The finished Deskinator, front isometric view.</figcaption></figure>\n<figure class=\"fig\"><img alt=\"The Deskinator vacuum system\" height=\"5712\" loading=\"lazy\" src=\"/images/deskinator-vacuum-system.jpg\" width=\"4284\"/><figcaption>The vacuum system: a 75 mm (3 in) 12 V centrifugal blower connected by screws to a 3D-printed funnel, with a tube that sucks up the rice.</figcaption></figure>\n</div>\n<figure class=\"fig\"><video controls=\"\" playsinline=\"\" preload=\"metadata\"><source src=\"/videos/deskinator-vacuum-system.mp4\" type=\"video/mp4\"/>Your browser does not support embedded video. <a href=\"/videos/deskinator-vacuum-system.mp4\">Download the video</a>.</video><figcaption>The vacuum system on its own, apart from the full robot.</figcaption></figure>"
+      },
+      {
+        "title": "My contribution",
+        "html": "<ul><li>Designed and assembled the full circuit: Arduino Uno, motor driver, IR and ultrasonic sensors, blower, and buzzer.</li><li>Wrote all of the C++ code: motor control, sensor logic, timing, and the snake-pattern cleaning algorithm.</li><li>Integrated and calibrated both the IR proximity sensor and the ultrasonic edge sensors.</li><li>CAD-modeled and 3D-printed the custom battery holders.</li><li>Designed and built the full vacuum system: a 3D-printed funnel with a tube to pick up debris, connected to the blower with M4.5 screws, with a filter mesh sandwiched between the blower and the funnel.</li></ul>"
+      },
+      {
+        "title": "Documents",
+        "html": "<p><b>Final presentation slides.</b> Final presentation for the Deskinator, a battery-powered robot vacuum our EK210 team designed to clean a 4 × 4 ft desk on its own in under two minutes. It walks through our design goals, the Arduino circuit and control logic, IR and ultrasonic sensor testing, the blower prototypes and the CAD of the wooden housing.</p>\n<p><a class=\"btn\" href=\"/docs/EK210_Deskinator_Final_Slides.pdf\">Open presentation slides (PDF)</a></p>\n<p><b>Final design report.</b> Final design report for the Deskinator, an Arduino Uno robot that starts with a wave of the hand, uses two ultrasonic sensors to stay away from desk edges, and picks up debris with a 3D-printed vacuum driven by a centrifugal blower. It covers the full design, the test results (about 90% reliable hand-wave start and 100% debris pickup in vacuum trials) and what we learned, and the build came to $105.19 against a $200 budget.</p>\n<p><a class=\"btn\" href=\"/docs/EK210_Deskinator_Final_Design_Report.pdf\">Open final design report (PDF)</a></p>\n<p><b>Wiring diagram.</b> A full pin-level wiring sheet for the Deskinator: the Arduino Uno, L298N motor driver, two ultrasonic sensors, IR start sensor and MOSFET-switched blower, with an Arduino pin checklist, a wire list and the pin constants used in the code.</p>\n<p><a class=\"btn\" href=\"/projects/deskinator-wiring.html\">Open wiring diagram</a></p>"
+      },
+      {
+        "title": "Code",
+        "html": "<p><b>Arduino firmware.</b> The Deskinator control code: hand-wave start, two-sensor edge detection and avoidance, blower and drive control, and the completion alert.</p>\n<p><a class=\"btn\" href=\"https://github.com/jadenmurchison7-gif/JadenMurchison.github.io/tree/main/code/deskinator\">View code on GitHub</a></p>"
+      },
+      {
+        "title": "Links",
+        "html": "<p><a class=\"btn\" href=\"/projects/deskinator-wiring.html\">Wiring diagram</a> </p>"
+      }
+    ]
+  },
+  {
+    "slug": "swivel-arm",
+    "title": "Swivel Arm Toy",
+    "eyebrow": "ME358 · Machine shop fabrication",
+    "intro": "A small desktop mechanism built from scratch out of individually fabricated parts. Turning the brass knob drives two T-nuts along a plus-shaped channel, so the arm swivels and the knob traces a horizontal ellipse.",
+    "tags": [
+      "CNC lathe",
+      "Manual lathe",
+      "Manual mill",
+      "Laser cutting",
+      "Injection molding",
+      "Drill press"
+    ],
+    "description": "A desktop mechanism fabricated from scratch on CNC and manual lathes, a mill, laser cutter, and injection molder. Turning the brass knob traces a horizontal ellipse.",
+    "hero": "<figure class=\"fig portrait\" style=\"margin-top:0\"><img alt=\"The assembled swivel arm toy\" height=\"775\" loading=\"lazy\" src=\"/images/swivel-arm.png\" width=\"538\"/><figcaption>The real assembly.</figcaption></figure>",
+    "sections": [
+      {
+        "title": "Goal",
+        "html": "<p>Fabricate every part to spec and assemble a working mechanism where turning the brass knob drives the arm's T-nuts through a plus-shaped channel, tracing a horizontal ellipse.</p>"
+      },
+      {
+        "title": "How it works",
+        "html": "<ul>\n<li>Two aluminum T-nuts sit inside the two perpendicular axes of the plus-shaped channel.</li>\n<li>The clear arm is fastened to the T-nuts with counterbore screws.</li>\n<li>The brass knob, mounted at the end of the arm, swivels freely at its attachment point.</li>\n<li>Turning the knob drives the T-nuts along the channel axes, so the knob traces a horizontal ellipse.</li>\n</ul>"
+      },
+      {
+        "title": "Parts I fabricated",
+        "html": "<div class=\"two\">\n<div>\n<h3>Red acrylic base</h3>\n<p>Laser cut with my name engraved on the front, and 4 screw holes made on the drill press.</p>\n<h3>Clear acrylic arm</h3>\n<p>Laser cut and drilled to accept 2 counterbore screws that attach it to the T-nuts and 1 counterbore screw for the brass knob.</p>\n<h3>White polymer block</h3>\n<p>Plus-shaped channel milled into the surface, with screw holes drilled to mount it to the base.</p>\n</div>\n<div>\n<h3>Brass knob</h3>\n<p>Turned on a CNC lathe, then counterbored on a manual lathe so it can swivel while screwed to the arm.</p>\n<h3>Injection-molded feet</h3>\n<p>Two thermoplastic injection-molded feet lift the base off the surface.</p>\n<h3>Aluminum T-nuts</h3>\n<p>Slide in the two axes of the channel and carry the arm.</p>\n</div>\n</div>"
+      }
+    ]
+  },
+  {
+    "slug": "temp-monitor",
+    "title": "Room Temperature Monitor",
+    "eyebrow": "EK131 Introduction to Engineering · Spring 2026",
+    "intro": "A portable, battery-powered device that reads room temperature, shows it on an LCD, and alerts the user with a buzzer and red LED when it leaves a set comfort range.",
+    "tags": ["Arduino Uno", "C++", "Onshape", "3D printing", "Circuit design"],
+    "description": "An Arduino temperature monitor with LCD, LED and buzzer alerts in a custom ABS enclosure.",
+    "hero": "<figure class=\"fig\" style=\"margin:0 0 8px\"><video controls=\"\" playsinline=\"\" preload=\"metadata\"><source src=\"/videos/temp-monitor-demo.mp4\" type=\"video/mp4\"/>Your browser does not support embedded video. <a href=\"/videos/temp-monitor-demo.mp4\">Download the video</a>.</video><figcaption>Testing and showcase of the room temperature monitor.</figcaption></figure>",
+    "sections": [
+      {
+        "title": "Goal",
+        "html": "<p>Build a low-cost handheld version of a thermostat's core idea: sense temperature, display it, and warn the user when it falls below or rises above a chosen range. The project covered the full process from orthographic sketching and CAD to circuit design, soldering, and Arduino programming.</p>"
+      },
+      {
+        "title": "Key numbers",
+        "html": "<div class=\"stats\"><div class=\"stat\"><b>80-90 °F</b><span>Acceptable range; outside it the buzzer and red LED trigger</span></div><div class=\"stat\"><b>65 mA</b><span>Measured total current draw</span></div><div class=\"stat\"><b>9 V</b><span>Battery power, regulated to 5 V on the Arduino</span></div><div class=\"stat\"><b>22 AWG</b><span>Wire gauge for all connections</span></div></div>"
+      },
+      {
+        "title": "How it works",
+        "html": "<ul><li>A TMP36 analog sensor is read by the Arduino Uno and converted to degrees in C++.</li><li>A 16x2 I2C LCD shows the live temperature; a green LED stays on during normal operation.</li><li>Outside the set range, the Arduino sounds a piezo buzzer and lights a red LED.</li><li>All connections are soldered and covered with heat-shrink, with ground and power wires joined in twist-nut caps inside the enclosure.</li><li>The enclosure is a custom ABS box designed in CAD and 3D printed, with a laser-cut acrylic base plate and a 3D-printed battery holder.</li></ul>"
+      },
+      {
+        "title": "The build",
+        "html": "<div class=\"gallery\">\n<figure class=\"fig\"><img alt=\"Front view of the monitor with the lid on\" height=\"5712\" loading=\"lazy\" src=\"/images/temp-monitor-outside.jpg\" width=\"4284\"/><figcaption>Front view with the lid on and the monitor powered on.</figcaption></figure>\n<figure class=\"fig\"><img alt=\"Top view of the monitor with the lid off\" height=\"5712\" loading=\"lazy\" src=\"/images/temp-monitor-inside.jpg\" width=\"4284\"/><figcaption>Top view with the lid off and the monitor powered on.</figcaption></figure>\n<figure class=\"fig\"><img alt=\"Onshape CAD assembly of the enclosure, lid off\" height=\"783\" loading=\"lazy\" src=\"/images/temp-monitor-cad.jpg\" width=\"1418\"/><figcaption>Isometric view of the Onshape CAD assembly with the lid off.</figcaption></figure>\n</div>"
+      },
+      {
+        "title": "Documents",
+        "html": "<p><b>Final report.</b> The report covers the sketches, CAD drawings, wiring diagram, wire gauge and resistor selection, power budget, and the Arduino code.</p>\n<p><a class=\"btn\" href=\"/docs/EK131_Room_Temperature_Monitor_Report.pdf\">Open final report (PDF)</a></p>\n<p><b>Wiring diagram.</b> A full pin-level wiring sheet for the monitor, matched to the final code: the Arduino Uno, TMP36 sensor, I2C LCD, red and green LEDs, buzzer and 9 V battery switch, with a tick-off checklist, a wire list and the pin constants.</p>\n<p><a class=\"btn\" href=\"/projects/temp-monitor-wiring.html\">Open wiring diagram</a></p>"
+      },
+      {
+        "title": "Code",
+        "html": "<p><b>Arduino firmware.</b> The monitor code: TMP36 reading and conversion, LCD display of degrees C and F, and the LED and buzzer alarm outside 80 to 90 F.</p>\n<p><a class=\"btn\" href=\"https://github.com/jadenmurchison7-gif/JadenMurchison.github.io/tree/main/code/temp-monitor\">View code on GitHub</a></p>"
+      },
+      {
+        "title": "Links",
+        "html": "<p><a class=\"btn\" href=\"/projects/temp-monitor-wiring.html\">Wiring diagram</a> </p>"
+      }
+    ]
+  }
+]

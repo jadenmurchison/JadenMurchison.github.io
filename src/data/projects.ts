@@ -1,0 +1,124 @@
+import { type ProjectShowcaseListItem } from "@/components/projects/project-showcase-list";
+import { siteMetadata } from "@/data/siteMetaData.mjs";
+
+export type ProjectLink = { label: string; href: string };
+
+export type Project = {
+  slug: string;
+  name: string;
+  short?: string;
+  summary: string;
+  tags: string[];
+  images: string[];
+  code?: string;
+  links?: ProjectLink[];
+  featured?: boolean;
+};
+
+const code = (folder: string) => `${siteMetadata.codeBase}/${folder}`;
+
+export const PROJECTS: Project[] = [
+  {
+    slug: "zen-garden",
+    short: "Zen Garden",
+    name: "Robotic Zen Garden",
+    summary:
+      "Kinetic sculpture where a steel ball draws itself through sand, pulled by a hidden two-link magnet arm. Patterns come from a Wi-Fi browser app, and an auto mode reacts to the sound in the room.",
+    tags: ["ESP32-S3", "Steppers", "Wi-Fi GUI"],
+    images: ["/images/zen-garden.jpg"],
+    code: code("zen-garden"),
+    links: [
+      { label: "Wiring", href: "/projects/zen-garden-wiring.html" },
+      {
+        label: "Control app",
+        href: "https://saps4808.github.io/still-zen-garden-control",
+      },
+    ],
+    featured: true,
+  },
+  {
+    slug: "rasticrane",
+    short: "RASTICrane",
+    name: "RASTICrane + Stamp Machine",
+    summary:
+      "3-DOF arm built from 22 laser-cut parts that finds its targets with AprilTags and stamps rubber letters using inverse kinematics, landing within about 3 to 6 mm.",
+    tags: ["Python", "Computer Vision", "IK"],
+    images: [
+      "/images/rasticrane-setup.jpg",
+      "/images/rasticrane-simulation.png",
+    ],
+    code: code("rasticrane"),
+    links: [{ label: "3D simulator", href: "/rasticrane-sim.html" }],
+    featured: true,
+  },
+  {
+    slug: "truss-solver",
+    short: "Truss Solver",
+    name: "Truss Design & MATLAB Solver",
+    summary:
+      "Structural analysis tool for trusses and frames, validated by load-testing an acrylic truss: 70.5 oz actual failure load against an 80 oz prediction.",
+    tags: ["MATLAB", "Buckling", "Stiffness Method"],
+    images: [
+      "/images/truss-physical.jpg",
+      "/images/truss-diagram.png",
+      "/images/truss-deformed-shape.png",
+    ],
+    code: code("truss-solver"),
+    featured: true,
+  },
+  {
+    slug: "burpg-nozzle",
+    short: "Rocket Nozzle",
+    name: "BURPG Nozzle Test",
+    summary:
+      "Hybrid rocket nozzle designed from first principles, with a load-cell test stand, taken through design reviews and test-fired in live propulsion testing.",
+    tags: ["Thermodynamics", "Arduino", "SolidWorks"],
+    images: ["/images/burpg-test-fire.jpg"],
+    code: code("burpg-nozzle"),
+    featured: true,
+  },
+  {
+    slug: "deskinator",
+    short: "Deskinator",
+    name: "The Deskinator",
+    summary:
+      "Autonomous desk-cleaning robot with ultrasonic edge detection, a touchless IR start, and a MOSFET-switched vacuum blower, built for $105 of a $200 budget.",
+    tags: ["Arduino", "3D Printing", "Sensors"],
+    images: ["/images/deskinator.png", "/images/deskinator-vacuum-system.jpg"],
+    code: code("deskinator"),
+    links: [{ label: "Wiring", href: "/projects/deskinator-wiring.html" }],
+    featured: true,
+  },
+  {
+    slug: "swivel-arm",
+    name: "Swivel Arm Toy",
+    summary:
+      "Mechanism built from scratch on CNC and manual lathes, a manual mill, a laser cutter, and an injection molder.",
+    tags: ["Machining", "Fabrication"],
+    images: ["/images/swivel-arm.png"],
+  },
+  {
+    slug: "temp-monitor",
+    name: "Room Temperature Monitor",
+    summary:
+      "Battery-powered Arduino monitor that shows the temperature on an LCD and sounds an alarm outside a set range, in a custom Onshape-designed enclosure.",
+    tags: ["Arduino", "Onshape"],
+    images: [
+      "/images/temp-monitor-outside.jpg",
+      "/images/temp-monitor-inside.jpg",
+      "/images/temp-monitor-cad.jpg",
+    ],
+    code: code("temp-monitor"),
+    links: [{ label: "Wiring", href: "/projects/temp-monitor-wiring.html" }],
+  },
+];
+
+export const PROJECT_SHOWCASE: ProjectShowcaseListItem[] = PROJECTS.filter(
+  (p) => p.featured,
+).map((p, index) => ({
+  index,
+  title: p.short ?? p.name,
+  href: `/projects/${p.slug}/`,
+  tags: p.tags,
+  image: { LIGHT: p.images[0] },
+}));
