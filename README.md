@@ -2,7 +2,7 @@
 
 Personal portfolio of Jaden Murchison, mechanical engineering student at Boston University (robotics concentration).
 
-Live site: https://jadenmurchison7-gif.github.io/JadenMurchison.github.io/
+Live site: https://jadenmurchison.github.io/
 
 ## Where things live
 

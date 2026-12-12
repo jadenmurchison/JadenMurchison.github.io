@@ -7,10 +7,10 @@ export const siteMetadata = {
   language: "en-us",
   theme: "light",
   siteName: "Jaden Murchison",
-  siteUrl: "https://jadenmurchison7-gif.github.io/JadenMurchison.github.io",
-  siteRepo: "https://github.com/jadenmurchison7-gif/JadenMurchison.github.io",
+  siteUrl: "https://jadenmurchison.github.io",
+  siteRepo: "https://github.com/jadenmurchison/JadenMurchison.github.io",
   codeBase:
-    "https://github.com/jadenmurchison7-gif/JadenMurchison.github.io/tree/main/code",
+    "https://github.com/jadenmurchison/JadenMurchison.github.io/tree/main/code",
   siteLogo: "/favicon.ico",
   image: "/images/zen-garden.jpg",
   resume: "/Jaden_Murchison_Resume.pdf",
