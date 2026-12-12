@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Room temperature monitor wiring</title>
+<meta name="claude:search" content="A printed-style wiring sheet for a handheld Arduino Uno room temperature monitor with a TMP36 sensor, I2C LCD, green and red LEDs, a piezo buzzer, a 9 V battery and an on/off switch, with all ground and 5 V wires joined in twist nut caps. It shows a pin-level schematic, a colour legend, how each part works, a tick-off checklist, a wire list and pin constants. Like a bench reference or circuit diagram for a student electronics project.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--ink:light-dark(#14161a,#eceff1);--mute:light-dark(#4a5560,#a7b0b8);--card:light-dark(#ffffff,#1f2428);--rule:light-dark(#b9c1c8,#2f363c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(4vw,16px);max-width:1320px;margin:0 auto}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.4vw,46px)}h2{font-size:24px;margin-bottom:14px}
+p{margin:0}.lede{color:var(--mute);max-width:68ch;margin-top:12px}
+pre,.scroll{overflow-x:auto}code{font:14px/1.5 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<header class="band" style="padding-bottom:18px">
+<p style="margin:0 0 10px"><a href="temp-monitor.html" style="color:inherit">&larr; Back to Room Temperature Monitor</a></p>
+<h1>Room temperature monitor: full wiring</h1>
+<p class="lede">Every connection as built for the EK131 handheld monitor: the Arduino Uno, the TMP36 sensor, the 16×2 I2C LCD, the green and red LEDs, the piezo buzzer, and the 9 V battery with its on/off switch. All ground wires meet in one twist nut cap and all 5 V wires in another. The Uno is drawn with USB on the left: digital pins along the top edge, power and analog pins along the bottom.</p>
+</header>
+<style>.sheet{background:#fff;border-radius:10px;box-shadow:0 1px 0 var(--rule),0 10px 30px -18px #0006;padding:10px}.sheet svg{display:block;width:100%;height:auto;min-width:880px}.hint{font-size:13px;color:var(--mute);margin-top:8px}@media(min-width:920px){.hint{display:none}}</style>
+<section class="band" style="padding-top:0">
+<figure style="margin:0"><div class="scroll sheet">
+<svg viewBox="0 0 1400 1000" role="img" aria-label="Full wiring diagram: a 9 V battery feeds the Arduino Uno's VIN pin through an on/off switch; the Uno reads a TMP36 on A0, drives an I2C LCD on A4 and A5, a red LED on pin 6 and a buzzer on pin 7; a green LED runs from 5 V; all ground wires join one twist nut cap and all 5 V wires another." xmlns="http://www.w3.org/2000/svg" font-family="Inter, Arial, sans-serif">
+<defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="#d9dde2"/></pattern></defs>
+<rect width="1400" height="1100" fill="#ffffff"/><rect width="1400" height="1100" fill="url(#grid)"/>
+<rect width="1400" height="1000" fill="#ffffff"/><rect width="1400" height="1000" fill="url(#grid)"/>
+<path d="M60 50 L1300 50" fill="none" stroke="#1b1b1b" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1294 37 L1330 41 Q1342 50 1330 59 L1294 63 Z" fill="#fab005" stroke="#8a6d00" stroke-width="1.5"/>
+<line x1="1306" y1="39" x2="1306" y2="61" stroke="#8a6d00" stroke-width="1.2"/>
+<line x1="1314" y1="39" x2="1314" y2="61" stroke="#8a6d00" stroke-width="1.2"/>
+<line x1="1322" y1="39" x2="1322" y2="61" stroke="#8a6d00" stroke-width="1.2"/>
+<text x="1320" y="28" font-size="11" fill="#1b1b1b" text-anchor="middle" font-weight="700">twist cap</text>
+<text x="1320" y="80" font-size="9.5" fill="#495057" text-anchor="middle" font-weight="400">all GND wires</text>
+<path d="M60 880 L1300 880" fill="none" stroke="#e03131" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1294 867 L1330 871 Q1342 880 1330 889 L1294 893 Z" fill="#fab005" stroke="#8a6d00" stroke-width="1.5"/>
+<line x1="1306" y1="869" x2="1306" y2="891" stroke="#8a6d00" stroke-width="1.2"/>
+<line x1="1314" y1="869" x2="1314" y2="891" stroke="#8a6d00" stroke-width="1.2"/>
+<line x1="1322" y1="869" x2="1322" y2="891" stroke="#8a6d00" stroke-width="1.2"/>
+<text x="1320" y="858" font-size="11" fill="#1b1b1b" text-anchor="middle" font-weight="700">twist cap</text>
+<text x="1320" y="910" font-size="9.5" fill="#495057" text-anchor="middle" font-weight="400">all 5 V wires</text>
+<text x="70" y="40" font-size="11" fill="#1b1b1b" text-anchor="start" font-weight="600">GND: one twist nut cap</text>
+<text x="70" y="905" font-size="11" fill="#e03131" text-anchor="start" font-weight="600">5 V from the Uno: one twist nut cap (red wires)</text>
+<path d="M460 380 L460 50" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="460" cy="50" r="4.2" fill="#1b1b1b"/>
+<path d="M510 540 L510 880" fill="none" stroke="#e03131" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="510" cy="880" r="4.2" fill="#e03131"/>
+<path d="M820 380 L820 340" fill="none" stroke="#c92a2a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="814" y="300" width="12" height="40" rx="2" fill="#f3e6c8" stroke="#5a4a2a" stroke-width="1.2"/>
+<line x1="814" y1="310" x2="826" y2="310" stroke="#8a5a2a" stroke-width="2"/>
+<line x1="814" y1="318" x2="826" y2="318" stroke="#8a5a2a" stroke-width="2"/>
+<line x1="814" y1="326" x2="826" y2="326" stroke="#8a5a2a" stroke-width="2"/>
+<text x="836" y="324" font-size="11" fill="#1b1b1b" text-anchor="start" font-weight="400">220 Ω</text>
+<path d="M820 300 L820 265" fill="none" stroke="#c92a2a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M820 245 L820 50" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="820" cy="50" r="4.2" fill="#1b1b1b"/>
+<path d="M809 265 L831 265 L820 246 Z" fill="#ff8787" stroke="#c92a2a" stroke-width="1.5"/><line x1="809" y1="245" x2="831" y2="245" stroke="#c92a2a" stroke-width="2.4"/>
+<text x="836" y="256" font-size="11" fill="#1b1b1b" text-anchor="start" font-weight="600">red LED</text>
+<text x="836" y="270" font-size="9.5" fill="#868e96" text-anchor="start" font-weight="400">alarm</text>
+<path d="M370 880 L370 340" fill="none" stroke="#e03131" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="364" y="300" width="12" height="40" rx="2" fill="#f3e6c8" stroke="#5a4a2a" stroke-width="1.2"/>
+<line x1="364" y1="310" x2="376" y2="310" stroke="#8a5a2a" stroke-width="2"/>
+<line x1="364" y1="318" x2="376" y2="318" stroke="#8a5a2a" stroke-width="2"/>
+<line x1="364" y1="326" x2="376" y2="326" stroke="#8a5a2a" stroke-width="2"/>
+<text x="356" y="324" font-size="11" fill="#1b1b1b" text-anchor="end" font-weight="400">1 kΩ</text>
+<path d="M370 300 L370 265" fill="none" stroke="#e03131" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M370 245 L370 50" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="370" cy="50" r="4.2" fill="#1b1b1b"/>
+<circle cx="370" cy="880" r="4.2" fill="#e03131"/>
+<path d="M359 265 L381 265 L370 246 Z" fill="#69db7c" stroke="#2b8a3e" stroke-width="1.5"/><line x1="359" y1="245" x2="381" y2="245" stroke="#2b8a3e" stroke-width="2.4"/>
+<text x="356" y="256" font-size="11" fill="#1b1b1b" text-anchor="end" font-weight="600">green LED</text>
+<text x="356" y="270" font-size="9.5" fill="#868e96" text-anchor="end" font-weight="400">power on</text>
+<path d="M780 380 L780 300 L720 300 L720 226" fill="none" stroke="#9c36b5" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M680 226 L680 240 L630 240 L630 50" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="630" cy="50" r="4.2" fill="#1b1b1b"/>
+<circle cx="700" cy="170" r="44" fill="#212529"/><circle cx="700" cy="170" r="9" fill="#e9d8a6"/>
+<text x="700" y="120" font-size="11" fill="#1b1b1b" text-anchor="middle" font-weight="600">piezo buzzer</text>
+<text x="722" y="208" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">+</text>
+<text x="680" y="210" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">−</text>
+<circle cx="720" cy="226" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<circle cx="680" cy="226" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<path d="M590 720 L590 540" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M660 720 L660 660" fill="none" stroke="#f08c00" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M630 600 L630 540" fill="none" stroke="#f08c00" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="612" y="600" width="66" height="60" rx="5" fill="#343a40" stroke="#000"/><rect x="624" y="616" width="20" height="14" rx="2" fill="#adb5bd"/>
+<text x="582" y="624" font-size="11" fill="#1b1b1b" text-anchor="end" font-weight="600">on/off</text>
+<text x="582" y="638" font-size="9.5" fill="#868e96" text-anchor="end" font-weight="400">slide switch</text>
+<circle cx="630" cy="600" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<circle cx="660" cy="660" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<rect x="540" y="720" width="150" height="80" rx="6" fill="#343a40" stroke="#212529" stroke-width="1.5"/>
+<rect x="540" y="760" width="150" height="40" rx="6" fill="#e8a33d"/>
+<text x="615" y="752" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">9 V battery</text>
+<text x="590" y="736" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">−</text>
+<text x="660" y="736" font-size="12" fill="#ff8787" text-anchor="middle" font-weight="700">+</text>
+<circle cx="590" cy="720" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<circle cx="660" cy="720" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<path d="M760 600 L760 540" fill="none" stroke="#1c7ed6" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M740 600 L740 590 L715 590 L715 880" fill="none" stroke="#e03131" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="715" cy="880" r="4.2" fill="#e03131"/>
+<path d="M780 600 L780 590 L1030 590 L1030 50" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1030" cy="50" r="4.2" fill="#1b1b1b"/>
+<path d="M732 610 L788 610 L788 640 Q760 664 732 640 Z" fill="#212529"/>
+<path d="M740 600 L740 610" fill="none" stroke="#868e96" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M760 600 L760 610" fill="none" stroke="#868e96" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M780 600 L780 610" fill="none" stroke="#868e96" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="760" y="630" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="700">TMP36</text>
+<text x="760" y="680" font-size="9.5" fill="#495057" text-anchor="middle" font-weight="400">+Vs · Vout · GND</text>
+<circle cx="740" cy="600" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<circle cx="760" cy="600" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<circle cx="780" cy="600" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<path d="M920 540 L920 800 L1170 800 L1170 740" fill="none" stroke="#0c8599" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M960 540 L960 820 L1200 820 L1200 740" fill="none" stroke="#7048e8" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1140 740 L1140 880" fill="none" stroke="#e03131" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1140" cy="880" r="4.2" fill="#e03131"/>
+<path d="M1110 740 L1110 760 L1050 760 L1050 50" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1050" cy="50" r="4.2" fill="#1b1b1b"/>
+<rect x="1080" y="600" width="280" height="140" rx="6" fill="#2b8a3e" stroke="#1e5e2b" stroke-width="1.5"/>
+<rect x="1100" y="620" width="240" height="72" rx="3" fill="#1c2b4a" stroke="#0b1424"/>
+<text x="1220" y="650" font-size="13" fill="#dbe4ff" text-anchor="middle" font-weight="600">16×2 I2C LCD</text>
+<text x="1220" y="670" font-size="11" fill="#a5b4d6" text-anchor="middle" font-weight="400">address 0x27</text>
+<text x="1110" y="730" font-size="9" fill="#fff" text-anchor="middle" font-weight="400">GND</text>
+<circle cx="1110" cy="740" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="1140" y="730" font-size="9" fill="#fff" text-anchor="middle" font-weight="400">VCC</text>
+<circle cx="1140" cy="740" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="1170" y="730" font-size="9" fill="#fff" text-anchor="middle" font-weight="400">SDA</text>
+<circle cx="1170" cy="740" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="1200" y="730" font-size="9" fill="#fff" text-anchor="middle" font-weight="400">SCL</text>
+<circle cx="1200" cy="740" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<rect x="420" y="380" width="580" height="160" rx="8" fill="#0f6e8c" stroke="#083d4f" stroke-width="1.5"/>
+<rect x="390" y="395" width="34" height="38" rx="3" fill="#adb5bd" stroke="#495057"/><rect x="392" y="470" width="32" height="50" rx="4" fill="#212529"/>
+<text x="407" y="418" font-size="9" fill="#212529" text-anchor="middle" font-weight="600">USB</text>
+<text x="710" y="458" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">Arduino Uno</text>
+<text x="710" y="478" font-size="11" fill="#bfe3ee" text-anchor="middle" font-weight="400">~ = PWM</text>
+<circle cx="460" cy="380" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="460" y="400" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">GND</text>
+<circle cx="500" cy="380" r="4.5" fill="#ced4da" stroke="#7a5c12" stroke-width="1"/>
+<text x="500" y="400" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">13</text>
+<circle cx="540" cy="380" r="4.5" fill="#ced4da" stroke="#7a5c12" stroke-width="1"/>
+<text x="540" y="400" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">12</text>
+<circle cx="580" cy="380" r="4.5" fill="#ced4da" stroke="#7a5c12" stroke-width="1"/>
+<text x="580" y="400" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">~11</text>
+<circle cx="620" cy="380" r="4.5" fill="#ced4da" stroke="#7a5c12" stroke-width="1"/>
+<text x="620" y="400" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">~10</text>
+<circle cx="660" cy="380" r="4.5" fill="#ced4da" stroke="#7a5c12" stroke-width="1"/>
+<text x="660" y="400" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">~9</text>
+<circle cx="700" cy="380" r="4.5" fill="#ced4da" stroke="#7a5c12" stroke-width="1"/>
+<text x="700" y="400" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">8</text>
+<circle cx="780" cy="380" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="780" y="400" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">7</text>
+<circle cx="820" cy="380" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="820" y="400" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">~6</text>
+<circle cx="860" cy="380" r="4.5" fill="#ced4da" stroke="#7a5c12" stroke-width="1"/>
+<text x="860" y="400" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">~5</text>
+<circle cx="900" cy="380" r="4.5" fill="#ced4da" stroke="#7a5c12" stroke-width="1"/>
+<text x="900" y="400" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">4</text>
+<circle cx="940" cy="380" r="4.5" fill="#ced4da" stroke="#7a5c12" stroke-width="1"/>
+<text x="940" y="400" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">~3</text>
+<circle cx="980" cy="380" r="4.5" fill="#ced4da" stroke="#7a5c12" stroke-width="1"/>
+<text x="980" y="400" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">2</text>
+<circle cx="470" cy="540" r="4.5" fill="#ced4da" stroke="#7a5c12" stroke-width="1"/>
+<text x="470" y="527" font-size="10" fill="#fff" text-anchor="middle" font-weight="400">3.3V</text>
+<circle cx="510" cy="540" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="510" y="527" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">5V</text>
+<circle cx="550" cy="540" r="4.5" fill="#ced4da" stroke="#7a5c12" stroke-width="1"/>
+<text x="550" y="527" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">GND</text>
+<circle cx="590" cy="540" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="590" y="527" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">GND</text>
+<circle cx="630" cy="540" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="630" y="527" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">VIN</text>
+<circle cx="760" cy="540" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="760" y="527" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">A0</text>
+<circle cx="800" cy="540" r="4.5" fill="#ced4da" stroke="#7a5c12" stroke-width="1"/>
+<text x="800" y="527" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">A1</text>
+<circle cx="840" cy="540" r="4.5" fill="#ced4da" stroke="#7a5c12" stroke-width="1"/>
+<text x="840" y="527" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">A2</text>
+<circle cx="880" cy="540" r="4.5" fill="#ced4da" stroke="#7a5c12" stroke-width="1"/>
+<text x="880" y="527" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">A3</text>
+<circle cx="920" cy="540" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="920" y="527" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">A4</text>
+<circle cx="960" cy="540" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="960" y="527" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">A5</text>
+<text x="985" y="498" font-size="9.5" fill="#bfe3ee" text-anchor="end" font-weight="400">A4 = SDA</text>
+<text x="985" y="511" font-size="9.5" fill="#bfe3ee" text-anchor="end" font-weight="400">A5 = SCL</text>
+<rect x="1060" y="925" width="310" height="65" rx="2" fill="#fff" stroke="#343a40" stroke-width="1.5"/>
+<text x="1075" y="948" font-size="14" fill="#1b1b1b" text-anchor="start" font-weight="700">Room temperature monitor: wiring</text>
+<text x="1075" y="966" font-size="11" fill="#343a40" text-anchor="start" font-weight="400">Dot = joined. Crossing, no dot = not joined.</text>
+<text x="1075" y="981" font-size="11" fill="#343a40" text-anchor="start" font-weight="400">Each thick line is one twist nut cap.</text>
+
+</svg></div><figcaption class="hint">Swipe sideways to see the whole sheet.</figcaption></figure>
+</section>
+<style>.legend{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px}.legend span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}.legend i{width:26px;height:4px;border-radius:2px;display:inline-block}</style>
+<section class="band" style="padding-top:0">
+<div class="legend" aria-label="Wire colour legend">
+<span><i style="background:#e03131"></i>5 V (red wires in the build)</span><span><i style="background:#1b1b1b;outline:1px solid var(--rule)"></i>Ground</span><span><i style="background:#f08c00"></i>9 V, switched</span><span><i style="background:#c92a2a"></i>Red LED (pin 6)</span><span><i style="background:#9c36b5"></i>Buzzer (pin 7)</span><span><i style="background:#1c7ed6"></i>TMP36 signal</span><span><i style="background:#0c8599"></i>SDA</span><span><i style="background:#7048e8"></i>SCL</span>
+</div>
+</section>
+<style>.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px 28px}.why article{background:var(--card);border-radius:10px;padding:18px 20px}.why h3{font-size:18px;font-weight:600;margin:0 0 8px;display:flex;align-items:center;gap:10px}.why h3 i{width:12px;height:12px;border-radius:50%;flex:none}.why p{font-size:15.5px;margin:0 0 8px}.why p:last-child{margin:0}</style>
+<section class="band" style="padding-top:8px">
+<h2>How the circuit works, and why it's wired this way</h2>
+<div class="why">
+<article><h3><i style="background:#f08c00"></i>Power and the on/off switch</h3>
+<p>The 9 V battery's + terminal runs through the slide switch to the Uno's VIN pin, and its − terminal goes straight to a GND pin. Opening the switch breaks the only path from the battery, so the whole device turns off.</p>
+<p>The Uno's onboard regulator turns the 9 V into a steady 5 V, which is why it wants at least 7 V in. That 5 V then powers everything else. The monitor draws about 65 mA, so a 9 V battery of about 550 mAh lasts roughly 8 hours.</p></article>
+<article><h3><i style="background:#1b1b1b"></i>Two twist nut caps instead of a breadboard</h3>
+<p>Inside the enclosure there's no breadboard. Every ground wire (the LEDs, buzzer, TMP36, LCD and the Uno) is twisted together under one cap, and every 5 V wire (the Uno's 5V pin, the TMP36, the LCD and the green LED) under a second cap. Each thick line on the sheet is one of those caps.</p>
+<p>Joints to the Uno and components are soldered and covered with heat-shrink, so nothing works loose when the box is carried around.</p></article>
+<article><h3><i style="background:#1c7ed6"></i>Reading the TMP36</h3>
+<p>The TMP36 outputs a voltage that rises 10 mV per °C, with 0.5 V at 0 °C. Its middle pin goes to A0, where <code>analogRead</code> returns 0–1023 for 0–5 V.</p>
+<p>The code converts that to volts (<code>reading × 5.0 / 1023</code>), then to Celsius (<code>100 × (V − 0.5)</code>) and Fahrenheit, and prints both on the LCD every second.</p></article>
+<article><h3><i style="background:#0c8599"></i>LCD on I2C</h3>
+<p>The LCD's I2C backpack needs just two signal wires instead of about eight. On the Uno, I2C lives on fixed pins: SDA (data) on A4 and SCL (clock) on A5. The display answers at address 0x27 and runs from the 5 V cap.</p></article>
+<article><h3><i style="background:#c92a2a"></i>Alarm: red LED and buzzer</h3>
+<p>The code checks <code>tempf &lt;= 80 || tempf &gt;= 90</code>. When that's true, pin 6 lights the red LED and pin 7 sounds the buzzer at 2 kHz with <code>tone()</code>. Otherwise both stay off.</p>
+<p>The 220 Ω resistor limits the red LED to about (5 − 2 V) / 220 Ω ≈ 14 mA, bright enough to catch the eye.</p></article>
+<article><h3><i style="background:#2f9e44"></i>Green power LED</h3>
+<p>The green LED isn't on an Arduino pin. It runs straight from the 5 V cap to the ground cap, so it's lit whenever the switch is on. Its 1 kΩ resistor keeps the current to about 3 mA, because a light that's always on should waste as little battery as possible.</p></article>
+<article><h3><i style="background:#adb5bd"></i>Spare pins</h3>
+<p>Digital pins 2–5 and 8–13, A1–A3, and serial pins 0 and 1 are free. Keep 0 and 1 clear so uploads and the Serial Monitor work.</p></article>
+</div>
+</section>
+<style>
+.ck-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:0 0 14px}
+.ck-bar{flex:1 1 220px;height:10px;border-radius:99px;background:var(--rule);overflow:hidden}
+.ck-bar i{display:block;height:100%;width:0;background:#2f9e44;transition:width .2s}
+.ck-count{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.ck-reset{font:inherit;font-size:13px;min-height:44px;padding:6px 14px;border-radius:8px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.ck-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}
+.ck-card{background:var(--card);border-radius:10px;padding:14px 16px}
+.ck-card h3{margin:0 0 4px;font-size:15px;font-weight:600}
+.ck-card .sub{margin:0 0 8px;font-size:13px;color:var(--mute)}
+.ck-pin{font-size:12px;font-weight:700;color:var(--mute);margin:12px 0 2px}
+.ck-item{display:flex;align-items:center;gap:10px;padding:6px 4px;border-radius:6px;cursor:pointer;font-size:15px}
+.ck-item:hover{background:color-mix(in srgb,var(--rule) 35%,transparent)}
+.ck-item input{width:18px;height:18px;margin:0;accent-color:#2f9e44;flex:none}
+.ck-item .sw{width:12px;height:12px;border-radius:3px;flex:none}
+.ck-item .pn{font-weight:600;min-width:62px}
+.ck-item .nt{color:var(--mute);font-size:13px;margin-left:auto;text-align:right}
+.ck-item:has(input:checked) .dst,.ck-item:has(input:checked) .pn{text-decoration:line-through;color:var(--mute)}
+.ck-done{display:none;color:#2f9e44;font-weight:600;font-size:14px}
+</style>
+<section class="band" style="padding-top:8px">
+<h2>Wiring checklist</h2>
+<p class="lede" style="margin:-6px 0 16px">One box per wire: the Uno pins, then each twist cap. Check each one as you plug it in or verify it. Checks are saved in this browser only.</p>
+<div class="ck-head"><span class="ck-count" id="ckc">0 of 0 connected</span><div class="ck-bar" aria-hidden="true"><i id="ckb"></i></div><span class="ck-done" id="ckd">All connections checked</span><button class="ck-reset" id="ckr" type="button">Clear all</button></div>
+<div class="ck-grid" id="ckg"></div>
+</section>
+<style>table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden}th,td{text-align:left;padding:9px 14px;border-bottom:1px solid var(--rule);vertical-align:top}th{font-size:13px;font-weight:600;color:var(--mute)}tbody tr:last-child td{border-bottom:0}td.g{white-space:nowrap}.sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:0}.grp td{background:light-dark(#eef1f3,#252b30);font-weight:600;font-size:14px}</style>
+<section class="band" style="padding-top:8px">
+<h2>Wire list</h2>
+<p class="lede" style="margin:-6px 0 16px">Every connection in the build, grouped by part.</p>
+<table class="stack"><thead><tr><th>From</th><th>To</th><th>Signal</th><th>Note</th></tr></thead><tbody id="wl"></tbody></table>
+</section>
+<style>.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}.note{background:var(--card);border-radius:10px;padding:16px 18px;border-top:3px solid var(--c,var(--rule))}.note h3{margin:0 0 6px;font-size:16px;font-weight:600}.note p{color:var(--mute);font-size:15px}</style>
+<section class="band" style="padding-top:8px">
+<h2>Before you power it up</h2>
+<div class="notes" id="notes"></div>
+</section>
+<section class="band" style="padding-top:8px">
+<h2>Pin constants for your code</h2>
+<div style="position:relative"><button id="cp" style="position:absolute;right:10px;top:10px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--rule);background:var(--card);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer">Copy</button>
+<pre id="code" style="background:var(--card);border-radius:10px;padding:18px 20px;margin:0"><code>// Room temperature monitor: Arduino Uno pin map (as wired)
+#include &lt;LiquidCrystal_I2C.h&gt;
+#include &lt;Wire.h&gt;
+LiquidCrystal_I2C lcd(0x27, 16, 2); // SDA = A4, SCL = A5
+
+int rled = 6;    // red alarm LED, through 220 ohm
+int buzz = 7;    // piezo buzzer +
+int tmp  = A0;   // TMP36 Vout
+// Alarm when tempf &lt;= 80 || tempf &gt;= 90 (degrees F)</code></pre></div>
+</section>
+<footer class="band" style="padding-top:0;font-size:13px;color:var(--mute)">Room temperature monitor · EK131, Spring 2026 · Jaden Murchison · redrawn from the Tinkercad circuit and the report's code.</footer>
+<script>{
+const C={v5:'#e03131',gnd:'#1b1b1b',v9:'#f08c00',red:'#c92a2a',buz:'#9c36b5',tmp:'#1c7ed6',sda:'#0c8599',scl:'#7048e8',grn:'#2f9e44',none:'#adb5bd'};
+const names={v5:'5 V',gnd:'Ground',v9:'9 V',red:'Red LED',buz:'Buzzer',tmp:'Analog in',sda:'I2C data',scl:'I2C clock',grn:'Green LED',none:'—'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const edges=[
+ ['Uno pins','Every wire soldered to the board',[
+  ['Pin 7','buz',[['Buzzer +','Alarm tone']]],
+  ['Pin 6','red',[['220 Ω → red LED anode','Alarm light']]],
+  ['5V','v5',[['5 V twist cap','Feeds every 5 V wire']]],
+  ['GND','gnd',[['Battery −','Power return'],['GND twist cap','Common ground']]],
+  ['VIN','v9',[['Switch → battery +','Power in when on']]],
+  ['A0','tmp',[['TMP36 Vout (middle pin)','Temperature']]],
+  ['A4','sda',[['LCD SDA','I2C data']]],
+  ['A5','scl',[['LCD SCL','I2C clock']]]
+ ]],
+ ['GND twist cap','All black wires, one cap',[
+  ['GND cap','gnd',[['Uno GND',''],['TMP36 GND (right pin)',''],['LCD GND',''],['Green LED cathode',''],['Red LED cathode',''],['Buzzer −','']]]
+ ]],
+ ['5 V twist cap','All red power wires, one cap',[
+  ['5 V cap','v5',[['Uno 5V',''],['TMP36 +Vs (left pin)',''],['LCD VCC',''],['1 kΩ → green LED anode','']]]
+ ]]
+];
+const KEY='temp-monitor-checklist-v1';
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+let html='',n=0;
+for(const [title,sub,pins] of edges){
+ html+=`<div class="ck-card"><h3>${esc(title)}</h3><p class="sub">${esc(sub)}</p>`;
+ for(const [pin,col,items] of pins){
+  if(items.length>1) html+=`<div class="ck-pin">${esc(pin)} · ${items.length} wires</div>`;
+  for(const [dst,note] of items){
+   const id=pin+'>'+dst;n++;
+   html+=`<label class="ck-item"><input type="checkbox" data-id="${esc(id)}"${saved[id]?' checked':''}><span class="sw" style="background:${C[col]}"></span><span class="pn">${esc(pin)}</span><span class="dst">→ ${esc(dst)}</span><span class="nt">${esc(note)}</span></label>`;
+  }
+ }
+ html+='</div>';
+}
+const g=document.getElementById('ckg');g.innerHTML=html;
+const boxes=[...g.querySelectorAll('input')];
+function upd(){const d=boxes.filter(b=>b.checked).length;document.getElementById('ckc').textContent=`${d} of ${n} connected`;document.getElementById('ckb').style.width=(100*d/n)+'%';document.getElementById('ckd').style.display=d===n?'inline':'none'}
+function save(){const o={};boxes.forEach(b=>{if(b.checked)o[b.dataset.id]=1});try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+g.addEventListener('change',()=>{save();upd()});
+document.getElementById('ckr').addEventListener('click',()=>{boxes.forEach(b=>b.checked=false);save();upd()});
+upd();
+const rows=[
+['Power'],
+['9 V battery +','Slide switch, one side','v9','Through a 9 V snap connector'],
+['Slide switch, other side','Uno VIN','v9','On/off for the whole device'],
+['9 V battery −','Uno GND','gnd',''],
+['Uno 5V','5 V twist cap','v5','Regulated from the 9 V'],
+['Uno GND','GND twist cap','gnd',''],
+['Sensor and display'],
+['TMP36 +Vs / Vout / GND','5 V cap / A0 / GND cap','tmp','Flat face toward you: left, middle, right'],
+['LCD GND / VCC','GND cap / 5 V cap','v5',''],
+['LCD SDA / SCL','A4 / A5','sda','I2C, address 0x27'],
+['Alarm'],
+['Pin 6','220 Ω → red LED anode','red','Red LED cathode to GND cap'],
+['Pin 7','Buzzer +','buz','Buzzer − to GND cap'],
+['Power light'],
+['5 V cap','1 kΩ → green LED anode','grn','Green LED cathode to GND cap; on whenever powered']
+];
+document.getElementById('wl').innerHTML=rows.map(r=>r.length===1?`<tr class="grp"><td colspan="4">${esc(r[0])}</td></tr>`:`<tr><td class="g">${esc(r[0])}</td><td>${esc(r[1])}</td><td class="g"><span class="sw" style="background:${C[r[2]]}"></span>${esc(names[r[2]])}</td><td>${esc(r[3])}</td></tr>`).join('');
+const notes=[
+['#c92a2a','Pins differ from the Tinkercad file','The report’s code drives the red LED on pin 6 and the buzzer on pin 7, and this sheet follows the code. The Tinkercad file wires them to pins 3 and 5, and has A4 and A5 swapped on the LCD. The Uno’s I2C is fixed to SDA on A4 and SCL on A5.'],
+['#1b1b1b','Tug-test every twist cap','Twist the stripped ends together clockwise before screwing the cap on, then pull each wire gently. A loose ground in the cap shows up as a blank LCD or a reading that jumps around.'],
+['#1c7ed6','TMP36 pin order','With the flat face toward you and the legs down, the pins are +Vs, Vout, GND from left to right. Reversed, the sensor gets hot within seconds.'],
+['#f08c00','Switch first, then the battery','Snap the battery on with the switch off. With USB plugged in, the board runs from USB whatever the switch says.'],
+['#e03131','Mind the heat-shrink','Slide the tubing onto the wire before soldering, and shrink it only after the joint has cooled and been checked.']
+];
+document.getElementById('notes').innerHTML=notes.map(n=>`<div class="note" style="--c:${n[0]}"><h3>${esc(n[1])}</h3><p>${esc(n[2])}</p></div>`).join('');
+const b=document.getElementById('cp');b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('code').innerText);b.textContent='Copied'}catch(e){b.textContent='Select and copy'}setTimeout(()=>b.textContent='Copy',1800)});
+}</script>
+</body></html>
+
