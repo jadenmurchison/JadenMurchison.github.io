@@ -1,6 +1,15 @@
 import { type ProjectShowcaseListItem } from "@/components/projects/project-showcase-list";
 import { siteMetadata } from "@/data/siteMetaData.mjs";
 
+export const SKILL_FILTERS = [
+  "Robotics",
+  "Embedded systems",
+  "Structural analysis",
+  "Thermal-fluids",
+  "CAD and fabrication",
+] as const;
+export type Skill = (typeof SKILL_FILTERS)[number];
+
 export type ProjectLink = { label: string; href: string };
 
 export type Project = {
@@ -13,6 +22,7 @@ export type Project = {
   code?: string;
   links?: ProjectLink[];
   featured?: boolean;
+  skills: Skill[];
 };
 
 const code = (folder: string) => `${siteMetadata.codeBase}/${folder}`;
@@ -20,6 +30,7 @@ const code = (folder: string) => `${siteMetadata.codeBase}/${folder}`;
 export const PROJECTS: Project[] = [
   {
     slug: "zen-garden",
+    skills: ["Robotics", "Embedded systems", "CAD and fabrication"],
     short: "Zen Garden",
     name: "Robotic Zen Garden",
     summary:
@@ -38,6 +49,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "rasticrane",
+    skills: ["Robotics", "Embedded systems", "CAD and fabrication"],
     short: "RASTICrane",
     name: "RASTICrane + Stamp Machine",
     summary:
@@ -55,6 +67,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "truss-solver",
+    skills: ["Structural analysis", "CAD and fabrication"],
     short: "Truss Solver",
     name: "Truss Design & MATLAB Solver",
     summary:
@@ -70,6 +83,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "burpg-nozzle",
+    skills: ["Thermal-fluids", "Embedded systems"],
     short: "Rocket Nozzle",
     name: "BURPG Nozzle Test",
     summary:
@@ -77,10 +91,11 @@ export const PROJECTS: Project[] = [
     tags: ["Thermodynamics", "Arduino", "SolidWorks"],
     images: ["/images/burpg-test-fire.jpg"],
     code: code("burpg-nozzle"),
-    featured: true,
+    featured: false,
   },
   {
     slug: "deskinator",
+    skills: ["Robotics", "Embedded systems", "CAD and fabrication"],
     short: "Deskinator",
     name: "The Deskinator",
     summary:
@@ -93,6 +108,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "swivel-arm",
+    skills: ["CAD and fabrication"],
     name: "Swivel Arm Toy",
     summary:
       "Mechanism built from scratch on CNC and manual lathes, a manual mill, a laser cutter, and an injection molder.",
@@ -101,6 +117,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "temp-monitor",
+    skills: ["Embedded systems", "CAD and fabrication"],
     name: "Room Temperature Monitor",
     summary:
       "Battery-powered Arduino monitor that shows the temperature on an LCD and sounds an alarm outside a set range, in a custom Onshape-designed enclosure.",

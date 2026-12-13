@@ -22,6 +22,14 @@ type ProjectPage = {
   sections: Section[];
 };
 
+const SECTION_ORDER = [
+  "Key results",
+  "Key numbers",
+  "My contribution",
+  "Parts I fabricated",
+  "Goal",
+];
+
 interface Props {
   page: ProjectPage;
   prev: { slug: string; name: string } | null;
@@ -140,7 +148,19 @@ export const getStaticPaths: GetStaticPaths = async () => ({
 
 export const getStaticProps: GetStaticProps<Props> = async ({ params }) => {
   const slug = params?.slug as string;
-  const page = (pages as ProjectPage[]).find((p) => p.slug === slug)!;
+  const raw = (pages as ProjectPage[]).find((p) => p.slug === slug)!;
+  // Outcome first: results and my role lead, then the goal, then the details.
+  const rank = (title: string) => {
+    const i = SECTION_ORDER.indexOf(title);
+    return i === -1 ? SECTION_ORDER.length : i;
+  };
+  const page = {
+    ...raw,
+    sections: raw.sections
+      .map((s, i) => ({ s, i }))
+      .sort((a, b) => rank(a.s.title) - rank(b.s.title) || a.i - b.i)
+      .map(({ s }) => s),
+  };
   const i = PROJECTS.findIndex((p) => p.slug === slug);
   const pick = (j: number) =>
     j >= 0 && j < PROJECTS.length
