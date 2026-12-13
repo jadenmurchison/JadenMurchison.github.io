@@ -1,6 +1,6 @@
 # Jaden Murchison · Engineering Portfolio
 
-Personal portfolio of Jaden Murchison, mechanical engineering student at Boston University (robotics concentration).
+My personal portfolio; I'm a mechanical engineering student at Boston University (robotics concentration).
 
 Live site: https://jadenmurchison.github.io/
 
