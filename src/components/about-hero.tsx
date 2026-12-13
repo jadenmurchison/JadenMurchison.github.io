@@ -6,7 +6,7 @@ import { MapPin } from "lucide-react";
 import FadeUp from "@/animation/fade-up";
 import FadeRight from "@/animation/fade-right";
 import heroProfileImg from "@/public/images/profile.jpg";
-import DuotoneImage from "./duotone-image";
+import Image from "next/image";
 
 export default function AboutHero() {
   return (
@@ -14,16 +14,14 @@ export default function AboutHero() {
       <div className="w-full sm:w-1/2 md:w-2/3 lg:inline-block lg:h-full lg:w-1/2">
         <AnimatePresence>
           <FadeUp key="hero-image" duration={0.6}>
-            <DuotoneImage
-              src={heroProfileImg}
-              width={100}
-              height={100}
-              className="h-auto w-full rounded-2xl px-0 xl:px-16"
-              alt="Jaden Murchison"
-              lightColor="#E0FFFF"
-              darkColor="#004D4D"
-              unoptimized
-            />
+            <div className="mx-auto aspect-square w-full max-w-[22rem] overflow-hidden rounded-full border-[6px] border-accent shadow-xl shadow-accent/20 xl:max-w-[26rem]">
+              <Image
+                src={heroProfileImg}
+                alt="Jaden Murchison"
+                className="h-full w-full object-cover"
+                priority
+              />
+            </div>
           </FadeUp>
         </AnimatePresence>
       </div>
