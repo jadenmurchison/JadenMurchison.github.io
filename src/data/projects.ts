@@ -48,7 +48,9 @@ export const PROJECTS: Project[] = [
       "/images/rasticrane-simulation.png",
     ],
     code: code("rasticrane"),
-    links: [{ label: "3D simulator", href: "/rasticrane-sim.html" }],
+    links: [
+      { label: "Simulator + live control", href: "/rasticrane-sim.html" },
+    ],
     featured: true,
   },
   {
