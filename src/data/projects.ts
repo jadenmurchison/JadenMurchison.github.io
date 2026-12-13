@@ -89,7 +89,11 @@ export const PROJECTS: Project[] = [
     summary:
       "Hybrid rocket nozzle designed from first principles, with a load-cell test stand, taken through design reviews and test-fired in live propulsion testing.",
     tags: ["Thermodynamics", "Arduino", "SolidWorks"],
-    images: ["/images/burpg-test-fire.jpg"],
+    images: [
+      "/images/burpg-test-fire.jpg",
+      "/images/burpg-nozzle-cad.jpg",
+      "/images/burpg-nozzle-fea.jpg",
+    ],
     code: code("burpg-nozzle"),
     featured: false,
   },
