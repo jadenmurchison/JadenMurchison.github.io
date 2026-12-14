@@ -16,8 +16,8 @@ const DuotoneImage: React.FC<DuotoneImageProps> = ({
   height,
   className = "",
   alt = "",
-  lightColor = "#E0FFFF",
-  darkColor = "#004D4D",
+  lightColor = "#FFE5E5",
+  darkColor = "#4D0000",
   contrastFactor = 1.2, // Default contrast enhancement
   sharpnessFactor = 0.5, // Default sharpness
   ...props
