@@ -17,11 +17,11 @@ import {
   Flame,
   Move3d,
   Printer,
-  Sigma,
   Triangle,
   Wrench,
   Zap,
 } from "lucide-react";
+import MatlabIcon from "@/components/skills/matlab-icon";
 import { type SkillsShowcaseProps } from "@/components/skills/skills-showcase";
 
 export const SKILLS_DATA: SkillsShowcaseProps["skills"] = [
@@ -30,7 +30,7 @@ export const SKILLS_DATA: SkillsShowcaseProps["skills"] = [
     skills: [
       { name: "Python", icon: SiPython },
       { name: "C++", icon: SiCplusplus },
-      { name: "MATLAB", icon: Sigma },
+      { name: "MATLAB", icon: MatlabIcon },
       { name: "Arduino IDE", icon: SiArduino },
       { name: "ESP32", icon: SiEspressif },
       { name: "Git / GitHub", icon: SiGithub },
