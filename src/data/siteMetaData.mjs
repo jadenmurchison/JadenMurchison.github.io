@@ -14,6 +14,7 @@ export const siteMetadata = {
   siteLogo: "/favicon.ico",
   image: "/images/zen-garden.jpg",
   resume: "/Jaden_Murchison_Resume.pdf",
+  portfolio: "/Jaden_Murchison_Portfolio.pdf",
   email: "jaden.murchison7@gmail.com",
   github: "https://github.com/jadenmurchison",
   linkedin: "https://www.linkedin.com/in/jaden-murchison",

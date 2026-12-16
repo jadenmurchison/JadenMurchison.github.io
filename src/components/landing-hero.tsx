@@ -80,6 +80,14 @@ export default function LandingHero() {
                   Resume (PDF)
                 </a>
                 <a
+                  href={asset(siteMetadata.portfolio)}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="rounded-full bg-accent px-6 py-3 text-sm font-semibold text-background transition-transform duration-150 hover:scale-[1.05] md:text-base"
+                >
+                  Portfolio (PDF)
+                </a>
+                <a
                   href={siteMetadata.linkedin}
                   target="_blank"
                   rel="noreferrer"

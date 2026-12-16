@@ -94,6 +94,15 @@ export default function Projects() {
                 className="font-semibold text-accent underline underline-offset-2 hover:text-accent/70"
               >
                 Open my resume (PDF)
+              </a>
+              ,{" "}
+              <a
+                href={asset(siteMetadata.portfolio)}
+                target="_blank"
+                rel="noreferrer"
+                className="font-semibold text-accent underline underline-offset-2 hover:text-accent/70"
+              >
+                the PDF portfolio
               </a>{" "}
               or browse the{" "}
               <a
