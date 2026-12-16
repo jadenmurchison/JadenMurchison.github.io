@@ -70,10 +70,7 @@ figcaption b{{color:#cc0000}}
 /* layouts */
 .L-zen{{grid-template-columns:1fr 1fr 1fr;grid-template-rows:3.85in 1fr}}
 .L-zen figure:first-child{{grid-column:1/4}}
-.L-ras{{grid-template-columns:1.35fr 1fr;grid-template-rows:1fr 2.5in}}
-.L-ras figure:nth-child(1){{grid-column:1;grid-row:1}}
-.L-ras figure:nth-child(2){{grid-column:2;grid-row:1/3}}
-.L-ras figure:nth-child(3){{grid-column:1;grid-row:2}}
+.L-ras{{grid-template-columns:1.3fr 1fr;grid-template-rows:1.25fr 1fr}}
 .L-truss{{grid-template-columns:1fr 1fr;grid-template-rows:2.3in 1fr 1fr}}
 .L-truss figure:first-child{{grid-column:1/3}}
 .L-desk{{grid-template-columns:1.45fr 1fr;grid-template-rows:1fr 1fr}}
@@ -167,12 +164,13 @@ ras = project(3, "rasticrane", "ME416 Introduction to Robotics · Lab partner pr
     [("2.85 mm", "Miss distance, J/D letter pair"), ("4.48 mm", "Miss distance, R/C letter pair"),
      ("3.67 mm", "Average systematic offset"), ("22", "Laser-cut parts, 3 servos")],
     ["<b>Derived the inverse kinematics</b> by hand (table XY to base, shoulder and elbow angles) and implemented it in Python.",
-     "<b>Designed and hand-soldered</b> the servo protoboard PCB and wrote the ESP32-S3 servo firmware using hardware PWM.",
+     "<b>Built and hand-soldered the protoboard</b> (right) with removable ESP32-S3 headers and plug-in servo headers, and wrote the servo firmware using hardware PWM.",
      "<b>Measured every physical offset</b> and corrected the stored servo calibration in the control code.",
      "<b>Conducted and filmed</b> the final stamping tests."],
-    fig(IMG + "rasticrane-setup.jpg", "Test setup from above: origin, ink pad, paper and stamp targets.")
-    + fig(LOC + "ras-arm.jpg", "The arm mid-run, reaching a stamp in the AprilTag-marked holder.")
-    + fig(IMG + "rasticrane-simulation.png", "3D simulator with my servo calibration. It also drives the real arm live over USB.", "fit"),
+    fig(IMG + "rasticrane-arm.jpg", "The assembled arm, built from the RASTIC lab's kit (a modified MeArm v3.0).", "fit")
+    + fig(IMG + "rasticrane-protoboard.jpg", "<b>My hand-soldered protoboard</b>: removable ESP32-S3 and plug-in servo headers.", "fit")
+    + fig(IMG + "rasticrane-setup.jpg", "Test setup from above: origin, ink pad, paper and stamp targets.")
+    + fig(IMG + "rasticrane-simulation.png", "3D simulator with my servo calibration; it also drives the real arm live over USB.", "fit"),
     "L-ras")
 
 truss = project(4, "truss-solver", "EK301 Engineering Mechanics · Spring 2026 · Solver rebuilt and extended on my own",

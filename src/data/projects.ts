@@ -56,7 +56,9 @@ export const PROJECTS: Project[] = [
       "3-DOF arm built from 22 laser-cut parts that finds its targets with AprilTags and stamps rubber letters using inverse kinematics, landing within about 3 to 6 mm.",
     tags: ["Python", "Computer Vision", "IK"],
     images: [
+      "/images/rasticrane-arm.jpg",
       "/images/rasticrane-setup.jpg",
+      "/images/rasticrane-protoboard.jpg",
       "/images/rasticrane-simulation.png",
     ],
     code: code("rasticrane"),
