@@ -282,7 +282,8 @@
       "Manual mill",
       "Laser cutting",
       "Injection molding",
-      "Drill press"
+      "Drill press",
+      "SolidWorks"
     ],
     "description": "A desktop mechanism fabricated from scratch on CNC and manual lathes, a mill, laser cutter, and injection molder. Turning the brass knob traces a horizontal ellipse.",
     "hero": "<figure class=\"fig portrait\" style=\"margin-top:0\"><img alt=\"The assembled swivel arm toy\" height=\"775\" loading=\"lazy\" src=\"/images/swivel-arm.png\" width=\"538\"/><figcaption>The real assembly.</figcaption></figure>",
@@ -296,6 +297,10 @@
         "html": "<ul>\n<li>Two aluminum T-nuts sit inside the two perpendicular axes of the plus-shaped channel.</li>\n<li>The clear arm is fastened to the T-nuts with counterbore screws.</li>\n<li>The brass knob, mounted at the end of the arm, swivels freely at its attachment point.</li>\n<li>Turning the knob drives the T-nuts along the channel axes, so the knob traces a horizontal ellipse.</li>\n</ul>"
       },
       {
+        "title": "CAD motion study",
+        "html": "<p>I measured the parts of the real toy and rebuilt it as a SolidWorks assembly. In the motion study the knob goes around in full cycles while the two T-nuts slide along their axes of the plus-shaped channel, the same way the physical toy moves.</p>\n<figure class=\"fig\" style=\"max-width:520px;margin-left:auto;margin-right:auto\"><video autoplay=\"\" loop=\"\" muted=\"\" playsinline=\"\" controls=\"\" preload=\"metadata\" poster=\"/images/swivel-arm-motion-poster.jpg\"><source src=\"/videos/swivel-arm-motion-study.mp4\" type=\"video/mp4\"/>Your browser does not support embedded video. <a href=\"/videos/swivel-arm-motion-study.mp4\">Download the video</a>.</video><figcaption>SolidWorks motion study of the full assembly.</figcaption></figure>"
+      },
+      {
         "title": "Parts I fabricated",
         "html": "<div class=\"two\">\n<div>\n<h3>Red acrylic base</h3>\n<p>Laser cut with my name engraved on the front, and 4 screw holes made on the drill press.</p>\n<h3>Clear acrylic arm</h3>\n<p>Laser cut and drilled to accept 2 counterbore screws that attach it to the T-nuts and 1 counterbore screw for the brass knob.</p>\n<h3>White polymer block</h3>\n<p>Plus-shaped channel milled into the surface, with screw holes drilled to mount it to the base.</p>\n</div>\n<div>\n<h3>Brass knob</h3>\n<p>Turned on a CNC lathe, then counterbored on a manual lathe so it can swivel while screwed to the arm.</p>\n<h3>Injection-molded feet</h3>\n<p>Two thermoplastic injection-molded feet lift the base off the surface.</p>\n<h3>Aluminum T-nuts</h3>\n<p>Slide in the two axes of the channel and carry the arm.</p>\n</div>\n</div>"
       }
@@ -306,7 +311,13 @@
     "title": "Room Temperature Monitor",
     "eyebrow": "EK131 Introduction to Engineering · Spring 2025",
     "intro": "A portable, battery-powered device that reads room temperature, shows it on an LCD, and alerts the user with a buzzer and red LED when it leaves a set comfort range.",
-    "tags": ["Arduino Uno", "C++", "Onshape", "3D printing", "Circuit design"],
+    "tags": [
+      "Arduino Uno",
+      "C++",
+      "Onshape",
+      "3D printing",
+      "Circuit design"
+    ],
     "description": "An Arduino temperature monitor with LCD, LED and buzzer alerts in a custom ABS enclosure.",
     "hero": "<figure class=\"fig\" style=\"margin:0 0 8px\"><video controls=\"\" playsinline=\"\" preload=\"metadata\"><source src=\"/videos/temp-monitor-demo.mp4\" type=\"video/mp4\"/>Your browser does not support embedded video. <a href=\"/videos/temp-monitor-demo.mp4\">Download the video</a>.</video><figcaption>Testing and showcase of the room temperature monitor.</figcaption></figure>",
     "sections": [
