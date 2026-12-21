@@ -119,7 +119,11 @@ export const PROJECTS: Project[] = [
     summary:
       "Mechanism with parts I made on CNC and manual lathes, a manual mill, a laser cutter, and an injection molder.",
     tags: ["Machining", "Fabrication", "SolidWorks"],
-    images: ["/images/swivel-arm.png"],
+    images: [
+      "/images/swivel-arm.png",
+      "/images/swivel-arm-trace-cad-card.jpg",
+      "/images/swivel-arm-sheet2-card.jpg",
+    ],
   },
   {
     slug: "temp-monitor",
