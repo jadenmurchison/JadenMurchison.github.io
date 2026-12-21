@@ -117,7 +117,7 @@ export const PROJECTS: Project[] = [
     skills: ["CAD and fabrication"],
     name: "Swivel Arm Toy",
     summary:
-      "Mechanism built from scratch on CNC and manual lathes, a manual mill, a laser cutter, and an injection molder.",
+      "Mechanism with parts I made on CNC and manual lathes, a manual mill, a laser cutter, and an injection molder.",
     tags: ["Machining", "Fabrication", "SolidWorks"],
     images: ["/images/swivel-arm.png"],
   },

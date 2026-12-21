@@ -230,7 +230,7 @@ more = f"""
       <div class="imgs one"><img class="fit" src="{IMG}swivel-arm.png"></div>
       <h3>Swivel Arm Toy</h3>
       <p class="ey">ME358 Manufacturing Processes · Fall 2026</p>
-      <p>A desktop mechanism with every part made from scratch: the brass knob on CNC and manual lathes, the channel block on a manual mill, the acrylic base and arm on a laser cutter, and the feet on an injection molder. Turning the knob drives two T-nuts through a plus-shaped channel, tracing an ellipse.</p>
+      <p>A desktop mechanism with five parts I fabricated: the brass knob on CNC and manual lathes, the channel block on a manual mill, the acrylic base and arm on a laser cutter, and the feet on an injection molder. Turning the knob drives two ready-made aluminum T-nuts through a plus-shaped channel, tracing an ellipse.</p>
       <p class="k"><b>6</b> fabrication processes</p>
       <a class="go" href="{SITE}/projects/swivel-arm/">jadenmurchison.github.io/projects/swivel-arm</a>
     </div>
