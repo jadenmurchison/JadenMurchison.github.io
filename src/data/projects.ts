@@ -36,7 +36,12 @@ export const PROJECTS: Project[] = [
     summary:
       "Kinetic sculpture where a steel ball draws itself through sand, pulled by a hidden two-link magnet arm. Patterns come from a Wi-Fi browser app, and an auto mode reacts to the sound in the room.",
     tags: ["ESP32-S3", "Steppers", "Wi-Fi GUI"],
-    images: ["/images/zen-garden.jpg"],
+    images: [
+      "/images/zen-garden.jpg",
+      "/images/zen-garden-render-card.jpg",
+      "/images/zen-garden-exploded-card.jpg",
+      "/images/zen-garden-app.jpg",
+    ],
     code: code("zen-garden"),
     links: [
       { label: "Wiring", href: "/projects/zen-garden-wiring.html" },
