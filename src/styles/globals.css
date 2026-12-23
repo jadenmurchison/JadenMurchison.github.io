@@ -95,6 +95,7 @@
     @apply mx-0 mb-0 mt-6;
   }
   .project-body .gallery > figure.fig,
+  .project-body .two > figure.fig,
   .project-body .two figure.fig:first-child {
     @apply mt-0;
   }
