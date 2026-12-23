@@ -112,7 +112,11 @@ export const PROJECTS: Project[] = [
     summary:
       "Autonomous desk-cleaning robot with ultrasonic edge detection, a touchless IR start, and a MOSFET-switched vacuum blower, built for $105 of a $200 budget.",
     tags: ["Arduino", "3D Printing", "Sensors"],
-    images: ["/images/deskinator.png", "/images/deskinator-vacuum-system.jpg"],
+    images: [
+      "/images/deskinator.png",
+      "/images/deskinator-vacuum-system.jpg",
+      "/images/deskinator-cad-top-card.jpg",
+    ],
     code: code("deskinator"),
     links: [{ label: "Wiring", href: "/projects/deskinator-wiring.html" }],
     featured: true,
