@@ -130,7 +130,7 @@ export const PROJECTS: Project[] = [
     skills: ["Embedded systems", "CAD and fabrication"],
     name: "Room Temperature Monitor",
     summary:
-      "Battery-powered Arduino monitor that shows the temperature on an LCD and sounds an alarm outside a set range, in a custom Onshape-designed enclosure.",
+      "Battery-powered Arduino monitor that shows the temperature on an LCD and sounds an alarm outside a set range, in an enclosure I measured and recreated in Onshape.",
     tags: ["Arduino", "Onshape"],
     images: [
       "/images/temp-monitor-outside.jpg",

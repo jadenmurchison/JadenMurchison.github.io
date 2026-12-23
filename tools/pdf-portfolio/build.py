@@ -222,7 +222,7 @@ more = f"""
       <div class="imgs"><img src="{IMG}temp-monitor-outside.jpg"><img class="fit" src="{LOC}wiring-temp-monitor.jpg"></div>
       <h3>Room Temperature Monitor</h3>
       <p class="ey">EK131 Introduction to Engineering · Spring 2025</p>
-      <p>Battery-powered handheld monitor: a TMP36 sensor read by an Arduino Uno, a 16×2 I2C LCD, and a buzzer and red LED alarm outside the set range. Soldered wiring with twist-nut caps, inside a custom Onshape enclosure, 3D printed in ABS.</p>
+      <p>Battery-powered handheld monitor: a TMP36 sensor read by an Arduino Uno, a 16×2 I2C LCD, and a buzzer and red LED alarm outside the set range. Soldered wiring with twist-nut caps, inside a provided ABS enclosure that I measured and recreated in Onshape, plus a 3D-printed battery holder I designed.</p>
       <p class="k"><b>80–90 °F</b> comfort range · <b>65 mA</b> total draw · <b>9 V</b> battery</p>
       <a class="go" href="{SITE}/projects/temp-monitor/">jadenmurchison.github.io/projects/temp-monitor</a>
     </div>
