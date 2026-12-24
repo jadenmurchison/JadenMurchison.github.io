@@ -130,6 +130,7 @@ export const PROJECTS: Project[] = [
     tags: ["Machining", "Fabrication", "SolidWorks"],
     images: [
       "/images/swivel-arm.png",
+      "/images/swivel-arm-parts-card.jpg",
       "/images/swivel-arm-trace-cad-card.jpg",
       "/images/swivel-arm-sheet2-card.jpg",
     ],
