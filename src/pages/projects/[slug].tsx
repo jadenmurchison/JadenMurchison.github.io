@@ -22,12 +22,16 @@ type ProjectPage = {
   sections: Section[];
 };
 
-const SECTION_ORDER = [
-  "Key results",
-  "Key numbers",
-  "My contribution",
-  "Parts I fabricated",
-  "Goal",
+// Every project page follows the same order: results, my role and the goal
+// first; the project-specific sections next; reflection, documents, code and
+// links last.
+const SECTION_HEAD = ["Key results", "My contribution", "Goal"];
+const SECTION_TAIL = [
+  "What I'd do differently",
+  "Documents",
+  "Simulator and documents",
+  "Code",
+  "Links",
 ];
 
 interface Props {
@@ -149,10 +153,11 @@ export const getStaticPaths: GetStaticPaths = async () => ({
 export const getStaticProps: GetStaticProps<Props> = async ({ params }) => {
   const slug = params?.slug as string;
   const raw = (pages as ProjectPage[]).find((p) => p.slug === slug)!;
-  // Outcome first: results and my role lead, then the goal, then the details.
   const rank = (title: string) => {
-    const i = SECTION_ORDER.indexOf(title);
-    return i === -1 ? SECTION_ORDER.length : i;
+    const h = SECTION_HEAD.indexOf(title);
+    if (h !== -1) return h;
+    const tl = SECTION_TAIL.indexOf(title);
+    return tl === -1 ? 50 : 100 + tl;
   };
   const page = {
     ...raw,

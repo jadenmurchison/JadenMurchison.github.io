@@ -10,7 +10,7 @@ export const EDUCATION: ExperienceShowcaseListItemProps[] = [
     date: "Expected May 2028",
     location: "Boston, MA",
     description:
-      "QuestBridge Finalist Scholar and HSF Scholar. Relevant coursework: Robotics, Fluid Mechanics, Thermodynamics, Mechanics of Materials, CAD, Materials Science, Manufacturing Processes, Electrical Circuits, and Probability & Statistics.",
+      "QuestBridge Finalist and HSF Scholar. Relevant coursework: Robotics, Fluid Mechanics, Thermodynamics, Mechanics of Materials, CAD, Materials Science, Manufacturing Processes, Electrical Circuits, and Probability & Statistics.",
   },
 ];
 
@@ -21,7 +21,7 @@ export const EXPERIENCE: ExperienceShowcaseListItemProps[] = [
     date: "Summers 2025 and 2026",
     location: "Queens, NY",
     description:
-      "Scheduled 140+ family update meetings and supported care planning for residents. Developed 400+ individualized care plans and conducted BIMS cognitive assessments to monitor resident well-being.",
+      "Kept care documentation accurate and on time at a long-term care center: created care plans for new admissions, updated and wrote 400+ individualized care plans, organized resident files, and routed documents between the social services department, other departments and floor nurses. Scheduled 140+ family care-plan meetings by contacting residents' emergency contacts, answered and redirected social services calls, and conducted BIMS cognitive assessments. Worked directly with residents, helping them with their concerns and connecting them to the right department, served as a staff witness for conversations between staff and residents, and on weekends supported the recreation department by transporting residents and assisting during activities.",
   },
 ];
 

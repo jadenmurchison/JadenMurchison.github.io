@@ -215,7 +215,7 @@ more = f"""
       <h3>Rocket Nozzle Test</h3>
       <p class="ey">BU Rocket Propulsion Group · Hybrid Introductory Project · Spring 2026</p>
       <p>Bell nozzle for a hybrid rocket engine, designed from first principles for 45,000 ft. Top: the live test fire. Bottom: the team CAD. I derived every nozzle parameter by hand and wrote the Arduino test-stand firmware: load cell, SD logging, solenoid and e-match. Taken through CoDR, PDR and CDR to a live test fire.</p>
-      <p class="k"><b>34.98 N</b> optimal thrust · <b>274.3 s</b> specific impulse · <b>6.52</b> area ratio</p>
+      <p class="k"><b>34.98 N</b> design thrust · <b>274.3 s</b> calculated specific impulse · <b>6.52</b> area ratio</p>
       <a class="go" href="{SITE}/projects/burpg-nozzle/">jadenmurchison.github.io/projects/burpg-nozzle</a>
     </div>
     <div class="col">

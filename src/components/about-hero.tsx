@@ -35,11 +35,23 @@ export default function AboutHero() {
           <FadeUp key="description-1" duration={0.6} delay={0.2}>
             <p className="mt-8 text-base font-medium text-zinc-900 dark:text-zinc-300 sm:text-lg md:text-lg">
               I&apos;m a mechanical engineering student at Boston University
-              with a concentration in robotics, and a QuestBridge and HSF
-              Scholar. I like projects that cross disciplines: designing the
+              with a concentration in robotics, a QuestBridge Finalist and an
+              HSF Scholar. I like projects that cross disciplines: designing the
               part in CAD, fabricating it, wiring the circuit, and writing the
               code that makes it move.
             </p>
+          </FadeUp>
+          <FadeUp key="looking-for" duration={0.6} delay={0.3}>
+            <div className="mt-8 rounded-lg border border-accent/30 bg-accent/5 p-5">
+              <p className="text-sm font-semibold uppercase tracking-wider text-accent">
+                What I&apos;m looking for
+              </p>
+              <p className="mt-2 text-base font-medium text-zinc-900 dark:text-zinc-300 sm:text-lg">
+                A summer 2027 mechanical engineering internship in robotics,
+                mechanical design, or materials and manufacturing: a role where
+                I can design, build and test real hardware.
+              </p>
+            </div>
           </FadeUp>
           <FadeUp key="description-2" duration={0.6} delay={0.4}>
             <p className="mt-8 text-base font-medium text-zinc-900 dark:text-zinc-300 sm:text-lg md:text-lg">

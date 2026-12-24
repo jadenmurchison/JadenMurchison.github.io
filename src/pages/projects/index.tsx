@@ -1,10 +1,13 @@
 import { useState } from "react";
 
+import Link from "next/link";
+
 import { AnimatePresence, motion } from "framer-motion";
 
 import ProjectCard from "@/components/projects/project-card";
 import Seo from "@/components/seo";
 import { PROJECTS, SKILL_FILTERS, type Skill } from "@/data/projects";
+import { REPORTS } from "@/data/reports";
 import { siteMetadata } from "@/data/siteMetaData.mjs";
 import { asset } from "@/utility/asset";
 
@@ -81,6 +84,64 @@ export default function Projects() {
               ))}
             </AnimatePresence>
           </motion.div>
+          <section className="mt-24" aria-labelledby="reports-heading">
+            <h2
+              id="reports-heading"
+              className="text-2xl font-semibold text-foreground md:text-3xl"
+            >
+              Reports and writing
+            </h2>
+            <p className="my-2 text-sm text-muted-foreground">
+              Lab reports in fluid mechanics, thermodynamics and materials
+              science, plus research writing. Each one has a short summary with
+              the key figure and result.
+            </p>
+            <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {REPORTS.map((r) => (
+                <Link
+                  key={r.id}
+                  href={`/reports/#${r.id}`}
+                  className="group flex h-full flex-col overflow-hidden rounded-lg border border-accent/20 bg-white shadow-sm transition-shadow hover:shadow-md dark:bg-zinc-900"
+                >
+                  <div className="flex h-36 items-center justify-center overflow-hidden border-b border-accent/10 bg-white">
+                    {r.thumb ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={asset(r.thumb)}
+                        alt=""
+                        loading="lazy"
+                        className="h-full w-full object-contain p-2"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full flex-col items-center justify-center bg-accent/5 px-4 text-center">
+                        <span className="text-2xl font-bold text-accent">
+                          {r.stats[0]?.value} → {r.stats[1]?.value}
+                        </span>
+                        <span className="mt-1 text-xs text-muted-foreground">
+                          predicted → measured
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                  <div className="flex flex-1 flex-col p-4">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                      {r.kind === "writing" ? "Writing" : "Lab report"} ·{" "}
+                      {r.course.split(" · ")[0]}
+                    </span>
+                    <span className="mt-1 text-base font-semibold text-accent">
+                      {r.title}
+                    </span>
+                    <span className="mt-2 flex-1 text-sm text-zinc-700 dark:text-zinc-300">
+                      {r.summary}
+                    </span>
+                    <span className="mt-3 text-sm font-semibold text-accent group-hover:underline">
+                      Read the summary →
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
           <div className="mx-auto mt-16 max-w-5xl text-center text-foreground md:mt-28">
             <span className="text-xl font-bold md:text-2xl">
               Want the full picture? My resume covers every project and

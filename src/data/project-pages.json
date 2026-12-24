@@ -3,7 +3,7 @@
     "slug": "zen-garden",
     "title": "Robotic Zen Garden",
     "eyebrow": "ME416 Introduction to Robotics · Team Zen Gardners · Fall 2026",
-    "intro": "A tabletop kinetic sculpture that draws patterns in sand with no visible moving parts. A steel ball rests on sand over a clear acrylic plate, and a magnet on a hidden two-link arm pulls it along, so the patterns appear to draw themselves.",
+    "intro": "A tabletop kinetic sculpture that draws patterns in sand with no visible moving parts. A steel ball rests on sand over a clear acrylic plate, and a magnet on a hidden two-link arm pulls it along, so the patterns appear to draw themselves. My role: I built the circuit, drew the wiring diagram, and laser cut the acrylic plate.",
     "tags": [
       "ESP32-S3",
       "Stepper control",
@@ -19,12 +19,12 @@
         "html": "<p>Build a fully enclosed, good-looking piece of kinetic art: all you see is sand, a steel ball, and light. The mechanism had to be hidden, quiet, and smooth enough that the ball glides rather than ticks, and it had to draw designs chosen wirelessly from a browser.</p>"
       },
       {
-        "title": "Key numbers",
+        "title": "Key results",
         "html": "<div class=\"stats\">\n<div class=\"stat\"><b>3,200</b><span>Microsteps per motor revolution (1/16 stepping)</span></div>\n<div class=\"stat\"><b>6 in</b><span>Max reach from two 3 in links</span></div>\n<div class=\"stat\"><b>12 in</b><span>Circular housing diameter</span></div>\n<div class=\"stat\"><b>8</b><span>Preset drawing patterns</span></div>\n</div>"
       },
       {
-        "title": "Testing videos",
-        "html": "<div class=\"two\" style=\"align-items:start;margin-top:16px\">\n<figure class=\"fig portrait\" style=\"margin-top:0\"><video controls=\"\" playsinline=\"\" preload=\"metadata\"><source src=\"/videos/zen-garden-full.mp4\" type=\"video/mp4\"/>Your browser does not support embedded video. <a href=\"/videos/zen-garden-full.mp4\">Download the video</a>.</video><figcaption>Testing and showcase of the full garden.</figcaption></figure>\n<div>\n<figure class=\"fig\" style=\"margin-top:0\"><video controls=\"\" playsinline=\"\" preload=\"metadata\"><source src=\"/videos/zen-garden-no-sand.mp4\" type=\"video/mp4\"/>Your browser does not support embedded video. <a href=\"/videos/zen-garden-no-sand.mp4\">Download the video</a>.</video><figcaption>Testing without the sand.</figcaption></figure>\n<figure class=\"fig\"><video controls=\"\" playsinline=\"\" preload=\"metadata\"><source src=\"/videos/zen-garden-no-housing.mp4\" type=\"video/mp4\"/>Your browser does not support embedded video. <a href=\"/videos/zen-garden-no-housing.mp4\">Download the video</a>.</video><figcaption>Testing without the housing walls, showing the motion of the arms.</figcaption></figure>\n</div>\n</div>"
+        "title": "Videos",
+        "html": "<div class=\"two\" style=\"align-items:start;margin-top:16px\">\n<figure class=\"fig portrait\" style=\"margin-top:0\"><video controls=\"\" playsinline=\"\" preload=\"metadata\"><source src=\"/videos/zen-garden-full.mp4\" type=\"video/mp4\"/>Your browser does not support embedded video. <a href=\"/videos/zen-garden-full.mp4\">Download the video</a>.</video><figcaption>Testing and showcase of the full garden.</figcaption></figure>\n<div>\n<figure class=\"fig\" style=\"margin-top:0\"><video controls=\"\" playsinline=\"\" preload=\"metadata\"><source src=\"/videos/zen-garden-no-sand.mp4\" type=\"video/mp4\"/>Your browser does not support embedded video. <a href=\"/videos/zen-garden-no-sand.mp4\">Download the video</a>.</video><figcaption>Testing without the sand.</figcaption></figure>\n<figure class=\"fig\"><video controls=\"\" playsinline=\"\" preload=\"metadata\"><source src=\"/videos/zen-garden-no-housing.mp4\" type=\"video/mp4\"/>Your browser does not support embedded video. <a href=\"/videos/zen-garden-no-housing.mp4\">Download the video</a>.</video><figcaption>Testing without the housing walls, showing the motion of the arms.</figcaption></figure>\n</div>\n</div>\n<h3>Housing assembly</h3>\n<p>A full walkthrough of the Config C two-stepper housing assembly, from the base seams through the mechanism, magnet stack, electronics, and shell. The steps match the assembly checklist below.</p>\n<video class=\"media\" controls=\"\" playsinline=\"\" preload=\"metadata\" style=\"aspect-ratio:16/9;background:#000\">\n<source src=\"/videos/03_Config_C_Two_Stepper.mp4\" type=\"video/mp4\"/>\n        Your browser does not support embedded video. <a href=\"/videos/03_Config_C_Two_Stepper.mp4\">Download the assembly video</a>.\n      </video>"
       },
       {
         "title": "How it works",
@@ -37,10 +37,6 @@
       {
         "title": "Control app (website GUI)",
         "html": "<p>The garden is run from a web app that works in any browser on a phone or laptop. It sends high-level commands to the ESP32 over Wi-Fi (an HTTP API) and never individual stepper pulses, so the ESP32 stays in charge of kinematics, motion planning, and step timing. The app has five tabs, and the demo mode lets anyone try it without a garden connected.</p>\n<figure class=\"fig\"><img alt=\"Home page of the zen garden control app, with a 3D model of the garden and a list of patterns\" loading=\"lazy\" src=\"/images/zen-garden-app.jpg\" width=\"1784\" height=\"950\"/><figcaption>Home page of the control app, built by my teammates.</figcaption></figure>\n<div class=\"two\">\n<div>\n<h3>1. Connect</h3>\n<p>Enter the ESP32's address (its IP or <code>zengarden.local</code>) and test the connection. Leaving it blank runs the app in demo mode. With auto-sync on, every change is sent to the garden as you make it.</p>\n</div>\n<div>\n<h3>2. Patterns</h3>\n<p>Eight starting designs, including spirograph, spiral, rings, star, and Lissajous. Clicking a card loads that pattern straight into the studio.</p>\n</div>\n<div>\n<h3>3. Studio</h3>\n<p>Sliders for speed, size, detail, and rotation, plus toggles to repeat the pattern and to smooth the sand afterward. A sand preview redraws as each setting changes. Send the result to the garden, and pause, smooth the sand, or send the arm home at any time.</p>\n</div>\n<div>\n<h3>4. Light</h3>\n<p>Choose solid, breathe, rainbow, or follow-ball lighting, pick one of eight color swatches, and set brightness with a slider. An optional mode makes the light react to the room's sound level. The preview follows the choice.</p>\n</div>\n<div>\n<h3>5. Garden</h3>\n<p>Shows where the real ball is on a 3D model of our assembly when \"Read live position\" is on. Drag to orbit the view and scroll to zoom.</p>\n</div>\n</div>\n<p><a class=\"btn\" href=\"https://saps4808.github.io/still-zen-garden-control\">Try the live control app demo</a></p>"
-      },
-      {
-        "title": "Housing assembly video",
-        "html": "<p>A full walkthrough of the Config C two-stepper housing assembly, from the base seams through the mechanism, magnet stack, electronics, and shell. The steps match the assembly checklist below.</p>\n<video class=\"media\" controls=\"\" playsinline=\"\" preload=\"metadata\" style=\"aspect-ratio:16/9;background:#000\">\n<source src=\"/videos/03_Config_C_Two_Stepper.mp4\" type=\"video/mp4\"/>\n        Your browser does not support embedded video. <a href=\"/videos/03_Config_C_Two_Stepper.mp4\">Download the assembly video</a>.\n      </video>"
       },
       {
         "title": "Documents",
@@ -101,7 +97,7 @@
       },
       {
         "title": "My contribution",
-        "html": "<ul>\n<li>Derived the inverse kinematics equations by hand to convert table XY coordinates into base, shoulder, and elbow joint angles, then implemented them in Python.</li>\n<li>Measured all physical offsets: stamp-to-holder AprilTag, shoulder pivot height, and arm-to-end-effector distance.</li>\n<li>Debugged and refined the Python arm control code, correcting the stored servo calibration offsets.</li>\n<li>Built and hand-soldered the servo protoboard: female header rows so the ESP32-S3 plugs in and out, and soldered servo headers so any servo can be unplugged and replaced without rebuilding the board.</li>\n<li>Wrote the ESP32-S3 servo control firmware using the LEDC hardware PWM peripheral.</li>\n<li>Conducted and filmed the final stamping tests.</li>\n</ul>"
+        "html": "<ul>\n<li><b>Split of work:</b> I did the inverse kinematics and the RASTICrane simulator; my lab partner did the homography and the stamp simulation.</li>\n<li>Derived the inverse kinematics equations by hand to convert table XY coordinates into base, shoulder, and elbow joint angles, then implemented them in Python.</li>\n<li>Measured all physical offsets: stamp-to-holder AprilTag, shoulder pivot height, and arm-to-end-effector distance.</li>\n<li>Debugged and refined the Python arm control code, correcting the stored servo calibration offsets.</li>\n<li>Built and hand-soldered the servo protoboard: female header rows so the ESP32-S3 plugs in and out, and soldered servo headers so any servo can be unplugged and replaced without rebuilding the board.</li>\n<li>Wrote the ESP32-S3 servo control firmware using the LEDC hardware PWM peripheral.</li>\n<li>Built the RASTICrane 3D simulator, which also works as a live control GUI for the real arm.</li>\n<li>Conducted and filmed the final stamping tests.</li>\n</ul>"
       },
       {
         "title": "Simulator and documents",
@@ -110,6 +106,10 @@
       {
         "title": "Code",
         "html": "<p><b>Servo driver firmware.</b> The ESP32-S3 firmware that drives the three servos with hardware PWM, with serial jog commands, travel limits, and slew-rate limiting.</p>\n<p><a class=\"btn\" href=\"https://github.com/jadenmurchison/JadenMurchison.github.io/tree/main/code/rasticrane\">View code on GitHub</a></p>"
+      },
+      {
+        "title": "What I'd do differently",
+        "html": "<ul><li><b>Press harder when stamping.</b> The stamps left only a faint print on the paper. I’d raise the arm’s torque and slow the move while the stamp presses into the ink and onto the paper, so each letter prints fully.</li><li><b>A better homography.</b> I’d take several photos of the setup at the start and average them, or capture images during the stamping run, to get a more accurate camera-to-table mapping.</li><li><b>Next step: measure the simulator against the real arm.</b> I plan to add the stamp holder to the simulator, drive the real arm to 10 positions from it, and report the percent error between where the simulator says the end effector is and where it really lands.</li></ul>"
       }
     ]
   },
@@ -154,6 +154,10 @@
       {
         "title": "Code",
         "html": "<p><b>Solver source code.</b> The MATLAB truss and beam analyzer: method of joints and direct stiffness solvers, buckling and combined-stress failure prediction, and the force, shear and moment, and deformed-shape plots. The README explains how to describe a structure and run it.</p>\n<p><a class=\"btn\" href=\"https://github.com/jadenmurchison/JadenMurchison.github.io/tree/main/code/truss-solver\">View code on GitHub</a></p>"
+      },
+      {
+        "title": "What I'd do differently",
+        "html": "<p><b>Use real supports.</b> For the load test we rested the truss across the edges of two tables with a gap between them. That isn’t the pin-and-roller setup the solver models: the truss bore on the table edges over a contact area, not just at its two end joints, which changes the support reactions and the member forces. I’d build proper supports, a pin at one end and a roller at the other, so the test matches the model’s boundary conditions.</p>"
       }
     ]
   },
@@ -161,7 +165,7 @@
     "slug": "burpg-nozzle",
     "title": "BURPG Horizontal Nozzle Test",
     "eyebrow": "BU Rocket Propulsion Group · Hybrid Introductory Project (HIP) · Spring 2026",
-    "intro": "A convergent-divergent nozzle for a hybrid rocket engine, designed from first principles for a 45,000 ft target altitude and tested on a horizontal stand with a load-cell data acquisition system.",
+    "intro": "A convergent-divergent nozzle for a hybrid rocket engine, designed from first principles for a 45,000 ft target altitude and test-fired on a horizontal stand.",
     "tags": [
       "Thermodynamics",
       "Fluid mechanics",
@@ -189,8 +193,8 @@
         "html": "<p>I derived every nozzle parameter by hand from the givens, using isentropic flow relations. These are my original worksheets.</p>\n<div class=\"gallery\">\n<figure class=\"fig\"><img alt=\"Hand calculation of exit velocity\" loading=\"lazy\" src=\"/images/burpg-calc-1.jpg\" width=\"885\" height=\"1145\"/><figcaption>Exit velocity from the isentropic expansion equation: 2,691 m/s at 45,000 ft and 1,936 m/s at sea level.</figcaption></figure>\n<figure class=\"fig\"><img alt=\"Hand calculation of critical pressure, specific impulse and thrust\" loading=\"lazy\" src=\"/images/burpg-calc-2.jpg\" width=\"885\" height=\"1145\"/><figcaption>Critical pressure ratio (0.578, so 46.28 psia at the throat), specific impulse (274.3 s), and thrust: 34.98 N at 45,000 ft and 11.77 N at sea level.</figcaption></figure>\n<figure class=\"fig\"><img alt=\"Hand calculation of area ratio, throat and exit areas\" loading=\"lazy\" src=\"/images/burpg-calc-3.jpg\" width=\"885\" height=\"1145\"/><figcaption>Area ratio (6.52), throat area from the choked mass flow equation, and the throat (7.2 mm) and exit (18.4 mm) diameters.</figcaption></figure>\n<figure class=\"fig\"><img alt=\"Hand calculation of nozzle length\" loading=\"lazy\" src=\"/images/burpg-calc-4.jpg\" width=\"885\" height=\"1145\"/><figcaption>Nozzle length: a 15° conical nozzle would be 20.9 mm long, and the bell is 80% of that, 16.8 mm.</figcaption></figure>\n</div>"
       },
       {
-        "title": "Key numbers",
-        "html": "<div class=\"stats\"><div class=\"stat\"><b>7.864 lbf</b><span>Optimal thrust</span></div><div class=\"stat\"><b>274.3 s</b><span>Specific impulse</span></div><div class=\"stat\"><b>80 psi</b><span>Chamber pressure</span></div><div class=\"stat\"><b>6.52</b><span>Area ratio</span></div></div>"
+        "title": "Key results",
+        "html": "<div class=\"stats\"><div class=\"stat\"><b>7.864 lbf</b><span>Design thrust (calculated)</span></div><div class=\"stat\"><b>274.3 s</b><span>Specific impulse (calculated)</span></div><div class=\"stat\"><b>80 psi</b><span>Chamber pressure</span></div><div class=\"stat\"><b>6.52</b><span>Area ratio</span></div></div>"
       },
       {
         "title": "Nozzle specifications",
@@ -202,11 +206,11 @@
       },
       {
         "title": "Test stand electronics",
-        "html": "<p>The test stand runs on an Arduino Nano. An HX711 amplifier reads the load cell, an SD card logs the thrust data, and two MOSFET switches fire the 12 V solenoid valve and the e-match. The schematic was drawn by my teammates; I wrote the firmware that runs on it (see Code below).</p>\n<figure class=\"fig\"><img alt=\"KiCad schematic of the test stand electronics\" loading=\"lazy\" src=\"/images/burpg-test-stand-schematic.jpg\" width=\"1600\" height=\"1069\"/><figcaption>Team KiCad schematic: load cell and HX711, SD card, e-match and solenoid drivers with flyback diode and pull-down resistors.</figcaption></figure>"
+        "html": "<p>The test stand was designed around an Arduino Nano. An HX711 amplifier reads the load cell, an SD card logs the thrust data, and two MOSFET switches fire the 12 V solenoid valve and the e-match. The schematic was drawn by my teammates; I wrote the firmware for it (see Code below). I updated the firmware after the CDR and senior members cleared it for the test, but the test circuit wasn’t finished in time, so the firmware never ran on test day and no thrust data was recorded.</p>\n<figure class=\"fig\"><img alt=\"KiCad schematic of the test stand electronics\" loading=\"lazy\" src=\"/images/burpg-test-stand-schematic.jpg\" width=\"1600\" height=\"1069\"/><figcaption>Team KiCad schematic: load cell and HX711, SD card, e-match and solenoid drivers with flyback diode and pull-down resistors.</figcaption></figure>"
       },
       {
         "title": "My contribution",
-        "html": "<ul><li>Calculated all nozzle parameters: thrust, specific impulse, mass flow rate, throat and exit area, and area ratio.</li><li>Wrote the full electronics code for the test stand: an Arduino Nano data acquisition system with a load cell and SD-card logging, validated by senior members before hardware integration.</li><li>Presented the design through the CoDR, PDR, and CDR reviews with my group.</li><li>Carried the design through to a successful test fire during live propulsion testing.</li></ul>"
+        "html": "<ul><li>Calculated all nozzle parameters: thrust, specific impulse, mass flow rate, throat and exit area, and area ratio.</li><li>Wrote the full electronics code for the test stand: an Arduino Nano data acquisition system with a load cell and SD-card logging. Senior members reviewed and cleared it for the test, but the test circuit wasn’t finished in time, so it never ran.</li><li>Presented the design through the CoDR, PDR, and CDR reviews with my group.</li><li>Carried the nozzle design through to a live test fire.</li></ul>"
       },
       {
         "title": "Documents",
@@ -215,6 +219,10 @@
       {
         "title": "Code",
         "html": "<p><b>Test stand firmware.</b> The Arduino code for the test stand, updated after CDR: debounced button start, timed solenoid valve and e-match sequence, and load cell logging to an SD card.</p>\n<p><a class=\"btn\" href=\"https://github.com/jadenmurchison/JadenMurchison.github.io/tree/main/code/burpg-nozzle\">View code on GitHub</a></p>"
+      },
+      {
+        "title": "What I'd do differently",
+        "html": "<ul><li><b>No thrust data.</b> Only the nozzle made it to test day. The test circuit wasn’t finished in time, so my data acquisition firmware never ran and we have no measured thrust to compare with the 7.864 lbf design value. Next time I’d push to have the test stand wired and bench-tested well before the test date, so the firmware is proven on real hardware rather than only reviewed.</li><li><b>Nozzle material.</b> Our nozzle was printed in a different material from the other groups’, and it partly melted during the fire, which you can see in the test video. I’d check the print material against the chamber temperature before printing, not after.</li></ul>"
       }
     ]
   },
@@ -297,8 +305,20 @@
     "hero": "<figure class=\"fig portrait\" style=\"margin-top:0\"><img alt=\"The assembled swivel arm toy\" height=\"775\" loading=\"lazy\" src=\"/images/swivel-arm.png\" width=\"538\"/><figcaption>The real assembly.</figcaption></figure>",
     "sections": [
       {
+        "title": "Key results",
+        "html": "<div class=\"stats\">\n<div class=\"stat\"><b>64.6 × 34.7</b><span>Semi-axes of the knob’s ellipse in the CAD motion study, mm</span></div>\n<div class=\"stat\"><b>&lt; 0.01 mm</b><span>Trace path vs. hole spacing on my arm drawing</span></div>\n<div class=\"stat\"><b>≈ 62 × 31.6</b><span>Same distances measured on the real toy, mm</span></div>\n<div class=\"stat\"><b>6</b><span>Fabrication processes</span></div>\n</div>\n<p>The traced ellipse matches the arm geometry exactly in CAD. On the real toy I measured from the center of the channel block to the edge of the knob’s screw hole, not center to center, since I couldn’t pinpoint either center by hand, so the real numbers run a few millimeters short of the CAD values.</p>"
+      },
+      {
+        "title": "My contribution",
+        "html": "<ul><li>Made every fabricated part myself on the CNC and manual lathes, the mill, the laser cutter, the injection molder and the drill press, with guidance from the lab and teaching assistants. The part dimensions were given to us.</li><li>Measured the finished parts and rebuilt the full assembly in SolidWorks, then ran a motion study and exported the knob’s trace path.</li><li>Made the assembly, exploded-view and part drawings, with the bill of materials.</li></ul>"
+      },
+      {
         "title": "Goal",
         "html": "<p>Fabricate each part to spec and assemble it, with ready-made T-nuts and screws, into a working mechanism where turning the brass knob drives the arm's T-nuts through a plus-shaped channel, tracing a horizontal ellipse.</p>"
+      },
+      {
+        "title": "Parts I fabricated",
+        "html": "<figure class=\"fig\" style=\"margin-top:0\"><img alt=\"The swivel arm toy taken apart, with each part labeled by its item number from the bill of materials\" loading=\"lazy\" src=\"/images/swivel-arm-parts.jpg\" width=\"2404\" height=\"1610\"/><figcaption>The toy taken apart. Item numbers match the bill of materials below.</figcaption></figure>\n<div class=\"two\">\n<div>\n<h3>Red acrylic base</h3>\n<p>Laser cut with my name engraved on the front, and 4 screw holes made on the drill press.</p>\n<h3>Clear acrylic arm</h3>\n<p>Laser cut and drilled to accept 2 counterbore screws that attach it to the T-nuts and 1 counterbore screw for the brass knob.</p>\n<h3>White acetal (Delrin) block</h3>\n<p>Made from white acetal (Delrin) copolymer, with the plus-shaped channel milled into the surface and screw holes drilled to mount it to the base.</p>\n</div>\n<div>\n<h3>Brass knob</h3>\n<p>Turned on a CNC lathe, then counterbored on a manual lathe so it can swivel while screwed to the arm.</p>\n<h3>Injection-molded feet</h3>\n<p>Two thermoplastic injection-molded feet lift the base off the surface.</p>\n</div>\n</div>\n<p><b>Ready-made parts:</b> the two aluminum T-nuts, which slide in the axes of the channel and carry the arm, and the screws that hold everything together. I didn’t make these, but they’re modeled and drawn with the rest of the assembly.</p>"
       },
       {
         "title": "How it works",
@@ -315,10 +335,6 @@
       {
         "title": "Drawings",
         "html": "<p>A full assembly drawing, an exploded view, and a drawing for every part, done to ASME Y14.5 with third-angle projection and dimensions in millimeters.</p>\n<figure class=\"fig\"><img alt=\"Full assembly drawing with left side, front and bottom views and the bill of materials\" loading=\"lazy\" src=\"/images/swivel-arm-sheet1.jpg\" width=\"1980\" height=\"1530\"/><figcaption>Full assembly drawing (sheet 1).</figcaption></figure>\n<div class=\"gallery\">\n<figure class=\"fig\"><img alt=\"Part drawing of the red acrylic base\" loading=\"lazy\" src=\"/images/swivel-arm-sheet3.jpg\" width=\"1980\" height=\"1530\"/><figcaption>Red acrylic base.</figcaption></figure>\n<figure class=\"fig\"><img alt=\"Part drawing of the white acetal channel block\" loading=\"lazy\" src=\"/images/swivel-arm-sheet4.jpg\" width=\"1980\" height=\"1530\"/><figcaption>White acetal (Delrin) channel block.</figcaption></figure>\n<figure class=\"fig\"><img alt=\"Part drawing of the clear acrylic arm\" loading=\"lazy\" src=\"/images/swivel-arm-sheet5.jpg\" width=\"1980\" height=\"1530\"/><figcaption>Clear acrylic arm.</figcaption></figure>\n<figure class=\"fig\"><img alt=\"Part drawing of the injection-molded foot\" loading=\"lazy\" src=\"/images/swivel-arm-sheet6.jpg\" width=\"1980\" height=\"1530\"/><figcaption>Injection-molded foot.</figcaption></figure>\n<figure class=\"fig\"><img alt=\"Part drawing of the aluminum T-nut\" loading=\"lazy\" src=\"/images/swivel-arm-sheet7.jpg\" width=\"1980\" height=\"1530\"/><figcaption>Aluminum T-nut (ready-made).</figcaption></figure>\n<figure class=\"fig\"><img alt=\"Part drawing of the brass knob\" loading=\"lazy\" src=\"/images/swivel-arm-sheet8.jpg\" width=\"1980\" height=\"1530\"/><figcaption>Brass knob.</figcaption></figure>\n</div>\n<p><a class=\"btn\" href=\"/docs/Swivel_Arm_Drawings.pdf\">Open the drawing set (PDF)</a></p>"
-      },
-      {
-        "title": "Parts I fabricated",
-        "html": "<figure class=\"fig\" style=\"margin-top:0\"><img alt=\"The swivel arm toy taken apart, with each part labeled by its item number from the bill of materials\" loading=\"lazy\" src=\"/images/swivel-arm-parts.jpg\" width=\"2404\" height=\"1610\"/><figcaption>The toy taken apart. Item numbers match the bill of materials below.</figcaption></figure>\n<div class=\"two\">\n<div>\n<h3>Red acrylic base</h3>\n<p>Laser cut with my name engraved on the front, and 4 screw holes made on the drill press.</p>\n<h3>Clear acrylic arm</h3>\n<p>Laser cut and drilled to accept 2 counterbore screws that attach it to the T-nuts and 1 counterbore screw for the brass knob.</p>\n<h3>White acetal (Delrin) block</h3>\n<p>Made from white acetal (Delrin) copolymer, with the plus-shaped channel milled into the surface and screw holes drilled to mount it to the base.</p>\n</div>\n<div>\n<h3>Brass knob</h3>\n<p>Turned on a CNC lathe, then counterbored on a manual lathe so it can swivel while screwed to the arm.</p>\n<h3>Injection-molded feet</h3>\n<p>Two thermoplastic injection-molded feet lift the base off the surface.</p>\n</div>\n</div>\n<p><b>Ready-made parts:</b> the two aluminum T-nuts, which slide in the axes of the channel and carry the arm, and the screws that hold everything together. I didn’t make these, but they’re modeled and drawn with the rest of the assembly.</p>"
       }
     ]
   },
@@ -342,7 +358,7 @@
         "html": "<p>Build a low-cost handheld version of a thermostat's core idea: sense temperature, display it, and warn the user when it falls below or rises above a chosen range. The project covered the full process from orthographic sketching and CAD to circuit design, soldering, and Arduino programming.</p>"
       },
       {
-        "title": "Key numbers",
+        "title": "Key results",
         "html": "<div class=\"stats\"><div class=\"stat\"><b>80-90 °F</b><span>Acceptable range; outside it the buzzer and red LED trigger</span></div><div class=\"stat\"><b>65 mA</b><span>Measured total current draw</span></div><div class=\"stat\"><b>9 V</b><span>Battery power, regulated to 5 V on the Arduino</span></div><div class=\"stat\"><b>22 AWG</b><span>Wire gauge for all connections</span></div></div>"
       },
       {
