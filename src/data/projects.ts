@@ -124,7 +124,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "swivel-arm",
     skills: ["CAD and fabrication"],
-    name: "Swivel Arm Toy",
+    name: "Trammel of Archimedes (Swivel Arm Toy)",
     summary:
       "Mechanism with parts I made on CNC and manual lathes, a manual mill, a laser cutter, and an injection molder.",
     tags: ["Machining", "Fabrication", "SolidWorks"],

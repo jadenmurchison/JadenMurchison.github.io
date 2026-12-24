@@ -135,7 +135,7 @@ cover = f"""
     <a href="#p4"><img src="{IMG}truss-physical.jpg"><i>Page 4</i><b>Truss Solver</b><span>MATLAB analysis checked by load test</span></a>
     <a href="#p5"><img src="{IMG}deskinator.png"><i>Page 5</i><b>The Deskinator</b><span>Autonomous desk-cleaning robot · Arduino</span></a>
   </div>
-  <p class="more-note">Page 6: Rocket nozzle test (BU Rocket Propulsion Group), Room Temperature Monitor, Swivel Arm Toy.</p>
+  <p class="more-note">Page 6: Rocket nozzle test (BU Rocket Propulsion Group), Room Temperature Monitor, Trammel of Archimedes (Swivel Arm Toy).</p>
   <footer><span>Jaden Murchison · Engineering Portfolio</span><a href="{SITE}/">jadenmurchison.github.io</a><span>1</span></footer>
 </section>"""
 
@@ -228,7 +228,7 @@ more = f"""
     </div>
     <div class="col">
       <div class="imgs one"><img class="fit" src="{IMG}swivel-arm.png"></div>
-      <h3>Swivel Arm Toy</h3>
+      <h3>Trammel of Archimedes (Swivel Arm Toy)</h3>
       <p class="ey">ME358 Manufacturing Processes · Fall 2026</p>
       <p>A desktop mechanism with five parts I fabricated: the brass knob on CNC and manual lathes, the channel block on a manual mill, the acrylic base and arm on a laser cutter, and the feet on an injection molder. Turning the knob drives two ready-made aluminum T-nuts through a plus-shaped channel, tracing an ellipse.</p>
       <p class="k"><b>6</b> fabrication processes</p>
