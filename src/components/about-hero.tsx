@@ -47,9 +47,11 @@ export default function AboutHero() {
                 What I&apos;m looking for
               </p>
               <p className="mt-2 text-base font-medium text-zinc-900 dark:text-zinc-300 sm:text-lg">
-                A summer 2027 mechanical engineering internship in robotics,
-                mechanical design, or materials and manufacturing: a role where
-                I can design, build and test real hardware.
+                A summer 2027 mechanical engineering internship in mechanical
+                and product design, manufacturing and process engineering,
+                building systems (HVAC and MEP), aerospace and defense, or
+                robotics and automation: a role where I can design, build and
+                test real hardware. Open to relocating anywhere in the U.S.
               </p>
             </div>
           </FadeUp>

@@ -133,7 +133,7 @@
       },
       {
         "title": "Key results",
-        "html": "<div class=\"stats\">\n<div class=\"stat\"><b>70.5 oz</b><span>Actual failure load</span></div>\n<div class=\"stat\"><b>80 oz</b><span>Predicted buckling load (±25 oz model uncertainty)</span></div>\n<div class=\"stat\"><b>0.34</b><span>Real load-to-cost ratio, oz/$ (predicted 0.384)</span></div>\n<div class=\"stat\"><b>$208.30</b><span>Hypothetical truss cost</span></div>\n</div>\n<p>The solver flagged members 11 and 13 as critical, and the real truss failed at member 13. The measured failure load fell within the model's uncertainty range.</p>"
+        "html": "<div class=\"stats\">\n<div class=\"stat\"><b>70.5 oz</b><span>Actual failure load</span></div>\n<div class=\"stat\"><b>80 oz</b><span>Predicted buckling load (±25 oz model uncertainty)</span></div>\n<div class=\"stat\"><b>0.34</b><span>Real load-to-cost ratio, oz/$ (predicted 0.384)</span></div>\n<div class=\"stat\"><b>$208.30</b><span>Hypothetical truss cost</span></div>\n</div>\n<p>The solver flagged members 11 and 13 as critical, and the real truss failed at member 13. The measured failure load fell within the model's uncertainty range. The graded testing sheet gave full marks for the predictions, pre-test checks and test results, since both the critical member and the failure load matched the prediction.</p>"
       },
       {
         "title": "Solver capabilities",

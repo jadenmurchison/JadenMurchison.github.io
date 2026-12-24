@@ -246,7 +246,7 @@ export const REPORTS: Report[] = [
     id: "diffraction",
     kind: "lab",
     title: "Laser Diffraction from a 2D Grating",
-    course: "Materials science lab",
+    course: "ME306 Materials Science · Spring 2026",
     team: "Two-person lab report",
     question:
       "Can visible-light diffraction from a grating stand in for X-ray diffraction to identify a lattice’s symmetry and spacing?",
