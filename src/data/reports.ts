@@ -291,7 +291,7 @@ export const REPORTS: Report[] = [
     id: "ecg-analysis",
     kind: "lab",
     title: "ECG Heart Rate Analysis in MATLAB",
-    course: "EK122 MATLAB for Engineers · Fall 2024",
+    course: "EK122 · Fall 2024",
     team: "Course project",
     question:
       "How do rest, exercise and box breathing change a person’s heart rate and its beat-to-beat variability, measured from a real three-lead ECG recording?",
