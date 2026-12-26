@@ -288,6 +288,59 @@ export const REPORTS: Report[] = [
     // pdf: "/docs/Diffraction_Measurement_Lab.pdf",
   },
   {
+    id: "ecg-analysis",
+    kind: "lab",
+    title: "ECG Heart Rate Analysis in MATLAB",
+    course: "EK121 · Fall 2024",
+    team: "Group course project",
+    question:
+      "How do rest, exercise and box breathing change a person’s heart rate and its beat-to-beat variability, measured from a real three-lead ECG recording?",
+    method:
+      "Wrote a MATLAB pipeline for three roughly five-minute ECG recordings sampled at 200 Hz. We plotted the raw signals and tuned findpeaks with a 0.4 mV threshold so it picked out only the R peaks (the default settings also caught the P and T waves). We then overlaid every heartbeat, aligned on its R peak, to show how regular each condition was, converted the R–R intervals into heart rate, and compared conditions with histograms, box charts and two-sample t-tests.",
+    result:
+      "Over the same two-minute window, heart rate averaged 75.3 ± 1.6 BPM at rest and 97.6 ± 2.4 BPM after exercise, with no overlap between the two distributions, and the t-test rejected the null hypothesis by a huge margin. Box breathing had a similar average to rest (72.8 BPM) but the widest spread, from 65 to 82 BPM: the beat-to-beat variability the experiment was designed to show. The beat overlays line up almost perfectly at the R wave in every condition, while the T wave and baseline blur more after exercise.",
+    stats: [
+      { value: "75.3 → 97.6", label: "Mean heart rate, rest → exercise (BPM)" },
+      { value: "65–82", label: "Heart rate range during box breathing (BPM)" },
+      { value: "200 Hz", label: "ECG sampling rate, three recordings" },
+    ],
+    figures: [
+      {
+        src: "/images/reports/ecg-overlay-rest.jpg",
+        alt: "Every resting heartbeat overlaid and aligned on its R peak, nearly identical traces",
+        caption: "Every resting heartbeat, aligned on the R peak.",
+        width: 924,
+        height: 730,
+      },
+      {
+        src: "/images/reports/ecg-overlay-exercise.jpg",
+        alt: "Every heartbeat after exercise overlaid and aligned on its R peak, with more spread at the T wave",
+        caption: "After exercise: the T wave and baseline spread out more.",
+        width: 924,
+        height: 730,
+      },
+      {
+        src: "/images/reports/ecg-overlay-box.jpg",
+        alt: "Every heartbeat during box breathing overlaid and aligned on its R peak",
+        caption: "During box breathing.",
+        width: 924,
+        height: 730,
+      },
+      {
+        src: "/images/reports/ecg-hr-histogram.jpg",
+        alt: "Histogram of heart rate at rest, centered near 75 BPM, and after exercise, centered near 97 BPM",
+        caption: "Heart rate distributions at rest and after exercise.",
+        width: 889,
+        height: 737,
+      },
+    ],
+    thumb: "/images/reports/ecg-overlay-rest.jpg",
+    summary:
+      "MATLAB signal-processing pipeline that finds every heartbeat in real ECG data and compares rest, exercise and box breathing.",
+    skills: ["MATLAB", "Signal processing", "Statistics"],
+    // pdf: "/docs/EK121_ECG_Analysis.pdf",
+  },
+  {
     id: "green-spaces",
     kind: "writing",
     title: "Green Spaces in Urban Sustainability at BU",
