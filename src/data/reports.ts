@@ -291,8 +291,8 @@ export const REPORTS: Report[] = [
     id: "ecg-analysis",
     kind: "lab",
     title: "ECG Heart Rate Analysis in MATLAB",
-    course: "EK121 · Fall 2024",
-    team: "Group course project",
+    course: "EK122 MATLAB for Engineers · Fall 2024",
+    team: "Course project",
     question:
       "How do rest, exercise and box breathing change a person’s heart rate and its beat-to-beat variability, measured from a real three-lead ECG recording?",
     method:
@@ -338,7 +338,7 @@ export const REPORTS: Report[] = [
     summary:
       "MATLAB signal-processing pipeline that finds every heartbeat in real ECG data and compares rest, exercise and box breathing.",
     skills: ["MATLAB", "Signal processing", "Statistics"],
-    // pdf: "/docs/EK121_ECG_Analysis.pdf",
+    // pdf: "/docs/EK122_ECG_Analysis.pdf",
   },
   {
     id: "green-spaces",
