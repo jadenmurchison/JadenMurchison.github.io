@@ -184,16 +184,20 @@ export const REPORTS: Report[] = [
     method:
       "Measured the faucet’s inner diameter with calipers, the 0.4275 m drop to a plate resting on a scale, and the mass flow rate by timing water into a bucket. Bernoulli gave the speed at the plate, and the momentum balance gave the predicted force, F = ṁV.",
     result:
-      "The model predicted 0.0521 N, but the scale read 0.0966 N, 46% higher. Because the reading was consistently high, we treated it as systematic error: water pooling on the plate adds its weight, splashing breaks the assumption that water leaves horizontally, and a short 10 s bucket collection underestimates the flow rate. We proposed a plate with drainage, longer collection times and repeated trials.",
+      "The model predicted 0.0521 N, but the scale read 0.0966 N, about 85% higher than predicted (put the other way, the prediction fell 46% short of the measurement). Because the reading was consistently high, we treated it as systematic error: water pooling on the plate adds its weight, splashing breaks the assumption that water leaves horizontally, and a short 10 s bucket collection underestimates the flow rate. We proposed a plate with drainage, longer collection times and repeated trials.",
     stats: [
       { value: "0.0521 N", label: "Predicted force" },
       { value: "0.0966 N", label: "Measured force" },
-      { value: "46%", label: "Difference, traced to systematic error" },
+      {
+        value: "85%",
+        label:
+          "Measured force above the prediction, traced to systematic error",
+      },
     ],
     figures: [],
     thumb: "",
     summary:
-      "Control-volume momentum plus Bernoulli against a scale reading, and what a consistent 46% gap says about the setup.",
+      "Control-volume momentum plus Bernoulli against a scale reading, and what a consistent 85% gap says about the setup.",
     skills: ["Fluid mechanics", "Control volumes", "Error analysis"],
     // pdf: "/docs/ME303_Force_of_a_Water_Jet.pdf",
   },

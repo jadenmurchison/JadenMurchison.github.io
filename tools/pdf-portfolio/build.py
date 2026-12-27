@@ -78,7 +78,7 @@ li::marker{{color:#cc0000}}
 .col .imgs.four{{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}}
 .col .nx{{margin-top:8px;font-size:8.2pt;line-height:1.38;background:#fdf2f2;border-left:3px solid #cc0000;padding:5px 8px;border-radius:0 6px 6px 0}}
 .col .nx b{{color:#cc0000}}
-.looking{{margin-top:14px;max-width:5.6in;font-size:9.5pt;line-height:1.45;background:#fdf2f2;border-left:3px solid #cc0000;padding:7px 10px;border-radius:0 6px 6px 0}}
+.looking{{margin-top:14px;max-width:7.6in;font-size:9.5pt;line-height:1.45;background:#fdf2f2;border-left:3px solid #cc0000;padding:7px 10px;border-radius:0 6px 6px 0}}
 .looking b{{color:#cc0000}}
 .rgrid{{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:.16in;height:6.35in}}
 .rcard{{border:1px solid #f3c4c4;border-radius:10px;padding:8px;display:flex;flex-direction:column;min-height:0;color:inherit}}
@@ -108,22 +108,22 @@ figcaption b{{color:#cc0000}}
 .L-desk figure:nth-child(2){{grid-column:2;grid-row:1/3}}
 .L-desk figure:nth-child(3){{grid-column:1;grid-row:2}}
 /* cover */
-.cover{{display:grid;grid-template-columns:1fr 3.1in;grid-template-rows:auto 1fr;gap:.3in .45in}}
+.cover{{display:grid;grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:.3in .45in}}
 .cover h1{{font-size:46pt;margin-top:.25in}}
 .cover .role{{font-size:15pt;font-weight:700;margin:10px 0 4px}}
 .cover .school{{font-size:11pt;color:#52525b;font-weight:600}}
-.cover .bio{{font-size:10.5pt;line-height:1.5;margin-top:16px;max-width:5.6in}}
+.cover .bio{{font-size:10.5pt;line-height:1.5;margin-top:16px;max-width:7.6in}}
 .contact{{margin-top:16px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:9.5pt}}
 .contact dt{{color:#71717a;font-weight:600}}
 .contact dd a{{font-weight:600}}
 .photo{{width:2.9in;height:2.9in;border-radius:50%;border:6px solid #cc0000;object-fit:cover;margin-top:.2in;justify-self:end}}
-.index{{grid-column:1/3;display:grid;grid-template-columns:repeat(4,1fr);gap:.16in;align-self:end}}
+.index{{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:.16in;align-self:end}}
 .index a{{color:inherit;display:block}}
 .index img{{width:100%;height:1.35in;object-fit:cover;border-radius:8px;border:1px solid #e4e4e7}}
 .index b{{display:block;font-size:10pt;margin-top:5px;color:#cc0000}}
 .index span{{font-size:8pt;color:#52525b;line-height:1.3;display:block}}
 .index i{{font-style:normal;font-size:8pt;color:#71717a;font-weight:600}}
-.more-note{{grid-column:1/3;font-size:8.5pt;color:#52525b;margin-top:-6px}}
+.more-note{{grid-column:1/-1;font-size:8.5pt;color:#52525b;margin-top:-6px}}
 /* more projects */
 .more h1{{font-size:24pt}}
 .more .lead{{font-size:10pt;color:#52525b;margin:4px 0 14px}}
@@ -163,7 +163,6 @@ cover = f"""
       <dt>GitHub</dt><dd><a href="https://github.com/jadenmurchison">github.com/jadenmurchison</a></dd>
     </dl>
   </div>
-  <img class="photo" src="{IMG}profile.jpg" alt="">
   <div class="index">
     <a href="#p2"><img src="{IMG}zen-garden.jpg"><i>Page 2</i><b>Robotic Zen Garden</b><span>Magnet arm that draws in sand · ESP32-S3, steppers</span></a>
     <a href="#p3"><img src="{IMG}rasticrane-setup.jpg"><i>Page 3</i><b>RASTICrane</b><span>Vision-guided stamping arm · IK, AprilTags</span></a>
@@ -294,7 +293,7 @@ R = [
  ("comsol-sphere","comsol-drag.jpg","ME303 Fluid Mechanics · Fall 2026","CFD of Flow Past a Sphere","COMSOL Navier–Stokes model checked against Stokes and potential-flow theory from Re = 0.001 to 1000.","<b>0.447</b> drag coefficient at Re = 1000, matching the experimental curve"),
  ("chiller","chiller-ts.jpg","ME304 Thermodynamics · Fall 2026","Commercial Chiller (HVAC) Analysis","Mapped a campus R-410A chiller to its cycle, chose the sensor set, and modeled heat-exchanger sizing.","<b>COP 4.37 → 5.46</b> when ΔT drops from 10 °F to 5 °F"),
  ("boiling","boiling-run1.jpg","ME304 Thermodynamics · Fall 2026","Properties of Water and the First Law","Energy balance on a boiling pot: latent heat, hot-plate power, and where the energy goes.","<b>20–40%</b> below the textbook latent heat, traced to heat losses"),
- ("water-jet",None,"ME303 Fluid Mechanics · Fall 2026","Force of a Falling Water Jet","Control-volume momentum plus Bernoulli against a scale reading.","<b>46%</b> higher than predicted, traced to systematic error"),
+ ("water-jet",None,"ME303 Fluid Mechanics · Fall 2026","Force of a Falling Water Jet","Control-volume momentum plus Bernoulli against a scale reading.","<b>85%</b> higher than predicted, traced to systematic error"),
  ("diffusion","diffusion-cuvettes.jpg","ME306 Materials Science · Spring 2026","Diffusion in Agar Gels","Image-based diffusion coefficients fit to Fick's second law in MATLAB, with Arrhenius plots.","<b>9.08 kJ/mol</b> activation energy, 0.50% gel (R² = 0.996)"),
  ("diffraction","diffraction-pattern.jpg","ME306 Materials Science · Spring 2026","Laser Diffraction from a 2D Grating","Used visible-light diffraction as a stand-in for X-ray diffraction.","<b>Square lattice</b> identified from three lasers at two angles"),
  ("ecg-analysis","ecg-overlay-rest.jpg","EK122 Programming for Engineers · Fall 2024","ECG Heart Rate Analysis in MATLAB","Signal-processing pipeline that finds every heartbeat in real ECG data.","<b>75.3 → 97.6 BPM</b> rest to exercise; box breathing 65–82 BPM"),
