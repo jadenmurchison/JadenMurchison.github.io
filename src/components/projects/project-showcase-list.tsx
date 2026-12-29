@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { useRef } from "react";
+
 import { motion } from "framer-motion";
 
 import { classNames } from "@/utility/classNames";
@@ -19,15 +21,22 @@ export type ProjectShowcaseListItem = {
 export interface ProjectShowcaseListProps {
   data: ProjectShowcaseListItem;
   activeProject: number;
-  toggleList: (index: number) => void; //eslint-disable-line no-unused-vars
+  toggleList: (index: number, center?: number) => void; //eslint-disable-line no-unused-vars
 }
 
 export default function ProjectShowcaseList(props: ProjectShowcaseListProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  // Report the top of this row so the preview image can line up with its title.
+  const activate = () => {
+    const el = ref.current;
+    props.toggleList(props.data.index, el ? el.offsetTop : undefined);
+  };
   return (
     <motion.div
+      ref={ref}
       className={classNames("group flex gap-4 ")}
-      onHoverStart={() => props.toggleList(props.data.index)}
-      onFocus={() => props.toggleList(props.data.index)}
+      onHoverStart={activate}
+      onFocus={activate}
     >
       <span
         className={classNames(

@@ -1,5 +1,5 @@
 import { asset } from "@/utility/asset";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -26,7 +26,18 @@ export default function ProjectShowcase(props: ProjectShowcaseProps) {
     return generateImageData(props.projects);
   }, [props.projects]);
 
-  const handleAnimate = (index: number) => {
+  // Top (px from the section container) of the hovered row, so the image sits beside its title.
+  const [imageTop, setImageTop] = useState<number | null>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+
+  // Start next to the first project.
+  useEffect(() => {
+    const first = listRef.current?.firstElementChild as HTMLElement | null;
+    if (first) setImageTop(first.offsetTop);
+  }, []);
+
+  const handleAnimate = (index: number, center?: number) => {
+    if (center !== undefined) setImageTop(center);
     if (index === currentImage) return;
     setCurrentImage(index);
   };
@@ -34,14 +45,20 @@ export default function ProjectShowcase(props: ProjectShowcaseProps) {
   return (
     <section className="overflow-hidden px-6 py-32 sm:px-14 md:px-20">
       <div className="relative mx-auto max-w-7xl">
-        <div className="relative right-0 top-0 hidden lg:block">
+        <motion.div
+          className="pointer-events-none absolute right-0 hidden w-full lg:block"
+          initial={false}
+          animate={{ top: imageTop ?? 0 }}
+          transition={{ type: "spring", stiffness: 120, damping: 20 }}
+          style={{ visibility: imageTop === null ? "hidden" : "visible" }}
+        >
           <AnimatePresence>
             <motion.div
               key={props.projects[currentImage].title}
               initial={{ x: "100%", opacity: 0 }}
               animate={{
                 x: "55%",
-                y: "50%",
+                y: 0,
                 opacity: 1,
                 transition: {
                   duration: 0.5,
@@ -75,11 +92,14 @@ export default function ProjectShowcase(props: ProjectShowcaseProps) {
               )}
             </motion.div>
           </AnimatePresence>
-        </div>
+        </motion.div>
         <h2 className="text-xl font-semibold text-accent sm:text-3xl">
           My projects
         </h2>
-        <div className="hidden flex-col gap-6 py-14 sm:gap-8 sm:py-20 md:gap-10 lg:flex">
+        <div
+          ref={listRef}
+          className="hidden flex-col gap-6 py-14 sm:gap-8 sm:py-20 md:gap-10 lg:flex"
+        >
           {props.projects.map((proj, index) => (
             <ProjectShowcaseList
               activeProject={currentImage}
