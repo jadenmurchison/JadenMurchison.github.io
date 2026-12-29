@@ -15,8 +15,8 @@ export default function Home() {
         path="/"
       />
       <LandingHero />
-      <SkillsShowcase skills={SKILLS_DATA} />
       <ProjectShowcase projects={PROJECT_SHOWCASE} />
+      <SkillsShowcase skills={SKILLS_DATA} />
     </>
   );
 }

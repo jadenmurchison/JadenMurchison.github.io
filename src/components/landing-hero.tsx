@@ -103,6 +103,14 @@ export default function LandingHero() {
                 </a>
               </div>
             </FadeUp>
+            <FadeUp key="looking-for" duration={0.6} delay={0.5}>
+              <p className="mt-8 max-w-3xl text-sm font-medium text-zinc-700 dark:text-zinc-300 sm:text-base">
+                <span className="font-semibold text-accent">Looking for:</span>{" "}
+                summer 2027 internships in mechanical and product design,
+                manufacturing, building systems (HVAC/MEP), aerospace and
+                robotics.
+              </p>
+            </FadeUp>
           </AnimatePresence>
         </div>
       </div>

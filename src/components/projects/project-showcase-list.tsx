@@ -9,6 +9,7 @@ export type ProjectShowcaseListItem = {
   title: string;
   href: string;
   tags: string[];
+  highlight?: { outcome: string; stat: string; role: string };
   image: {
     LIGHT: string;
     DARK?: string;
@@ -63,10 +64,29 @@ export default function ProjectShowcaseList(props: ProjectShowcaseListProps) {
             )}
           ></span>
         </Link>
-        <p className="max-w-xl text-base font-semibold text-muted-foreground sm:text-lg">
+        {props.data.highlight && <ShowcaseHighlight h={props.data.highlight} />}
+        <p className="max-w-xl text-sm font-semibold text-muted-foreground sm:text-base">
           {props.data.tags.map((tag) => `#${tag} `)}
         </p>
       </div>
     </motion.div>
+  );
+}
+
+export function ShowcaseHighlight({
+  h,
+}: {
+  h: { outcome: string; stat: string; role: string };
+}) {
+  return (
+    <div className="max-w-xl space-y-1 text-base sm:text-lg">
+      <p className="font-medium text-zinc-900 dark:text-zinc-200">
+        {h.outcome}
+      </p>
+      <p className="font-bold text-accent">{h.stat}</p>
+      <p className="text-sm font-medium text-zinc-700 dark:text-zinc-400 sm:text-base">
+        <span className="font-semibold">My role:</span> {h.role}
+      </p>
+    </div>
   );
 }

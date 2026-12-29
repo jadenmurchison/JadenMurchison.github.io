@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 
 import { ArrowTopRight } from "@/components/icons";
 import ProjectShowcaseList, {
+  ShowcaseHighlight,
   type ProjectShowcaseListItem,
 } from "@/components/projects/project-showcase-list";
 
@@ -93,7 +94,7 @@ export default function ProjectShowcase(props: ProjectShowcaseProps) {
             <Link
               key={proj.title}
               href={proj.href}
-              className="flex flex-col gap-1"
+              className="flex flex-col gap-2"
             >
               <div className="flex gap-2">
                 <span className="text-3xl font-semibold text-accent transition-colors duration-300 sm:text-4xl md:text-5xl lg:hidden">
@@ -106,7 +107,8 @@ export default function ProjectShowcase(props: ProjectShowcaseProps) {
                   {proj.title}
                 </span>
               </div>
-              <p className="flex max-w-xl flex-wrap gap-2 text-base font-semibold text-accent-foreground sm:text-lg">
+              {proj.highlight && <ShowcaseHighlight h={proj.highlight} />}
+              <p className="flex max-w-xl flex-wrap gap-2 text-sm font-semibold text-accent-foreground sm:text-base">
                 {proj.tags.map((tag, index) => (
                   <span key={index}>#{tag}</span>
                 ))}

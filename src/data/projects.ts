@@ -22,6 +22,8 @@ export type Project = {
   code?: string;
   links?: ProjectLink[];
   featured?: boolean;
+  // One-line highlight shown on the home page for featured projects.
+  highlight?: { outcome: string; stat: string; role: string };
   skills: Skill[];
 };
 
@@ -30,6 +32,12 @@ const code = (folder: string) => `${siteMetadata.codeBase}/${folder}`;
 export const PROJECTS: Project[] = [
   {
     slug: "zen-garden",
+    highlight: {
+      outcome:
+        "A hidden magnet arm under the sand draws patterns sent from a browser app.",
+      stat: "8 preset patterns · 3,200 microsteps per motor revolution",
+      role: "Built the full circuit and drew the wiring diagram",
+    },
     skills: ["Robotics", "Embedded systems", "CAD and fabrication"],
     short: "Zen Garden",
     name: "Robotic Zen Garden",
@@ -54,6 +62,12 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "rasticrane",
+    highlight: {
+      outcome:
+        "A vision-guided arm that picks, inks and stamps letters to spell a word.",
+      stat: "Letter miss distances of 2.85–4.48 mm",
+      role: "Inverse kinematics, the 3D simulator and the hand-soldered protoboard",
+    },
     skills: ["Robotics", "Embedded systems", "CAD and fabrication"],
     short: "RASTICrane",
     name: "RASTICrane + Stamp Machine",
@@ -74,6 +88,12 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "truss-solver",
+    highlight: {
+      outcome:
+        "The solver predicted failure at the member that actually broke.",
+      stat: "70.5 oz measured vs. 80 oz predicted (±25 oz)",
+      role: "Rewrote and extended the MATLAB solver; built and tested the truss",
+    },
     skills: ["Structural analysis", "CAD and fabrication"],
     short: "Truss Solver",
     name: "Truss Design & MATLAB Solver",
@@ -106,6 +126,11 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "deskinator",
+    highlight: {
+      outcome: "An autonomous robot that vacuums a desk in two minutes.",
+      stat: "7 of 10 full cleaning cycles · $105 of a $200 budget",
+      role: "The circuit, all the C++ code, the vacuum system and the drawings",
+    },
     skills: ["Robotics", "Embedded systems", "CAD and fabrication"],
     short: "Deskinator",
     name: "The Deskinator",
@@ -159,5 +184,6 @@ export const PROJECT_SHOWCASE: ProjectShowcaseListItem[] = PROJECTS.filter(
   title: p.short ?? p.name,
   href: `/projects/${p.slug}/`,
   tags: p.tags,
+  highlight: p.highlight,
   image: { LIGHT: p.images[0] },
 }));
