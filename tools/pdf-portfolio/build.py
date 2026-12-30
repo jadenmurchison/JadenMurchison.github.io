@@ -244,7 +244,8 @@ desk = project(5, "deskinator", "EK210 Engineering Design · Team of three · Sp
     + fig(IMG + "deskinator-assembly-drawing.jpg", "<b>My assembly drawing</b> with item balloons and bill of materials.", "fit"),
     "L-desk2",
     nexts=["<b>Drivetrain:</b> drive wheels at the back with one caster, a level chassis, balanced weight and a smaller housing.",
-           "<b>Sensing:</b> downward-facing IR sensors for edge detection, wheel encoders, and a printed IR sensor mount."])
+           "<b>Sensing:</b> downward-facing IR sensors for edge detection, wheel encoders, and a printed IR sensor mount.",
+           "<b>Wiring:</b> an L293D motor driver shield on the Uno to simplify power delivery and remove most breadboard wiring and loose connections."])
 
 tram = project(6, "swivel-arm", "ME358 Manufacturing Processes · Fall 2026",
     "Trammel of Archimedes (Swivel Arm Toy)", "Machined by hand, then rebuilt in CAD and checked with a motion study",
