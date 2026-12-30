@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deskinator v2: proposed wiring</title>
+<meta name="claude:search" content="A printed-style wiring sheet for a proposed second version of an autonomous desk-cleaning robot: Arduino Uno, TB6612FNG dual motor driver, two wheel encoders, an MPU-6050 gyro, two buck converters on a rechargeable 12 V Li-ion pack, two IR sensors and a MOSFET-switched blower. Pin-level schematic, colour legend, explanations, a tickable pin checklist, a wire list and pin constants. Like a bench reference for a student robotics project.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--ink:light-dark(#14161a,#eceff1);--mute:light-dark(#4a5560,#a7b0b8);--card:light-dark(#ffffff,#1f2428);--rule:light-dark(#b9c1c8,#2f363c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(4vw,16px);max-width:1320px;margin:0 auto}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.4vw,46px)}h2{font-size:24px;margin-bottom:14px}
+p{margin:0}.lede{color:var(--mute);max-width:68ch;margin-top:12px}
+pre,.scroll{overflow-x:auto}code{font:14px/1.5 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<header class="band" style="padding-bottom:18px">
+<p style="margin:0 0 10px"><a href="deskinator/" style="color:inherit">&larr; Back to The Deskinator</a> · <a href="deskinator-wiring.html" style="color:inherit">v1 wiring as built</a></p>
+<h1>Deskinator v2: proposed wiring</h1>
+<p class="lede">A planned second revision of the Deskinator circuit. It swaps the L298N for a TB6612FNG dual motor driver, adds wheel encoders and an MPU-6050 gyro for measured distance and turns, replaces the 9 V battery with one rechargeable 12 V Li-ion pack and two buck converters, and uses two IR sensors: one for the hand-wave start and one facing down for edge detection. Everything sits on a breadboard with short pre-cut wires instead of jumpers, for a cleaner build. The Uno is drawn with USB on the left: digital pins 13–2 along the top edge, power and analog pins along the bottom.</p>
+<p class="lede" style="margin-top:14px;padding:10px 14px;background:var(--card);border-left:4px solid #f08c00;border-radius:6px;color:var(--ink)"><b>Not yet built or tested.</b> This sheet is drawn from a pin plan. Part values are starting points to check against your own modules and datasheets.</p>
+</header>
+<style>.sheet{background:#fff;border-radius:10px;box-shadow:0 1px 0 var(--rule),0 10px 30px -18px #0006;padding:10px}.sheet svg{display:block;width:100%;height:auto;min-width:880px}.hint{font-size:13px;color:var(--mute);margin-top:8px}@media(min-width:920px){.hint{display:none}}</style>
+<section class="band" style="padding-top:0">
+<figure style="margin:0"><div class="scroll sheet">
+<svg viewBox="0 0 1400 1190" role="img" aria-label="Proposed Deskinator v2 wiring: a rechargeable 12 V Li-ion pack with a charge jack, fuse and switch feeds two buck converters (5 V logic, 6 V motors) and a MOSFET-switched blower. An Arduino Uno drives a TB6612FNG dual motor driver for two DC motors, reads two wheel encoders, an MPU-6050 gyro over I2C, a gesture IR sensor and a downward edge IR sensor, and drives a green LED and an active buzzer." xmlns="http://www.w3.org/2000/svg" font-family="Inter, Arial, sans-serif"><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="#d9dde2"/></pattern></defs><rect width="1400" height="1190" fill="#ffffff"/><rect width="1400" height="1190" fill="url(#grid)"/>
+<path d="M40 30 L1210 30" fill="none" stroke="#f08c00" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="600" y="22" font-size="11" fill="#f08c00" text-anchor="start" font-weight="600">5 V rail from Buck 1</text>
+<path d="M40 1040 L1380 1040" fill="none" stroke="#f08c00" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1000" y="1060" font-size="11" fill="#f08c00" text-anchor="start" font-weight="600">5 V rail from Buck 1</text>
+<path d="M40 30 L40 1040" fill="none" stroke="#f08c00" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M560 75 L600 75" fill="none" stroke="#f08c00" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M590 75 L590 30" fill="none" stroke="#f08c00" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="590" cy="30" r="4.2" fill="#f08c00"/>
+<circle cx="590" cy="75" r="4.2" fill="#f08c00"/>
+<path d="M180 290 L180 30" fill="none" stroke="#f08c00" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="180" cy="30" r="4.2" fill="#f08c00"/>
+<path d="M880 170 L880 190 L850 190 L850 30" fill="none" stroke="#f08c00" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="850" cy="30" r="4.2" fill="#f08c00"/>
+<path d="M1170 170 L1170 190 L1200 190 L1200 30" fill="none" stroke="#f08c00" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1200" cy="30" r="4.2" fill="#f08c00"/>
+<path d="M580 720 L580 1040" fill="none" stroke="#f08c00" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="580" cy="1040" r="4.2" fill="#f08c00"/>
+<path d="M620 950 L620 1040" fill="none" stroke="#f08c00" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="620" cy="1040" r="4.2" fill="#f08c00"/>
+<path d="M1060 950 L1060 1040" fill="none" stroke="#f08c00" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1060" cy="1040" r="4.2" fill="#f08c00"/>
+<path d="M1230 950 L1230 1040" fill="none" stroke="#f08c00" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1230" cy="1040" r="4.2" fill="#f08c00"/>
+<path d="M220 140 L240 140" fill="none" stroke="#d62828" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M290 140 L310 140" fill="none" stroke="#d62828" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M360 140 L380 140" fill="none" stroke="#d62828" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M380 80 L380 260 L70 260 L70 720 L360 720" fill="none" stroke="#d62828" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M380 80 L400 80" fill="none" stroke="#d62828" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="380" cy="140" r="4.2" fill="#d62828"/>
+<path d="M380 200 L400 200" fill="none" stroke="#d62828" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="380" cy="200" r="4.2" fill="#d62828"/>
+<text x="232" y="276" font-size="11" fill="#d62828" text-anchor="start" font-weight="600">+12 V trunk</text>
+<circle cx="110" cy="720" r="4.2" fill="#d62828"/>
+<circle cx="200" cy="720" r="4.2" fill="#d62828"/>
+<circle cx="330" cy="720" r="4.2" fill="#d62828"/>
+<path d="M145 90 L145 110" fill="none" stroke="#d62828" stroke-width="2.4" stroke-dasharray="6 5" stroke-linecap="round"/>
+<text x="152" y="104" font-size="9.5" fill="#495057" text-anchor="start" font-weight="400">charge via BMS</text>
+<path d="M560 195 L590 195 L590 275 L300 275 L300 290" fill="none" stroke="#868e96" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="470" y="290" font-size="11" fill="#495057" text-anchor="middle" font-weight="600">+6 V motor rail</text>
+<circle cx="330" cy="275" r="4.2" fill="#868e96"/>
+<path d="M330 275v9M321 284h18M321 290h18M330 290v9" stroke="#1b1b1b" stroke-width="2" fill="none"/>
+<text x="318" y="284" font-size="10" fill="#1b1b1b" text-anchor="middle" font-weight="700">+</text>
+<text x="344" y="292" font-size="10" fill="#495057" text-anchor="start" font-weight="400">C2 470 µF</text>
+<path d="M330 299 L330 305" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M321 305H339M324.5 310H335.5M328 315H332" stroke="#1b1b1b" stroke-width="2" fill="none"/>
+<path d="M400 115 L400 125" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M391 125H409M394.5 130H405.5M398 135H402" stroke="#1b1b1b" stroke-width="2" fill="none"/>
+<path d="M400 235 L400 245" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M391 245H409M394.5 250H405.5M398 255H402" stroke="#1b1b1b" stroke-width="2" fill="none"/>
+<path d="M560 115 L560 125" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M551 125H569M554.5 130H565.5M558 135H562" stroke="#1b1b1b" stroke-width="2" fill="none"/>
+<path d="M560 235 L560 245" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M551 245H569M554.5 250H565.5M558 255H562" stroke="#1b1b1b" stroke-width="2" fill="none"/>
+<path d="M220 200 L232 200" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M223 200H241M226.5 205H237.5M230 210H234" stroke="#1b1b1b" stroke-width="2" fill="none"/>
+<path d="M600 75v9M591 84h18M591 90h18M600 90v9" stroke="#1b1b1b" stroke-width="2" fill="none"/>
+<text x="588" y="84" font-size="10" fill="#1b1b1b" text-anchor="middle" font-weight="700">+</text>
+<text x="614" y="92" font-size="10" fill="#495057" text-anchor="start" font-weight="400">C1 470 µF</text>
+<path d="M600 99 L600 105" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M591 105H609M594.5 110H605.5M598 115H602" stroke="#1b1b1b" stroke-width="2" fill="none"/>
+<path d="M350 310 L960 310 L960 560" fill="none" stroke="#7048e8" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M350 337 L920 337 L920 560" fill="none" stroke="#7048e8" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M350 364 L880 364 L880 560" fill="none" stroke="#7048e8" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M350 391 L840 391 L840 560" fill="none" stroke="#7048e8" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M350 418 L760 418 L760 560" fill="none" stroke="#7048e8" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M350 445 L720 445 L720 560" fill="none" stroke="#1c7ed6" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M350 472 L680 472 L680 560" fill="none" stroke="#1c7ed6" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M150 500 L150 560" fill="none" stroke="#e03131" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M185 500 L185 560" fill="none" stroke="#212529" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M245 500 L245 560" fill="none" stroke="#e03131" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M280 500 L280 560" fill="none" stroke="#212529" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M325 500 L325 512" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M316 512H334M319.5 517H330.5M323 522H327" stroke="#1b1b1b" stroke-width="2" fill="none"/>
+<path d="M1000 170 L1000 560" fill="none" stroke="#0c8599" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1040 170 L1040 560" fill="none" stroke="#0c8599" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M940 170 L940 182" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M931 182H949M934.5 187H945.5M938 192H942" stroke="#1b1b1b" stroke-width="2" fill="none"/>
+<path d="M1110 170 L1110 182" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1101 182H1119M1104.5 187H1115.5M1108 192H1112" stroke="#1b1b1b" stroke-width="2" fill="none"/>
+<path d="M600 560 L600 528 L440 528 L440 902 L410 902" fill="none" stroke="#d6336c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="500" y="520" font-size="10" fill="#d6336c" text-anchor="middle" font-weight="600">pin 12 → gate</text>
+<path d="M520 560 L520 548" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M511 548H529M514.5 543H525.5M518 538H522" stroke="#1b1b1b" stroke-width="2" fill="none"/>
+<path d="M620 720 L620 734" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M611 734H629M614.5 739H625.5M618 744H622" stroke="#1b1b1b" stroke-width="2" fill="none"/>
+<path d="M820 720 L820 790 L690 790 L690 850" fill="none" stroke="#2b9348" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M860 720 L860 812 L760 812 L760 830" fill="none" stroke="#5c940d" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M900 720 L900 850" fill="none" stroke="#9c36b5" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M940 720 L940 780 L1100 780 L1100 850" fill="none" stroke="#2b9348" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M980 720 L980 765 L1260 765 L1260 850" fill="none" stroke="#d9a400" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1020 720 L1020 750 L1300 750 L1300 850" fill="none" stroke="#d9a400" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M110 720v9M101 729h18M101 735h18M110 735v9" stroke="#1b1b1b" stroke-width="2" fill="none"/>
+<text x="98" y="729" font-size="10" fill="#1b1b1b" text-anchor="middle" font-weight="700">+</text>
+<text x="0" y="737" font-size="10" fill="#495057" text-anchor="start" font-weight="400"></text>
+<path d="M110 744 L110 752" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M101 752H119M104.5 757H115.5M108 762H112" stroke="#1b1b1b" stroke-width="2" fill="none"/>
+<text x="80" y="780" font-size="10" fill="#495057" text-anchor="start" font-weight="400">C5 470 µF</text>
+<text x="80" y="793" font-size="10" fill="#495057" text-anchor="start" font-weight="400">25 V</text>
+<path d="M200 720 L200 750" fill="none" stroke="#d62828" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M330 720 L330 760" fill="none" stroke="#d62828" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M330 800 L330 850" fill="none" stroke="#1971c2" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="321" y="760" width="18" height="40" rx="2" fill="#2b2b2b"/><rect x="321" y="762" width="18" height="6" fill="#adb5bd"/>
+<text x="348" y="778" font-size="10" fill="#495057" text-anchor="start" font-weight="600">D1 1N4007</text>
+<text x="348" y="791" font-size="9.5" fill="#495057" text-anchor="start" font-weight="400">stripe to +12 V</text>
+<path d="M200 830 L200 850 L330 850" fill="none" stroke="#1971c2" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="265" cy="850" r="4.2" fill="#1971c2"/>
+<circle cx="330" cy="850" r="4.2" fill="#1971c2"/>
+<path d="M265 850 L265 870" fill="none" stroke="#1971c2" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="345" y="846" font-size="9.5" fill="#1971c2" text-anchor="start" font-weight="600">switched blower −</text>
+<path d="M265 935 L265 947" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M256 947H274M259.5 952H270.5M263 957H267" stroke="#1b1b1b" stroke-width="2" fill="none"/>
+<path d="M300 902 L310 902" fill="none" stroke="#d6336c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="310" y="896" width="40" height="12" rx="2" fill="#f3e6c8" stroke="#5a4a2a" stroke-width="1.2"/>
+<line x1="322.0" y1="896" x2="322.0" y2="908" stroke="#8a5a2a" stroke-width="2"/>
+<line x1="330.0" y1="896" x2="330.0" y2="908" stroke="#8a5a2a" stroke-width="2"/>
+<line x1="338.0" y1="896" x2="338.0" y2="908" stroke="#8a5a2a" stroke-width="2"/>
+<text x="330.0" y="889" font-size="11" fill="#1b1b1b" text-anchor="middle" font-weight="400">R1 1 kΩ</text>
+<path d="M350 902 L410 902" fill="none" stroke="#d6336c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="380" cy="902" r="4.2" fill="#d6336c"/>
+<path d="M380 902 L380 915" fill="none" stroke="#d6336c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="374" y="915" width="12" height="35" rx="2" fill="#f3e6c8" stroke="#5a4a2a" stroke-width="1.2"/>
+<line x1="374" y1="925.5" x2="386" y2="925.5" stroke="#8a5a2a" stroke-width="2"/>
+<line x1="374" y1="932.5" x2="386" y2="932.5" stroke="#8a5a2a" stroke-width="2"/>
+<line x1="374" y1="939.5" x2="386" y2="939.5" stroke="#8a5a2a" stroke-width="2"/>
+<text x="392" y="936.5" font-size="11" fill="#1b1b1b" text-anchor="start" font-weight="400">R2 10 kΩ</text>
+<path d="M380 950 L380 958" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M371 958H389M374.5 963H385.5M378 968H382" stroke="#1b1b1b" stroke-width="2" fill="none"/>
+<rect x="754" y="830" width="12" height="36" rx="2" fill="#f3e6c8" stroke="#5a4a2a" stroke-width="1.2"/>
+<line x1="754" y1="840.8" x2="766" y2="840.8" stroke="#8a5a2a" stroke-width="2"/>
+<line x1="754" y1="848.0" x2="766" y2="848.0" stroke="#8a5a2a" stroke-width="2"/>
+<line x1="754" y1="855.2" x2="766" y2="855.2" stroke="#8a5a2a" stroke-width="2"/>
+<text x="772" y="852.0" font-size="11" fill="#1b1b1b" text-anchor="start" font-weight="400">R3 220 Ω</text>
+<path d="M760 866 L760 880" fill="none" stroke="#5c940d" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M749 880 L771 880 L760 898 Z" fill="#69db7c" stroke="#2b8a3e" stroke-width="1.5"/><line x1="749" y1="899" x2="771" y2="899" stroke="#2b8a3e" stroke-width="2.4"/>
+<path d="M760 899 L760 911" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M751 911H769M754.5 916H765.5M758 921H762" stroke="#1b1b1b" stroke-width="2" fill="none"/>
+<text x="776" y="904" font-size="11" fill="#1b1b1b" text-anchor="start" font-weight="600">green LED</text>
+<path d="M940 850 L975 850 L975 860" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M966 860H984M969.5 865H980.5M973 870H977" stroke="#1b1b1b" stroke-width="2" fill="none"/>
+<path d="M670 950 L670 962" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M661 962H679M664.5 967H675.5M668 972H672" stroke="#1b1b1b" stroke-width="2" fill="none"/>
+<path d="M1120 950 L1120 962" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1111 962H1129M1114.5 967H1125.5M1118 972H1122" stroke="#1b1b1b" stroke-width="2" fill="none"/>
+<path d="M1290 950 L1290 962" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1281 962H1299M1284.5 967H1295.5M1288 972H1292" stroke="#1b1b1b" stroke-width="2" fill="none"/>
+<path d="M1350 950 L1350 962" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1341 962H1359M1344.5 967H1355.5M1348 972H1352" stroke="#1b1b1b" stroke-width="2" fill="none"/>
+<rect x="95" y="48" width="100" height="42" rx="6" fill="#343a40" stroke="#212529" stroke-width="1.5"/>
+<text x="145" y="66" font-size="11" fill="#fff" text-anchor="middle" font-weight="600">DC jack</text>
+<text x="145" y="81" font-size="9" fill="#ced4da" text-anchor="middle" font-weight="400">12.6 V charger</text>
+<rect x="70" y="110" width="150" height="120" rx="6" fill="#343a40" stroke="#212529" stroke-width="1.5"/>
+<rect x="70" y="110" width="40" height="120" rx="6" fill="#e8a33d"/>
+<text x="165" y="150" font-size="18" fill="#fff" text-anchor="middle" font-weight="700">12 V</text>
+<text x="165" y="170" font-size="11" fill="#dee2e6" text-anchor="middle" font-weight="400">Li-ion pack</text>
+<text x="165" y="186" font-size="10" fill="#dee2e6" text-anchor="middle" font-weight="400">3S, built-in BMS</text>
+<text x="165" y="202" font-size="10" fill="#dee2e6" text-anchor="middle" font-weight="400">rechargeable</text>
+<text x="212" y="135" font-size="13" fill="#ff8787" text-anchor="end" font-weight="700">+</text>
+<text x="212" y="205" font-size="15" fill="#fff" text-anchor="end" font-weight="700">−</text>
+<circle cx="220" cy="140" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<circle cx="220" cy="200" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<rect x="240" y="128" width="50" height="24" rx="4" fill="#fff" stroke="#343a40" stroke-width="1.5"/>
+<text x="265" y="144" font-size="10" fill="#1b1b1b" text-anchor="middle" font-weight="600">F1 5 A</text>
+<rect x="310" y="128" width="50" height="24" rx="4" fill="#fff" stroke="#343a40" stroke-width="1.5"/>
+<text x="335" y="144" font-size="10" fill="#1b1b1b" text-anchor="middle" font-weight="600">SW1</text>
+<text x="265" y="170" font-size="9.5" fill="#495057" text-anchor="middle" font-weight="400">fuse</text>
+<text x="335" y="170" font-size="9.5" fill="#495057" text-anchor="middle" font-weight="400">switch</text>
+<circle cx="240" cy="140" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<circle cx="290" cy="140" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<circle cx="310" cy="140" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<circle cx="360" cy="140" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<rect x="400" y="45" width="160" height="80" rx="6" fill="#1c4f9c" stroke="#0f2f63" stroke-width="1.5"/>
+<rect x="455" y="63" width="34" height="34" rx="3" fill="#212529"/><circle cx="525" cy="85" r="12" fill="#495057" stroke="#adb5bd"/>
+<text x="480" y="59" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">Buck 1, logic</text>
+<text x="472" y="111" font-size="9.5" fill="#dbe4ff" text-anchor="middle" font-weight="400">12 V → 5.0 V</text>
+<text x="472" y="122" font-size="8.5" fill="#bac8ff" text-anchor="middle" font-weight="400">1 A or more</text>
+<text x="410" y="83" font-size="8" fill="#fff" text-anchor="start" font-weight="400">IN+</text>
+<text x="410" y="113" font-size="8" fill="#fff" text-anchor="start" font-weight="400">IN−</text>
+<text x="550" y="78" font-size="8" fill="#fff" text-anchor="end" font-weight="400">OUT+</text>
+<text x="550" y="113" font-size="8" fill="#fff" text-anchor="end" font-weight="400">OUT−</text>
+<circle cx="400" cy="80" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<circle cx="400" cy="115" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<circle cx="560" cy="75" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<circle cx="560" cy="115" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<rect x="400" y="165" width="160" height="80" rx="6" fill="#1c4f9c" stroke="#0f2f63" stroke-width="1.5"/>
+<rect x="455" y="183" width="34" height="34" rx="3" fill="#212529"/><circle cx="525" cy="205" r="12" fill="#495057" stroke="#adb5bd"/>
+<text x="480" y="179" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="700">Buck 2, motors</text>
+<text x="472" y="231" font-size="9.5" fill="#dbe4ff" text-anchor="middle" font-weight="400">12 V → 6.0 V</text>
+<text x="472" y="242" font-size="8.5" fill="#bac8ff" text-anchor="middle" font-weight="400">3 A or more</text>
+<text x="410" y="203" font-size="8" fill="#fff" text-anchor="start" font-weight="400">IN+</text>
+<text x="410" y="233" font-size="8" fill="#fff" text-anchor="start" font-weight="400">IN−</text>
+<text x="550" y="198" font-size="8" fill="#fff" text-anchor="end" font-weight="400">OUT+</text>
+<text x="550" y="233" font-size="8" fill="#fff" text-anchor="end" font-weight="400">OUT−</text>
+<circle cx="400" cy="200" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<circle cx="400" cy="235" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<circle cx="560" cy="195" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<circle cx="560" cy="235" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<rect x="120" y="290" width="230" height="210" rx="6" fill="#6741d9" stroke="#3b1f8f" stroke-width="1.5"/>
+<rect x="170" y="330" width="70" height="70" rx="3" fill="#212529" stroke="#000" stroke-width="1.5"/>
+<text x="205" y="425" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">TB6612FNG</text>
+<text x="205" y="442" font-size="11" fill="#e5dbff" text-anchor="middle" font-weight="400">dual motor driver</text>
+<text x="205" y="458" font-size="9.5" fill="#d0bfff" text-anchor="middle" font-weight="400">STBY must be HIGH</text>
+<text x="205" y="365" font-size="9.5" fill="#adb5bd" text-anchor="middle" font-weight="400">chip</text>
+<text x="340" y="314" font-size="10" fill="#fff" text-anchor="end" font-weight="400">BIN2</text>
+<circle cx="350" cy="310" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="340" y="341" font-size="10" fill="#fff" text-anchor="end" font-weight="400">BIN1</text>
+<circle cx="350" cy="337" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="340" y="368" font-size="10" fill="#fff" text-anchor="end" font-weight="400">STBY</text>
+<circle cx="350" cy="364" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="340" y="395" font-size="10" fill="#fff" text-anchor="end" font-weight="400">AIN1</text>
+<circle cx="350" cy="391" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="340" y="422" font-size="10" fill="#fff" text-anchor="end" font-weight="400">AIN2</text>
+<circle cx="350" cy="418" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="340" y="449" font-size="10" fill="#fff" text-anchor="end" font-weight="400">PWMA</text>
+<circle cx="350" cy="445" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="340" y="476" font-size="10" fill="#fff" text-anchor="end" font-weight="400">PWMB</text>
+<circle cx="350" cy="472" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="180" y="308" font-size="9" fill="#fff" text-anchor="middle" font-weight="400">VCC</text>
+<circle cx="180" cy="290" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="300" y="308" font-size="9" fill="#fff" text-anchor="middle" font-weight="400">VM</text>
+<circle cx="300" cy="290" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="150" y="489" font-size="8.5" fill="#fff" text-anchor="middle" font-weight="400">AO1</text>
+<circle cx="150" cy="500" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="185" y="489" font-size="8.5" fill="#fff" text-anchor="middle" font-weight="400">AO2</text>
+<circle cx="185" cy="500" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="245" y="489" font-size="8.5" fill="#fff" text-anchor="middle" font-weight="400">BO1</text>
+<circle cx="245" cy="500" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="280" y="489" font-size="8.5" fill="#fff" text-anchor="middle" font-weight="400">BO2</text>
+<circle cx="280" cy="500" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="325" y="489" font-size="8.5" fill="#fff" text-anchor="middle" font-weight="400">GND</text>
+<circle cx="325" cy="500" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<rect x="115" y="560" width="95" height="95" rx="10" fill="#ced4da" stroke="#495057" stroke-width="1.5"/>
+<circle cx="162" cy="618" r="14" fill="#adb5bd" stroke="#495057"/><circle cx="162" cy="618" r="4" fill="#343a40"/>
+<text x="162" y="584" font-size="11" fill="#212529" text-anchor="middle" font-weight="600">motor A</text>
+<text x="162" y="646" font-size="9.5" fill="#495057" text-anchor="middle" font-weight="400">left wheel</text>
+<text x="162" y="672" font-size="8.5" fill="#495057" text-anchor="middle" font-weight="400">C3 0.1 µF across tabs</text>
+<circle cx="150" cy="560" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<circle cx="185" cy="560" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<rect x="225" y="560" width="95" height="95" rx="10" fill="#ced4da" stroke="#495057" stroke-width="1.5"/>
+<circle cx="272" cy="618" r="14" fill="#adb5bd" stroke="#495057"/><circle cx="272" cy="618" r="4" fill="#343a40"/>
+<text x="272" y="584" font-size="11" fill="#212529" text-anchor="middle" font-weight="600">motor B</text>
+<text x="272" y="646" font-size="9.5" fill="#495057" text-anchor="middle" font-weight="400">right wheel</text>
+<text x="272" y="672" font-size="8.5" fill="#495057" text-anchor="middle" font-weight="400">C4 0.1 µF across tabs</text>
+<circle cx="245" cy="560" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<circle cx="280" cy="560" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<rect x="480" y="560" width="600" height="160" rx="8" fill="#0f6e8c" stroke="#083d4f" stroke-width="1.5"/>
+<rect x="448" y="575" width="36" height="38" rx="3" fill="#adb5bd" stroke="#495057"/><rect x="448" y="625" width="34" height="80" rx="4" fill="#212529" stroke="#000"/>
+<text x="466" y="598" font-size="9" fill="#212529" text-anchor="middle" font-weight="600">USB</text>
+<text x="500" y="656" font-size="9.5" fill="#bfe3ee" text-anchor="start" font-weight="400">DC jack</text>
+<text x="780" y="632" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">Arduino Uno</text>
+<text x="780" y="652" font-size="11" fill="#bfe3ee" text-anchor="middle" font-weight="400">ATmega328P · ~ = PWM</text>
+<text x="780" y="670" font-size="9.5" fill="#bfe3ee" text-anchor="middle" font-weight="400">fed at the 5V pin · USB for programming only</text>
+<text x="1060" y="630" font-size="9.5" fill="#bfe3ee" text-anchor="end" font-weight="400">0, 1 = serial</text>
+<text x="1060" y="643" font-size="9.5" fill="#bfe3ee" text-anchor="end" font-weight="400">(left free)</text>
+<circle cx="520" cy="560" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="520" y="580" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">GND</text>
+<circle cx="560" cy="560" r="4.5" fill="#ced4da" stroke="#7a5c12" stroke-width="1"/>
+<text x="560" y="580" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">13</text>
+<circle cx="600" cy="560" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="600" y="580" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">12</text>
+<circle cx="640" cy="560" r="4.5" fill="#ced4da" stroke="#7a5c12" stroke-width="1"/>
+<text x="640" y="580" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">11</text>
+<circle cx="680" cy="560" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="680" y="580" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">~10</text>
+<circle cx="720" cy="560" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="720" y="580" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">~9</text>
+<circle cx="760" cy="560" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="760" y="580" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">8</text>
+<circle cx="840" cy="560" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="840" y="580" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">7</text>
+<circle cx="880" cy="560" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="880" y="580" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">~6</text>
+<circle cx="920" cy="560" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="920" y="580" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">~5</text>
+<circle cx="960" cy="560" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="960" y="580" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">4</text>
+<circle cx="1000" cy="560" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="1000" y="580" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">~3</text>
+<circle cx="1040" cy="560" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="1040" y="580" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">2</text>
+<circle cx="580" cy="720" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="580" y="707" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">5V</text>
+<circle cx="620" cy="720" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="620" y="707" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">GND</text>
+<circle cx="660" cy="720" r="4.5" fill="#ced4da" stroke="#7a5c12" stroke-width="1"/>
+<text x="660" y="707" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">VIN</text>
+<circle cx="820" cy="720" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="820" y="707" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">A0</text>
+<circle cx="860" cy="720" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="860" y="707" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">A1</text>
+<circle cx="900" cy="720" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="900" y="707" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">A2</text>
+<circle cx="940" cy="720" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="940" y="707" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">A3</text>
+<circle cx="980" cy="720" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="980" y="707" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">A4</text>
+<circle cx="1020" cy="720" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="1020" y="707" font-size="11" fill="#fff" text-anchor="middle" font-weight="400">A5</text>
+<rect x="860" y="60" width="155" height="110" rx="6" fill="#212529" stroke="#000" stroke-width="1.5"/>
+<circle cx="937" cy="100" r="22" fill="#495057" stroke="#868e96" stroke-width="2"/><circle cx="937" cy="100" r="6" fill="#ced4da"/>
+<rect x="950.0" y="98.0" width="4" height="4" fill="#212529"/>
+<rect x="945.6066017177982" y="108.60660171779821" width="4" height="4" fill="#212529"/>
+<rect x="935.0" y="113.0" width="4" height="4" fill="#212529"/>
+<rect x="924.3933982822018" y="108.60660171779821" width="4" height="4" fill="#212529"/>
+<rect x="920.0" y="98.0" width="4" height="4" fill="#212529"/>
+<rect x="924.3933982822018" y="87.39339828220179" width="4" height="4" fill="#212529"/>
+<rect x="935.0" y="83.0" width="4" height="4" fill="#212529"/>
+<rect x="945.6066017177982" y="87.39339828220179" width="4" height="4" fill="#212529"/>
+<text x="937" y="138" font-size="11" fill="#fff" text-anchor="middle" font-weight="600">Encoder L</text>
+<text x="937" y="151" font-size="9" fill="#adb5bd" text-anchor="middle" font-weight="400">on motor A</text>
+<text x="880" y="166" font-size="8" fill="#fff" text-anchor="middle" font-weight="400">VCC</text>
+<circle cx="880" cy="170" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="940" y="166" font-size="8" fill="#fff" text-anchor="middle" font-weight="400">GND</text>
+<circle cx="940" cy="170" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="1000" y="166" font-size="8" fill="#fff" text-anchor="middle" font-weight="400">OUT</text>
+<circle cx="1000" cy="170" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<rect x="1030" y="60" width="155" height="110" rx="6" fill="#212529" stroke="#000" stroke-width="1.5"/>
+<circle cx="1107" cy="100" r="22" fill="#495057" stroke="#868e96" stroke-width="2"/><circle cx="1107" cy="100" r="6" fill="#ced4da"/>
+<rect x="1120.0" y="98.0" width="4" height="4" fill="#212529"/>
+<rect x="1115.6066017177982" y="108.60660171779821" width="4" height="4" fill="#212529"/>
+<rect x="1105.0" y="113.0" width="4" height="4" fill="#212529"/>
+<rect x="1094.3933982822018" y="108.60660171779821" width="4" height="4" fill="#212529"/>
+<rect x="1090.0" y="98.0" width="4" height="4" fill="#212529"/>
+<rect x="1094.3933982822018" y="87.39339828220179" width="4" height="4" fill="#212529"/>
+<rect x="1105.0" y="83.0" width="4" height="4" fill="#212529"/>
+<rect x="1115.6066017177982" y="87.39339828220179" width="4" height="4" fill="#212529"/>
+<text x="1107" y="138" font-size="11" fill="#fff" text-anchor="middle" font-weight="600">Encoder R</text>
+<text x="1107" y="151" font-size="9" fill="#adb5bd" text-anchor="middle" font-weight="400">on motor B</text>
+<text x="1040" y="166" font-size="8" fill="#fff" text-anchor="middle" font-weight="400">OUT</text>
+<circle cx="1040" cy="170" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="1110" y="166" font-size="8" fill="#fff" text-anchor="middle" font-weight="400">GND</text>
+<circle cx="1110" cy="170" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="1170" y="166" font-size="8" fill="#fff" text-anchor="middle" font-weight="400">VCC</text>
+<circle cx="1170" cy="170" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<rect x="150" y="750" width="130" height="80" rx="6" fill="#2b2b2b" stroke="#000" stroke-width="1.5"/>
+<circle cx="240" cy="790" r="24" fill="#495057" stroke="#adb5bd"/><circle cx="240" cy="790" r="8" fill="#ced4da"/>
+<text x="162" y="786" font-size="12" fill="#fff" text-anchor="start" font-weight="600">Blower</text>
+<text x="162" y="802" font-size="10" fill="#ced4da" text-anchor="start" font-weight="400">12 V</text>
+<text x="193" y="764" font-size="11" fill="#ff8787" text-anchor="end" font-weight="700">+</text>
+<text x="193" y="826" font-size="12" fill="#fff" text-anchor="end" font-weight="700">−</text>
+<circle cx="200" cy="750" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<circle cx="200" cy="830" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<rect x="232" y="870" width="68" height="65" rx="4" fill="#212529" stroke="#000" stroke-width="1.5"/>
+<text x="266" y="898" font-size="8.5" fill="#fff" text-anchor="middle" font-weight="600">Q1 N-MOSFET</text>
+<text x="266" y="911" font-size="8" fill="#adb5bd" text-anchor="middle" font-weight="400">logic-level</text>
+<text x="266" y="923" font-size="8" fill="#adb5bd" text-anchor="middle" font-weight="400">STP40NF03L</text>
+<text x="256" y="866" font-size="9" fill="#495057" text-anchor="end" font-weight="600">D</text>
+<text x="256" y="950" font-size="9" fill="#495057" text-anchor="end" font-weight="600">S</text>
+<text x="306" y="894" font-size="9" fill="#495057" text-anchor="start" font-weight="600">G</text>
+<circle cx="265" cy="870" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<circle cx="265" cy="935" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<circle cx="300" cy="902" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="84" y="700" font-size="13" fill="#1b1b1b" text-anchor="start" font-weight="700">Blower stage</text>
+<rect x="600" y="850" width="110" height="100" rx="6" fill="#212529" stroke="#000" stroke-width="1.5"/>
+<circle cx="655" cy="884" r="14" fill="#495057" stroke="#868e96"/><circle cx="655" cy="884" r="6" fill="#7950f2" opacity=".7"/>
+<text x="655" y="914" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="600">IR gesture</text>
+<text x="655" y="927" font-size="8.5" fill="#adb5bd" text-anchor="middle" font-weight="400">top of housing</text>
+<circle cx="690" cy="850" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="690" y="866" font-size="8" fill="#fff" text-anchor="middle" font-weight="400">OUT</text>
+<text x="620" y="944" font-size="8" fill="#fff" text-anchor="middle" font-weight="400">VCC</text>
+<circle cx="620" cy="950" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="670" y="944" font-size="8" fill="#fff" text-anchor="middle" font-weight="400">GND</text>
+<circle cx="670" cy="950" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<circle cx="920" cy="895" r="32" fill="#212529"/><circle cx="920" cy="895" r="8" fill="#e9d8a6"/>
+<text x="920" y="945" font-size="10.5" fill="#1b1b1b" text-anchor="middle" font-weight="600">buzzer, active 5 V</text>
+<text x="902" y="874" font-size="11" fill="#fff" text-anchor="middle" font-weight="700">+</text>
+<text x="938" y="874" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">−</text>
+<circle cx="900" cy="850" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<circle cx="940" cy="850" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<rect x="1040" y="850" width="120" height="100" rx="6" fill="#212529" stroke="#000" stroke-width="1.5"/>
+<circle cx="1100" cy="884" r="14" fill="#495057" stroke="#868e96"/><circle cx="1100" cy="884" r="6" fill="#7950f2" opacity=".7"/>
+<text x="1100" y="914" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="600">IR edge</text>
+<text x="1100" y="927" font-size="8.5" fill="#adb5bd" text-anchor="middle" font-weight="400">faces down, front</text>
+<text x="1100" y="866" font-size="8" fill="#fff" text-anchor="middle" font-weight="400">OUT</text>
+<circle cx="1100" cy="850" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="1060" y="944" font-size="8" fill="#fff" text-anchor="middle" font-weight="400">VCC</text>
+<circle cx="1060" cy="950" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="1120" y="944" font-size="8" fill="#fff" text-anchor="middle" font-weight="400">GND</text>
+<circle cx="1120" cy="950" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<rect x="1200" y="850" width="180" height="100" rx="6" fill="#1c4f9c" stroke="#0f2f63" stroke-width="1.5"/>
+<rect x="1335" y="862" width="26" height="26" rx="2" fill="#212529" stroke="#000" stroke-width="1.5"/>
+<text x="1290" y="904" font-size="11" fill="#fff" text-anchor="middle" font-weight="700">MPU-6050 gyro</text>
+<text x="1290" y="918" font-size="8.5" fill="#dbe4ff" text-anchor="middle" font-weight="400">GY-521 · I2C 0x68</text>
+<text x="1260" y="866" font-size="8" fill="#fff" text-anchor="middle" font-weight="400">SDA</text>
+<circle cx="1260" cy="850" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="1300" y="866" font-size="8" fill="#fff" text-anchor="middle" font-weight="400">SCL</text>
+<circle cx="1300" cy="850" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="1230" y="944" font-size="8" fill="#fff" text-anchor="middle" font-weight="400">VCC</text>
+<circle cx="1230" cy="950" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="1290" y="944" font-size="8" fill="#fff" text-anchor="middle" font-weight="400">GND</text>
+<circle cx="1290" cy="950" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<text x="1350" y="944" font-size="8" fill="#fff" text-anchor="middle" font-weight="400">AD0</text>
+<circle cx="1350" cy="950" r="4.5" fill="#e0b84a" stroke="#7a5c12" stroke-width="1"/>
+<rect x="1060" y="1078" width="320" height="100" rx="2" fill="#fff" stroke="#343a40" stroke-width="1.5"/><line x1="1060" y1="1116" x2="1380" y2="1116" stroke="#343a40"/>
+<text x="1075" y="1104" font-size="15" fill="#1b1b1b" text-anchor="start" font-weight="700">Deskinator v2: proposed wiring</text>
+<text x="1075" y="1135" font-size="11" fill="#343a40" text-anchor="start" font-weight="400">Uno · TB6612FNG · encoders · MPU-6050 · 2 bucks</text>
+<text x="1075" y="1151" font-size="11" fill="#343a40" text-anchor="start" font-weight="400">Dot = joined. Crossing, no dot = not joined.</text>
+<text x="1075" y="1167" font-size="11" fill="#343a40" text-anchor="start" font-weight="400">Every ground symbol joins the star ground.</text>
+</svg></div><figcaption class="hint">Swipe sideways to see the whole sheet.</figcaption><p class="lede" style="font-size:13px;margin-top:8px">The TB6612FNG control pins are drawn in routing order. Real modules list them in a different order, so follow the printed labels.</p></figure>
+</section>
+<style>.legend{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px}.legend span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}.legend i{width:26px;height:4px;border-radius:2px;display:inline-block}</style>
+<section class="band" style="padding-top:0">
+<div class="legend" aria-label="Wire colour legend"><span><i style="background:#f08c00"></i>5 V (Buck 1)</span><span><i style="background:#1b1b1b;outline:1px solid var(--rule)"></i>Ground</span><span><i style="background:#d62828"></i>12 V trunk</span><span><i style="background:#868e96"></i>6 V motor rail (Buck 2)</span><span><i style="background:#1c7ed6"></i>PWMA / PWMB (speed)</span><span><i style="background:#7048e8"></i>AIN, BIN, STBY (direction, enable)</span><span><i style="background:#0c8599"></i>Encoder pulses</span><span><i style="background:#d9a400"></i>I2C (SDA, SCL)</span><span><i style="background:#2b9348"></i>IR signal</span><span><i style="background:#d6336c"></i>MOSFET gate</span><span><i style="background:#1971c2"></i>Blower −, switched</span><span><i style="background:#5c940d"></i>LED</span><span><i style="background:#9c36b5"></i>Buzzer</span><span><i style="background:#212529;outline:1px solid var(--rule)"></i>Motor black</span><span><i style="background:#e03131"></i>Motor red</span></div>
+</section>
+<style>.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px 28px}.why article{background:var(--card);border-radius:10px;padding:18px 20px}.why h3{font-size:18px;font-weight:600;margin:0 0 8px;display:flex;align-items:center;gap:10px}.why h3 i{width:12px;height:12px;border-radius:50%;flex:none}.why p{font-size:15.5px;margin:0 0 8px}.why p:last-child{margin:0}</style>
+<section class="band" style="padding-top:8px">
+<h2>How the circuit works, and why it's wired this way</h2>
+<div class="why">
+<article><h3><i style="background:#d62828"></i>One pack, two buck converters</h3><p>One 12 V Li-ion pack feeds everything. It passes through a 5 A fuse and switch SW1 onto a +12 V trunk. Buck 1 drops that to 5.0 V for the Uno&#x27;s 5V pin and every 5 V part; Buck 2 drops it to 6.0 V for the motors only, so drive speed stays steady as the pack sags and the blower starts. The blower runs straight from the trunk.</p><p>Size Buck 2 for 3 A or more, because small gear motors can draw well over an amp when a wheel stalls. Buck 1 needs about 1 A; the 5 V parts together should draw roughly 250 mA (an estimate, not a measurement). All grounds meet at one star point at the battery negative.</p></article>
+<article><h3><i style="background:#f08c00"></i>Charging</h3><p>The barrel jack connects to the pack&#x27;s BMS charge input (dashed line), so the BMS still controls cell voltage. Use a 12.6 V charger made for 3S Li-ion, switch SW1 off while charging, and stay nearby.</p><p>If a pack has no BMS, don&#x27;t wire a jack into it: charge it outside the robot with a proper balance charger.</p></article>
+<article><h3><i style="background:#7048e8"></i>TB6612FNG motor driver</h3><p>Seven Uno pins drive it: two PWM speed pins (D9 and D10, both on Timer1 so the motors share one PWM frequency), four direction pins, and STBY, which must be HIGH for the motors to move. VM takes the 6 V rail and VCC takes 5 V. Setting both inputs of a channel HIGH gives a short brake, which stops a wheel faster than reversing it.</p><p>Compared with the L298N it drops far less voltage and runs cooler. Direction pins avoid D13, because the bootloader blinks it at reset and could twitch a wheel.</p></article>
+<article><h3><i style="background:#0c8599"></i>Wheel encoders</h3><p>Single-channel slotted-disc encoders give one pulse train per wheel. Their outputs go to D3 and D2, the Uno&#x27;s only two external-interrupt pins. That counts distance and speed; direction comes from the last command sent.</p><p>Quadrature encoders with A and B channels would need one more pin each, and D11 and D13 are free for that.</p></article>
+<article><h3><i style="background:#d9a400"></i>MPU-6050 gyro</h3><p>I2C on the Uno is fixed to A4 (SDA) and A5 (SCL). The GY-521 breakout runs from 5 V with its own regulator and pull-ups, and AD0 to GND sets address 0x68.</p><p>Mounted flat near the middle of the chassis, it measures yaw: the code takes the gyro bias with the robot still for about a second at startup, then integrates yaw to turn exactly 90 degrees and hold a straight heading. That replaces the hand-tuned drift correction in v1.</p></article>
+<article><h3><i style="background:#2b9348"></i>Two IR sensors</h3><p>The gesture sensor keeps the v1 hand-wave start on A0. The edge sensor faces down at the front on A3 and replaces the ultrasonic sensors, which missed the edge in testing.</p><p>Reflective IR modules differ a lot in range (a TCRT5000 reaches about 1 cm, many obstacle modules several centimetres), so pick one that matches the mounting height and shade it from direct sunlight.</p></article>
+<article><h3><i style="background:#d6336c"></i>Blower stage and capacitors</h3><p>Q1, a logic-level N-channel MOSFET, switches the blower&#x27;s negative side. D12 drives the gate through R1, and R2 pulls the gate low so the blower stays off while the Uno resets. D1 sits across the blower, stripe toward +12 V, to absorb the spike at switch-off.</p><p>C1, C2 and C5 are polarised: long leg to the positive net, voltage rating at least double the rail. C3 and C4 are 0.1 µF ceramics across each motor&#x27;s terminals to cut brush noise.</p></article>
+<article><h3><i style="background:#adb5bd"></i>Breadboard and spare pins</h3><p>Everything except the motors and blower sits on one breadboard, wired with short pre-cut wires that lie flat instead of long jumpers, so the circuit is easier to check and less likely to shake loose.</p><p>D11 and D13 are free. D0 and D1 stay clear so USB uploads and the Serial Monitor keep working.</p></article>
+</div>
+</section>
+<style>
+.ck-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:0 0 14px}
+.ck-bar{flex:1 1 220px;height:10px;border-radius:99px;background:var(--rule);overflow:hidden}
+.ck-bar i{display:block;height:100%;width:0;background:#2f9e44;transition:width .2s}
+.ck-count{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.ck-reset{font:inherit;font-size:13px;min-height:44px;padding:6px 14px;border-radius:8px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.ck-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}
+.ck-card{background:var(--card);border-radius:10px;padding:14px 16px}
+.ck-card h3{margin:0 0 4px;font-size:15px;font-weight:600}
+.ck-card .sub{margin:0 0 8px;font-size:13px;color:var(--mute)}
+.ck-pin{font-size:12px;font-weight:700;color:var(--mute);margin:12px 0 2px}
+.ck-item{display:flex;align-items:center;gap:10px;padding:6px 4px;border-radius:6px;cursor:pointer;font-size:15px}
+.ck-item:hover{background:color-mix(in srgb,var(--rule) 35%,transparent)}
+.ck-item input{width:18px;height:18px;margin:0;accent-color:#2f9e44;flex:none}
+.ck-item .sw{width:12px;height:12px;border-radius:3px;flex:none}
+.ck-item .pn{font-weight:600;min-width:62px}
+.ck-item .nt{color:var(--mute);font-size:13px;margin-left:auto;text-align:right}
+.ck-item:has(input:checked) .dst,.ck-item:has(input:checked) .pn{text-decoration:line-through;color:var(--mute)}
+.ck-done{display:none;color:#2f9e44;font-weight:600;font-size:14px}
+</style>
+<section class="band" style="padding-top:8px">
+<h2>Arduino pin checklist</h2>
+<p class="lede" style="margin:-6px 0 16px">One box per wire that lands on an Uno pin. Check each one as you plug it in or verify it. Checks are saved in this browser only.</p>
+<div class="ck-head"><span class="ck-count" id="ckc">0 of 0 connected</span><div class="ck-bar" aria-hidden="true"><i id="ckb"></i></div><span class="ck-done" id="ckd">All Arduino connections checked</span><button class="ck-reset" id="ckr" type="button">Clear all</button></div>
+<div class="ck-grid" id="ckg"></div>
+</section>
+<style>table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden}th,td{text-align:left;padding:9px 14px;border-bottom:1px solid var(--rule);vertical-align:top}th{font-size:13px;font-weight:600;color:var(--mute)}tbody tr:last-child td{border-bottom:0}td.g{white-space:nowrap}.sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:0}.grp td{background:light-dark(#eef1f3,#252b30);font-weight:600;font-size:14px}</style>
+<section class="band" style="padding-top:8px">
+<h2>Wire list</h2>
+<p class="lede" style="margin:-6px 0 16px">Every connection in the build, grouped by part.</p>
+<table class="stack"><thead><tr><th>From</th><th>To</th><th>Signal</th><th>Note</th></tr></thead><tbody id="wl"></tbody></table>
+</section>
+<style>.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}.note{background:var(--card);border-radius:10px;padding:16px 18px;border-top:3px solid var(--c,var(--rule))}.note h3{margin:0 0 6px;font-size:16px;font-weight:600}.note p{color:var(--mute);font-size:15px}</style>
+<section class="band" style="padding-top:8px">
+<h2>Before you power it up</h2>
+<div class="notes" id="notes"></div>
+</section>
+<section class="band" style="padding-top:8px">
+<h2>Pin constants for your code</h2>
+<div style="position:relative"><button id="cp" style="position:absolute;right:10px;top:10px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--rule);background:var(--card);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer">Copy</button>
+<pre id="code" style="background:var(--card);border-radius:10px;padding:18px 20px;margin:0"><code>// Deskinator v2: Arduino Uno pin map (proposed)
+#define PIN_ENC_R      2   // right wheel encoder OUT (interrupt 0)
+#define PIN_ENC_L      3   // left wheel encoder OUT (interrupt 1)
+#define PIN_BIN2       4   // TB6612 BIN2
+#define PIN_BIN1       5   // TB6612 BIN1
+#define PIN_STBY       6   // TB6612 STBY, HIGH = enabled
+#define PIN_AIN1       7   // TB6612 AIN1
+#define PIN_AIN2       8   // TB6612 AIN2
+#define PIN_PWMA       9   // left motor speed (PWM, Timer1)
+#define PIN_PWMB      10   // right motor speed (PWM, Timer1)
+#define PIN_BLOWER    12   // MOSFET gate through 1 k
+#define PIN_IR_START  A0   // IR gesture sensor
+#define PIN_LED       A1   // green LED through 220 ohm
+#define PIN_BUZZER    A2   // active buzzer
+#define PIN_IR_EDGE   A3   // IR edge sensor, faces the desk
+// A4 = SDA, A5 = SCL: MPU-6050 on the Wire library, fixed pins.
+// Free: 11, 13. Keep 0 and 1 clear for serial.
+#define RUN_MS 120000UL    // 2-minute cleaning cycle</code></pre></div>
+</section>
+<footer class="band" style="padding-top:0;font-size:13px;color:var(--mute)">Deskinator v2 · proposed revision of the EK210 Deskinator circuit · Jaden Murchison · drawn from a pin plan, not yet built or tested.</footer>
+<script>{
+const C={v12:'#d62828',gnd:'#1b1b1b',v5:'#f08c00',v6:'#868e96',pwm:'#1c7ed6',dir:'#7048e8',enc:'#0c8599',i2c:'#d9a400',ir:'#2b9348',gate:'#d6336c',blu:'#1971c2',led:'#5c940d',buz:'#9c36b5',mbk:'#212529',mrd:'#e03131',none:'#adb5bd'};
+const names={v12:'12 V',gnd:'Ground',v5:'5 V',v6:'6 V',pwm:'PWM speed',dir:'Direction',enc:'Encoder',i2c:'I2C',ir:'IR signal',gate:'Gate drive',blu:'Switched −',led:'LED',buz:'Buzzer',mbk:'Motor',mrd:'Motor',none:'—'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const edges=[
+ ['Top edge','Digital pins 13–2 and GND',[
+  ['GND','gnd',[['Star ground','Common ground']]],
+  ['Pin 12','gate',[['R1 1 kΩ → Q1 gate','Blower on/off']]],
+  ['Pin 10','pwm',[['TB6612 PWMB','Right motor speed']]],
+  ['Pin 9','pwm',[['TB6612 PWMA','Left motor speed']]],
+  ['Pin 8','dir',[['TB6612 AIN2','Left motor direction']]],
+  ['Pin 7','dir',[['TB6612 AIN1','Left motor direction']]],
+  ['Pin 6','dir',[['TB6612 STBY','HIGH enables the driver']]],
+  ['Pin 5','dir',[['TB6612 BIN1','Right motor direction']]],
+  ['Pin 4','dir',[['TB6612 BIN2','Right motor direction']]],
+  ['Pin 3','enc',[['Encoder L OUT','Interrupt 1']]],
+  ['Pin 2','enc',[['Encoder R OUT','Interrupt 0']]],
+  ['Spare','none',[['13, 11, 0, 1 left empty','Nothing connected']]]
+ ]],
+ ['Bottom edge','Power and analog pins',[
+  ['5V','v5',[['5 V rail from Buck 1','No USB while live']]],
+  ['GND','gnd',[['Star ground','Common ground']]],
+  ['A0','ir',[['IR gesture OUT','Hand-wave start']]],
+  ['A1','led',[['R3 220 Ω → green LED','Done light']]],
+  ['A2','buz',[['Buzzer +','Active buzzer']]],
+  ['A3','ir',[['IR edge OUT','Faces the desk']]],
+  ['A4','i2c',[['MPU-6050 SDA','Fixed I2C pin']]],
+  ['A5','i2c',[['MPU-6050 SCL','Fixed I2C pin']]],
+  ['Spare','none',[['VIN and the DC jack unused','Uno fed at 5V']]]
+ ]]
+];
+const KEY='deskinator-v2-pin-checklist';
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+let html='',n=0;
+for(const [title,sub,pins] of edges){
+ html+=`<div class="ck-card"><h3>${esc(title)}</h3><p class="sub">${esc(sub)}</p>`;
+ for(const [pin,col,items] of pins){
+  if(items.length>1) html+=`<div class="ck-pin">${esc(pin)} · ${items.length} wires</div>`;
+  for(const [dst,note] of items){
+   const id=pin+'>'+dst;n++;
+   html+=`<label class="ck-item"><input type="checkbox" data-id="${esc(id)}"${saved[id]?' checked':''}><span class="sw" style="background:${C[col]}"></span><span class="pn">${esc(pin)}</span><span class="dst">→ ${esc(dst)}</span><span class="nt">${esc(note)}</span></label>`;
+  }
+ }
+ html+='</div>';
+}
+const g=document.getElementById('ckg');g.innerHTML=html;
+const boxes=[...g.querySelectorAll('input')];
+function upd(){const d=boxes.filter(b=>b.checked).length;document.getElementById('ckc').textContent=`${d} of ${n} connected`;document.getElementById('ckb').style.width=(100*d/n)+'%';document.getElementById('ckd').style.display=d===n?'inline':'none'}
+function save(){const o={};boxes.forEach(b=>{if(b.checked)o[b.dataset.id]=1});try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+g.addEventListener('change',()=>{save();upd()});
+document.getElementById('ckr').addEventListener('click',()=>{boxes.forEach(b=>b.checked=false);save();upd()});
+upd();
+const rows=[
+['Power chain'],
+['DC jack','Pack BMS charge input','v12','12.6 V charger in. Never across the discharge output.'],
+['12 V pack +','F1 5 A fuse','v12','Fuse as close to the pack as possible'],
+['F1','SW1','v12','Rate the switch for 5 A or more'],
+['SW1','+12 V trunk','v12','Feeds Buck 1, Buck 2 and the blower'],
+['12 V pack −','Star ground','gnd','Every ground returns here'],
+['Buck converters'],
+['+12 V trunk / GND','Buck 1 IN+ / IN−','v12',''],
+['Buck 1 OUT+','5 V rail, Uno 5V pin','v5','Set to 5.0 V with a multimeter first'],
+['C1 470 µF','5 V rail to GND','v5','Long leg to +5 V'],
+['+12 V trunk / GND','Buck 2 IN+ / IN−','v12',''],
+['Buck 2 OUT+','TB6612 VM','v6','Set to 6.0 V; module rated 3 A or more'],
+['C2 470 µF','VM to GND, at the driver','v6',''],
+['TB6612FNG motor driver'],
+['VCC / GND','5 V rail / ground','v5','Logic supply'],
+['PWMA / PWMB','Pins 9 / 10','pwm','Speed, both on Timer1'],
+['AIN1 / AIN2','Pins 7 / 8','dir','Left motor direction'],
+['BIN1 / BIN2','Pins 5 / 4','dir','Right motor direction'],
+['STBY','Pin 6','dir','Set HIGH in setup()'],
+['AO1 / AO2','Motor A red / black','mrd','Swap the pair if the wheel turns backward'],
+['BO1 / BO2','Motor B red / black','mrd',''],
+['C3, C4 0.1 µF','Across each motor’s terminals','mbk','Ceramic, soldered on the tabs'],
+['Encoders and gyro'],
+['Encoder L / R OUT','Pins 3 / 2','enc','External interrupts'],
+['Encoder VCC / GND','5 V rail / ground','v5',''],
+['MPU-6050 SDA / SCL','A4 / A5','i2c','Fixed I2C pins'],
+['MPU-6050 VCC / GND / AD0','5 V rail / ground / ground','v5','AD0 low gives address 0x68'],
+['Sensors and feedback'],
+['IR gesture OUT','A0','ir','Same threshold logic as v1'],
+['IR edge OUT','A3','ir','Faces down at the front'],
+['IR sensors VCC / GND','5 V rail / ground','v5',''],
+['A1','R3 220 Ω → green LED anode','led','Cathode to ground'],
+['A2','Buzzer +','buz','− to ground'],
+['Blower switch'],
+['+12 V trunk','Blower +, D1 stripe','v12',''],
+['Blower −','Q1 drain, D1 anode','blu','Switched low side'],
+['Q1 source','Ground','gnd','Check the pin order in the datasheet'],
+['Pin 12','R1 1 kΩ → Q1 gate','gate',''],
+['Q1 gate','R2 10 kΩ → ground','gate','Keeps the blower off at reset'],
+['C5 470 µF, 25 V','+12 V to ground, at the blower','v12','Absorbs start-up surges']
+];
+document.getElementById('wl').innerHTML=rows.map(r=>r.length===1?`<tr class="grp"><td colspan="4">${esc(r[0])}</td></tr>`:`<tr><td class="g">${esc(r[0])}</td><td>${esc(r[1])}</td><td class="g"><span class="sw" style="background:${C[r[2]]}"></span>${esc(names[r[2]])}</td><td>${esc(r[3])}</td></tr>`).join('');
+const notes=[
+['#f08c00','Set the bucks first','Set Buck 1 to 5.0 V and Buck 2 to 6.0 V with a multimeter before connecting anything else. Without a meter, buy fixed-output modules.'],
+['#1b1b1b','Check for shorts','With SW1 off and the pack unplugged, check there is no continuity between the +12 V trunk and ground.'],
+['#d62828','Polarity','Check the electrolytic capacitors, the flyback diode (stripe to +12 V), the fuse holder and the barrel jack before power-up.'],
+['#d6336c','MOSFET pinout','Confirm Q1’s gate, drain and source from its datasheet: the order differs between parts.'],
+['#7048e8','Wheels up','Lift the drive wheels off the table for the first power-up. Run each motor alone and swap its leads if it turns backward. Set STBY HIGH in setup(), or nothing moves.'],
+['#0c8599','Uploading code','Switch SW1 off when programming over USB, so Buck 1 is not feeding the 5V pin at the same time.'],
+['#868e96','Charging','Charge only with SW1 off, with a 12.6 V Li-ion charger, and stay nearby.']
+];
+document.getElementById('notes').innerHTML=notes.map(n=>`<div class="note" style="--c:${n[0]}"><h3>${esc(n[1])}</h3><p>${esc(n[2])}</p></div>`).join('');
+const b=document.getElementById('cp');b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('code').innerText);b.textContent='Copied'}catch(e){b.textContent='Select and copy'}setTimeout(()=>b.textContent='Copy',1800)});
+}</script>
+</body></html>

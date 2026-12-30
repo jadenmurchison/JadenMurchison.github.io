@@ -143,7 +143,10 @@ export const PROJECTS: Project[] = [
       "/images/deskinator-cad-top-card.jpg",
     ],
     code: code("deskinator"),
-    links: [{ label: "Wiring", href: "/projects/deskinator-wiring.html" }],
+    links: [
+      { label: "Wiring", href: "/projects/deskinator-wiring.html" },
+      { label: "v2 wiring", href: "/projects/deskinator-v2-wiring.html" },
+    ],
     featured: true,
   },
   {

@@ -245,7 +245,7 @@ desk = project(5, "deskinator", "EK210 Engineering Design · Team of three · Sp
     "L-desk2",
     nexts=["<b>Drivetrain:</b> drive wheels at the back with one caster, a level chassis, balanced weight and a smaller housing.",
            "<b>Sensing:</b> downward-facing IR sensors for edge detection, wheel encoders, and a printed IR sensor mount.",
-           "<b>Wiring:</b> an L293D motor driver shield on the Uno to simplify power delivery and remove most breadboard wiring and loose connections."])
+           "<b>v2 wiring (proposed):</b> a TB6612FNG driver, two IR sensors, wheel encoders, an MPU-6050 gyro, and pre-cut breadboard wiring instead of jumpers."])
 
 tram = project(6, "swivel-arm", "ME358 Manufacturing Processes · Fall 2026",
     "Trammel of Archimedes (Swivel Arm Toy)", "Machined by hand, then rebuilt in CAD and checked with a motion study",
